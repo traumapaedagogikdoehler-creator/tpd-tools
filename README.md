@@ -7,3 +7,5 @@ Interaktive Tools von Traumapädagogik Döhler – [traumapaedagogik-doehler.de]
 | Tool | Link |
 |---|---|
 | Fortbildungskompass | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/fortbildungskompass/ |
+
+Datenschutzhinweise zu den Tools: https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/
