@@ -45,7 +45,7 @@ nav.steps a:hover{background:var(--pan)}
   <p class="sub">Passende Seminare finden · Förderung prüfen · unverbindlich anfragen</p>
   <p>Für Schulen, Kitas, Jugendhilfe und Einsatzorganisationen: passende Seminare finden, Förderwege prüfen und die Finanzierung transparent planen. Schwerpunkt NRW.</p>
   <ol class="how"><li><b>Orientieren</b> – Einrichtung eintragen, passende Angebote und Förderwege ansehen.</li><li><b>Anfragen</b> – unverbindlich ein Angebot anfordern.</li><li><b>Durchrechnen</b> – mit den Beträgen aus dem Angebot Förderung und Eigenanteil berechnen und ausdrucken.</li></ol>
-  <p class="priv"><b>Es wird nichts gespeichert.</b> Ihre Eingaben bleiben nur in diesem geöffneten Fenster und werden nicht übertragen. Beim Neuladen oder Schließen sind sie gelöscht. Zum Aufbewahren das Ergebnis drucken oder als PDF sichern.</p>
+  <p class="priv"><b>Es wird nichts gespeichert.</b> Ihre Eingaben bleiben nur in diesem geöffneten Fenster. Beim Neuladen oder Schließen sind sie gelöscht. Übertragen wird nur, was Sie in Schritt 4 ausdrücklich als Anfrage absenden. Zum Aufbewahren das Ergebnis drucken oder als PDF sichern.</p>
   <div class="bar">
    <select id="sel" hidden aria-hidden="true"></select>
    <button id="bPrint2">Drucken / PDF</button><button id="bReset">Alles zurücksetzen</button>
@@ -118,20 +118,75 @@ section .wrap>h2{margin-bottom:6px}.hint{color:var(--mut);margin:0 0 16px;max-wi
 .picked{display:grid;gap:8px;margin:0 0 16px}
 .picked div{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px;font-weight:600}
 .contact{margin-top:16px;font-size:15px}
+.fbox{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.fbox>h3{color:var(--pri);margin:0 0 10px}
+.fbox .picked{margin:0}
+details.fbox summary{font-weight:700;color:var(--pri);font-size:17px}
+details.fbox summary .tag{font-weight:400;margin-left:6px}
+fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;margin-bottom:8px;padding:0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale input:checked+span{font-weight:800}
+.scale label:has(input:checked){background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.scale label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px}
+.ck{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;color:var(--ink)!important;font-size:15px!important;font-weight:400!important;cursor:pointer;padding:6px 4px;border-radius:6px}
+.ck .chk{flex:none;margin-top:1px}
+.consent .ck{font-weight:600!important}
+.err:not(:empty){background:light-dark(#fbe7e7,#3d1f1f);color:var(--no);border-radius:8px;padding:10px 12px;font-weight:700;margin:0 0 8px}
+.bad{border-color:var(--no)!important;box-shadow:0 0 0 2px light-dark(#f3c9c9,#5a2a2a)}
+.okbox{background:var(--pan);border:2px solid var(--ok);border-radius:12px;padding:18px 20px;margin-top:8px}
+.okbox h3{color:var(--ok);margin-bottom:8px}.okbox p{margin:6px 0}
 </style>
 <section id="anfrage"><div class="wrap">
  <h2>4 · Unverbindlich anfragen</h2>
- <p class="hint">Sie erhalten ein persönliches Angebot oder einen Termin für ein kurzes Vorgespräch. Die Anfrage wird aus Ihren Angaben vorbereitet und erst gesendet, wenn Sie sie in Ihrem E-Mail-Programm selbst abschicken.</p>
- <h3 style="margin-bottom:8px">Ausgewählte Angebote</h3>
- <div class="picked" id="picked"></div>
+ <p class="hint">Sie erhalten ein persönliches Angebot oder einen Termin für ein kurzes Vorgespräch. Angaben aus Schritt 1 sind schon übernommen. Mit * markierte Felder sind Pflichtfelder.</p>
+ <form id="reqForm" novalidate>
+ <div class="fbox"><h3>Ausgewählte Angebote</h3>
+ <div class="picked" id="picked"></div></div>
+
+ <div class="fbox"><h3>Kontakt</h3>
+ <div class="grid">
+  <div><label for="r_name">Ihr Name und Ihre Funktion *</label><input id="r_name" data-r="name" placeholder="z. B. Maria Muster, Schulleitung" autocomplete="name"></div>
+  <div><label for="r_mail">E-Mail-Adresse *</label><input id="r_mail" data-r="mail" type="email" inputmode="email" autocomplete="email"></div>
+  <div><label for="r_tel">Telefon (optional)</label><input id="r_tel" data-r="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+  <div><label for="r_kw">Wie dürfen wir Sie kontaktieren?</label><select id="r_kw" data-r="kw"><option value="">bitte wählen</option><option>per E-Mail</option><option>telefonisch</option><option>kurzes Videogespräch</option><option>egal</option></select></div>
+ </div></div>
+
+ <div class="fbox"><h3>Einrichtung</h3>
+ <div class="grid">
+  <div class="wide"><label for="a_name">Name der Einrichtung *</label><input id="a_name" data-g="f" data-k="name"></div>
+  <div><label for="a_typ">Einrichtungstyp *</label><select id="a_typ" data-g="f" data-k="typ"></select></div>
+  <div><label for="a_ort">Ort / Kreis</label><input id="a_ort" data-g="f" data-k="ort"></div>
+ </div></div>
+
+ <div class="fbox"><h3>Ihr Vorhaben</h3>
  <div class="grid">
   <div><label for="r_tn">Anzahl Teilnehmende (ca.)</label><input id="r_tn" data-r="tn" inputmode="numeric"></div>
   <div><label for="r_form">Format</label><select id="r_form" data-r="form"><option value="">bitte wählen</option><option>Präsenz in unserer Einrichtung</option><option>Online</option><option>Noch offen</option></select></div>
   <div><label for="r_wt">Wunschzeitraum</label><input id="r_wt" data-r="wt" placeholder="z. B. Pädagogischer Tag im Frühjahr"></div>
-  <div><label for="r_name">Ihr Name und Ihre Funktion</label><input id="r_name" data-r="name" placeholder="z. B. Schulleitung"></div>
-  <div class="wide"><label for="r_msg">Ihre Nachricht (optional)</label><textarea id="r_msg" data-r="msg" rows="3"></textarea></div>
- </div>
- <div class="row"><a class="btn main" id="aMail" href="#">E-Mail-Anfrage vorbereiten</a><button id="bCopyReq">Anfragetext kopieren</button></div>
+  <div><label for="r_fin">Geplante Finanzierung (falls bekannt)</label><input id="r_fin" data-r="fin" placeholder="z. B. Fortbildungsbudget"></div>
+ </div></div>
+
+ <details class="fbox" id="bedarfBox"><summary>Kurze Bedarfsfragen <span class="tag">freiwillig, ca. 1 Minute</span></summary>
+  <fieldset><legend>Wie sicher fühlt sich Ihr Team derzeit im Umgang mit stark belasteten oder herausfordernd reagierenden Menschen im Arbeitsalltag?</legend>
+   <div class="scale" id="scale"></div><div class="scl"><span>1 = sehr unsicher</span><span>10 = sehr sicher</span></div></fieldset>
+  <fieldset><legend>Was erleben Sie aktuell als besonders herausfordernd?</legend><div class="opts" id="o_hz"></div></fieldset>
+  <fieldset><legend>Welche Themen sind Ihnen besonders wichtig?</legend><div class="opts" id="o_th"></div></fieldset>
+ </details>
+
+ <div class="fbox"><label for="r_msg">Ihre Nachricht oder konkrete Frage (optional)</label><textarea id="r_msg" data-r="msg" rows="3"></textarea>
+ <p class="tag" style="margin:6px 0 0">Bitte keine Namen oder eindeutig identifizierenden Angaben zu Kindern, Jugendlichen, Eltern oder Mitarbeitenden.</p></div>
+
+ <div class="fbox consent"><label class="ck"><input type="checkbox" class="chk" id="r_ok"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verwendet werden. *</span></label>
+ <p class="tag" style="margin:6px 0 0">Die Anfrage wird über Google Formulare an Traumapädagogik Döhler übermittelt und dort gespeichert (Google, Server auch in den USA). Die Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt. Widerruf jederzeit per E-Mail an traumapaedagogik.doehler@gmail.com. Weitere Hinweise in der Datenschutzerklärung auf traumapaedagogik-doehler.de.</p></div>
+
+ <p id="reqErr" class="err" role="alert"></p>
+ <div class="row"><button type="submit" class="main" id="bSend">Anfrage absenden</button><a class="btn" id="aMail" href="#">Lieber per eigener E-Mail</a><button type="button" id="bCopyReq">Anfragetext kopieren</button></div>
+ </form>
+ <div id="reqOk" class="okbox" hidden tabindex="-1"><h3>Vielen Dank für Ihre Anfrage!</h3><p>Ihre Anfrage ist bei Traumapädagogik Döhler angekommen. Ich melde mich in den nächsten Tagen persönlich bei Ihnen.</p><p>Herzliche Grüße<br>Etienne Döhler</p><button type="button" id="bNew">Weitere Anfrage stellen</button></div>
  <p class="contact">Lieber direkt? Traumapädagogik Döhler · E-Mail: traumapaedagogik.doehler@gmail.com · Telefon und WhatsApp Business: 0152 28711575</p>
 </div></section>
 <style>
@@ -372,6 +427,7 @@ function field(group,[k,l,cls,kind]){const id=group+'_'+k;let inp;
 $('fBase').innerHTML=BASE.map(x=>field('f',x)).join('');
 $('fBud').innerHTML=BUD.map(x=>field('f',x)).join('');
 $('fFoe').innerHTML=FOE.map(x=>field('f',x)).join('');
+$('a_typ').innerHTML=TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 $('presets').innerHTML=PRE.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('')+`<button data-pre="x">+ Leerer Baustein</button>`;
 $('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
 $('qs').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" class="chk" data-q="${i}">${esc(q)}</label>`).join('');
@@ -381,6 +437,7 @@ function fill(){const d=cur();
  document.querySelectorAll('[data-g=f]').forEach(e=>e.value=d.f[e.dataset.k]??'');
  document.querySelectorAll('[data-q]').forEach(e=>e.checked=!!d.q[e.dataset.q]);
  document.querySelectorAll('[data-r]').forEach(e=>e.value=(d.r||{})[e.dataset.r]||'');
+ bedarf();$('r_ok').checked=false;
  dls();paths();sems();items();calc()}
 
 function paths(){const d=cur(),typ=d.f.typ||'schule';
@@ -448,9 +505,11 @@ function overview(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'schule';
 async function copy(s){try{await navigator.clipboard.writeText(s);$('msg').textContent='Kopiert.'}catch(e){$('msg').textContent='Kopieren nicht erlaubt – Text markieren und kopieren.'}setTimeout(()=>$('msg').textContent='',2500)}
 
 document.addEventListener('input',e=>{const el=e.target,d=cur();
- if(el.dataset.g==='f'){d.f[el.dataset.k]=el.value;if(el.dataset.k==='typ'){paths();sems();dls()}if(el.dataset.k==='name')$('sel').options[$('sel').selectedIndex].text=el.value||'Ohne Namen'}
+ if(el.dataset.g==='f'){d.f[el.dataset.k]=el.value;document.querySelectorAll(`[data-g=f][data-k="${el.dataset.k}"]`).forEach(x=>{if(x!==el)x.value=el.value});el.classList.remove('bad');if(el.dataset.k==='typ'){paths();sems();dls()}if(el.dataset.k==='name')$('sel').options[$('sel').selectedIndex].text=el.value||'Ohne Namen'}
  else if(el.id==='allSem'){sems();return}
- else if(el.dataset.r){(d.r=d.r||{})[el.dataset.r]=el.value;mail();return}
+ else if(el.dataset.r){(d.r=d.r||{})[el.dataset.r]=el.value;el.classList.remove('bad');mail();return}
+ else if(el.dataset.b){const r=d.r=d.r||{},k=el.dataset.b;if(k==='sk')r.sk=el.value;else{const s=new Set(r[k]||[]);el.checked?s.add(el.value):s.delete(el.value);r[k]=[...s]}mail();return}
+ else if(el.id==='r_ok'){$('r_ok').closest('.fbox').classList.remove('bad');return}
  else if(el.dataset.p){const p=d.p[el.dataset.p]=d.p[el.dataset.p]||{};p[el.dataset.pk]=el.value;if(el.dataset.pk==='s')el.closest('.path').dataset.s=el.value}
  else if(el.dataset.it){const i=+el.closest('tr').dataset.i;d.items[i][el.dataset.it]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.it==='a'){const a=ARTS[el.value];d.items[i].s=a[2]??'';items()}}
  else if(el.dataset.q!=null)d.q[el.dataset.q]=el.checked;
@@ -496,10 +555,41 @@ $('bCopy').onclick=()=>copy($('out').textContent);
 $('bCopyAll').onclick=()=>copy(overview());
 $('bCopyReq').onclick=()=>copy(reqText());
 function picked(){const d=cur(),nu=d.items.map((x,i)=>[x,i]).filter(([x])=>!x.done);
- $('picked').innerHTML=nu.length?nu.map(([x,i])=>`<div><span>${esc(x.n||'Angebot')}</span><button class="rm" data-unpick="${i}" aria-label="Entfernen">✕</button></div>`).join(''):'<p class="hint" style="margin:0">Noch nichts ausgewählt – unter „Passende Angebote“ auf „Merken“ tippen. Sie können auch ohne Auswahl anfragen.</p>';
+ $('picked').innerHTML=nu.length?nu.map(([x,i])=>`<div><span>${esc(x.n||'Angebot')}</span><button type="button" class="rm" data-unpick="${i}" aria-label="Entfernen">✕</button></div>`).join(''):'<p class="hint" style="margin:0">Noch nichts ausgewählt – unter „Passende Angebote“ auf „Merken“ tippen. Sie können auch ohne Auswahl anfragen.</p>';
  const n=nu.length;$('fabn').textContent=n?` (${n})`:''}
+const GF='https://docs.google.com/forms/d/e/1FAIpQLSd6WVTlZ-7XUUmzoD7mHiC3o2KGihIR_vUqDGuH2bOB-UNawA/formResponse';
+const GE={name:'entry.1245993748',mail:'entry.866098370',tel:'entry.1019251379',kw:'entry.2123782357',ein:'entry.881576279',typ:'entry.569158011',ort:'entry.1986648388',ang:'entry.580353020',tn:'entry.1452370090',form:'entry.584197985',wt:'entry.1991023175',fin:'entry.682403767',sk:'entry.550789254',hz:'entry.1643915172',th:'entry.1679475289',msg:'entry.34994342',ok:'entry.1834847134'};
+const OKTXT='Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verwendet werden.';
+const HZ=['starke Wut oder aggressive Reaktionen','Rückzug oder Verweigerung','hohe Unruhe oder Impulsivität','Konflikte in der Gruppe','belastende Gespräche mit Eltern oder Angehörigen','Unsicherheit im Kinderschutz','belastende Einsätze oder Ereignisse','eigene emotionale Belastung im Team','Uneinigkeit im Team über das Vorgehen','Sonstiges'];
+const TH=['Grundlagen von Stress und Trauma','Nervensystem und Regulation','Deeskalation','Beziehungsgestaltung und Kommunikation','Umgang mit Wut, Rückzug und Verweigerung','kollegiale Gespräche nach Belastung','Selbstfürsorge und Teamstärkung','Elternarbeit','Entwicklung eines traumasensiblen Konzepts','Fallbesprechungen','Sonstiges'];
+function bedarf(){const r=cur().r||{};
+ $('scale').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="sk" data-b="sk" value="${n}"${String(r.sk)===String(n)?' checked':''}><span>${n}</span></label>`).join('');
+ const box=(k,L)=>L.map(o=>`<label class="ck"><input type="checkbox" class="chk" data-b="${k}" value="${esc(o)}"${(r[k]||[]).includes(o)?' checked':''}><span>${esc(o)}</span></label>`).join('');
+ $('o_hz').innerHTML=box('hz',HZ);$('o_th').innerHTML=box('th',TH)}
+const tname=()=>(TYPES.find(t=>t[0]===(cur().f.typ||'schule'))||[])[1]||'';
+function finAuto(){const d=cur(),r=d.r||{};if(r.fin)return r.fin;const typ=d.f.typ||'schule';
+ const p=PATHS.filter(p=>p.t.includes(typ)&&['gesichert','pruefung','moeglich'].includes((d.p[p.id]||{}).s)).map(p=>`${p.n} (${(ST.find(s=>s[0]===d.p[p.id].s)||[])[1]})`);
+ return[d.f.prog,...p].filter(Boolean).join('; ')}
+const angText=()=>cur().items.filter(x=>!x.done).map(x=>x.n).filter(Boolean).join('\n');
 function reqText(){const d=cur(),f=d.f,r=d.r||{},nu=d.items.filter(x=>!x.done);
- return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${(TYPES.find(t=>t[0]===(f.typ||'schule'))||[])[1]||''}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nBedarf: ${f.bedarf||''}\n${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}\n`}function mail(){const a=$('aMail');if(a)a.href='mailto:traumapaedagogik.doehler@gmail.com?subject='+encodeURIComponent('Anfrage über den Fortbildungskompass'+(cur().f.name?' – '+cur().f.name:''))+'&body='+encodeURIComponent(reqText())}
+ return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${tname()}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nGeplante Finanzierung: ${finAuto()}\nBedarf: ${f.bedarf||''}\n${r.sk?`Sicherheit im Team (1–10): ${r.sk}\n`:''}${(r.hz||[]).length?`Herausforderungen: ${r.hz.join(', ')}\n`:''}${(r.th||[]).length?`Wichtige Themen: ${r.th.join(', ')}\n`:''}${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}${r.mail?`\n${r.mail}`:''}${r.tel?`\n${r.tel}`:''}\n`}
+$('reqForm').addEventListener('submit',async e=>{e.preventDefault();const d=cur(),f=d.f,r=d.r||{},bad=[];
+ const need=[['r_name',r.name,'Ihren Namen'],['r_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail||'')?'x':'','eine gültige E-Mail-Adresse'],['a_name',f.name,'den Namen der Einrichtung']];
+ need.forEach(([id,v,t])=>{if(!String(v||'').trim()){$(id).classList.add('bad');bad.push(t)}});
+ if(!$('r_ok').checked){$('r_ok').closest('.fbox').classList.add('bad');bad.push('Ihre Einwilligung zum Datenschutz')}
+ if(bad.length){$('reqErr').textContent='Bitte ergänzen Sie noch: '+bad.join(', ')+'.';const first=document.querySelector('#reqForm .bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('reqErr').textContent='';
+ const fd=new URLSearchParams();const add=(k,v)=>{if(v!=null&&String(v).trim()!=='')fd.append(GE[k],String(v).trim())};
+ add('name',r.name);add('mail',r.mail);add('tel',r.tel);add('kw',r.kw);add('ein',f.name);add('typ',tname());add('ort',f.ort);
+ add('ang',angText()||'noch offen – Beratung gewünscht');add('tn',r.tn);add('form',r.form);add('wt',r.wt||f.zeit);add('fin',finAuto());add('sk',r.sk);
+ (r.hz||[]).forEach(v=>add('hz',v));(r.th||[]).forEach(v=>add('th',v));
+ add('msg',[r.msg,f.bedarf?`Bedarf / Entwicklungsziel: ${f.bedarf}`:'',f.zg?`Zielgruppe: ${f.zg}`:''].filter(Boolean).join('\n\n'));add('ok',OKTXT);
+ const b=$('bSend');b.disabled=true;b.textContent='Wird gesendet …';
+ try{await fetch(GF,{method:'POST',mode:'no-cors',body:fd});
+  $('reqForm').hidden=true;$('reqOk').hidden=false;$('reqOk').focus();$('reqOk').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(err){$('reqErr').textContent='Die Anfrage konnte gerade nicht gesendet werden (keine Verbindung?). Bitte versuchen Sie es erneut oder nutzen Sie „Lieber per eigener E-Mail“.'}
+ finally{b.disabled=false;b.textContent='Anfrage absenden'}});
+$('bNew').onclick=()=>{$('reqOk').hidden=true;$('reqForm').hidden=false;$('r_ok').checked=false};function mail(){const a=$('aMail');if(a)a.href='mailto:traumapaedagogik.doehler@gmail.com?subject='+encodeURIComponent('Anfrage über den Fortbildungskompass'+(cur().f.name?' – '+cur().f.name:''))+'&body='+encodeURIComponent(reqText())}
 function printView(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'schule';
  const tn=(TYPES.find(t=>t[0]===typ)||[])[1]||'';
  const row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b||'offen')}</td></tr>`;
