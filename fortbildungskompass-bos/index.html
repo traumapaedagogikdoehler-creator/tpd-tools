@@ -362,8 +362,8 @@ const SEM=[
 const allSems=()=>SEM.concat(db.sem||[]);
 function isPicked(x){return cur().items.some(it=>it.n===x.n&&!it.done)}
 function addSem(x){const a=fmtOf(x);cur().items.push({n:x.n,a,m:1,s:ARTS[a][2]??'',nk:0,ff:false,done:false})}
-function sems(){const d=cur(),typ=d.f.typ||'ff',all=$('allSem').checked;
- const th=$('semTheme').value;const list=allSems().filter(x=>(all||x.t.includes(typ))&&(!th||x.k===th));
+function sems(){const d=cur(),typ=d.f.typ||'',all=$('allSem').checked;
+ const th=$('semTheme').value;const list=allSems().filter(x=>(all||!typ||x.t.includes(typ))&&(!th||x.k===th));
  $('cards').innerHTML=list.map(x=>{const a=fmtOf(x),price=ARTS[a][2];
   const fit=(x.foe||[]).map(id=>{const p=PATHS.find(q=>q.id===id);if(!p||!p.t.includes(typ))return'';const s=(d.p[id]||{}).s;return s==='aus'?'':(s==='gesichert'||s==='pruefung'||s==='moeglich'?`<b>${esc(p.n)}</b>`:esc(p.n))}).filter(Boolean);
   const sel=isPicked(x);return`<div class="card" id="card-${esc(x.id)}"><div class="meta"><span>ca. ${String(x.std).replace('.',',')} Std.</span>${x.fmt?`<span>${esc(x.fmt)}</span>`:''}</div>
@@ -404,8 +404,8 @@ const SUG={
 };
 const OPTS={},HINT={};
 const SUGKEYS=['name','ort','traeger','zg','ap','zeit','bsrc','prog'];
-function dls(){const d=cur(),typ=d.f.typ||'ff',prev=k=>db.list.map(x=>x.f[k]).filter(Boolean);
- const pick=k=>{switch(k){case'ort':return ORTE;case'traeger':case'zg':case'ap':return SUG[k][typ]||[];case'zeit':case'bsrc':return SUG[k];
+function dls(){const d=cur(),typ=d.f.typ||'',prev=k=>db.list.map(x=>x.f[k]).filter(Boolean);
+ const pick=k=>{switch(k){case'ort':return ORTE;case'traeger':case'zg':case'ap':return typ?(SUG[k][typ]||[]):Object.values(SUG[k]).flat();case'zeit':case'bsrc':return SUG[k];
   case'prog':return PATHS.filter(p=>p.t.includes(typ)).map(p=>p.n);default:return[]}};
  SUGKEYS.forEach(k=>OPTS[k]=[...new Set(prev(k).concat(pick(k)))]);
  OPTS.nszg=[...new Set(Object.values(SUG.zg).flat())];
@@ -415,7 +415,7 @@ const BASE=[['name','Name der Einrichtung','wide'],['typ','Einrichtungstyp'],['o
 const BUD=[['A','Zugewiesen €'],['B','Bereits bezahlt €'],['C','Offene Verpflichtungen €'],['D','Gesperrt oder zweckgebunden €'],['bsrc','Bestätigt durch / am','wide']];
 const FOE=[['quote','Förderquote %'],['deckel','Förderhöchstbetrag €'],['rahmen','Verfügbarer Förderrahmen €'],['eigen','Bestätigte Eigenmittel €'],['prog','Förderprogramm (Name)','wide']];
 
-function blank(){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:{typ:'ff'},p:{},q:{},items:[]}}
+function blank(){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:{typ:''},p:{},q:{},items:[]}}
 function sample(){return blank()}
 
 let db=null;
@@ -424,7 +424,7 @@ const cur=()=>db.list.find(x=>x.id===db.cur)||db.list[0];
 const save=()=>{};
 
 function field(group,[k,l,cls,kind]){const id=group+'_'+k;let inp;
- if(k==='typ')inp=`<select id="${id}" data-g="${group}" data-k="${k}">${TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+ if(k==='typ')inp=`<select id="${id}" data-g="${group}" data-k="${k}"><option value="">bitte wählen</option>${TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
  else if(kind==='area')inp=`<textarea id="${id}" rows="3" data-g="${group}" data-k="${k}"></textarea>${k==='bedarf'?'<div class="chips" id="chips"></div>':''}`;
  else inp=`<input id="${id}" ${kind==='date'?'type="date"':(/€|%/.test(l)?'inputmode="decimal"':'')} data-g="${group}" data-k="${k}"${SUGKEYS.includes(k)?` data-sug="${k}" autocomplete="off" placeholder="Auswählen oder eintippen" role="combobox" aria-expanded="false"`:''}>`;
  if(SUGKEYS.includes(k))inp=`<div class="cb">${inp}<button type="button" class="cbt" tabindex="-1" aria-label="Auswahlliste öffnen">▾</button></div>`;
@@ -432,7 +432,7 @@ function field(group,[k,l,cls,kind]){const id=group+'_'+k;let inp;
 $('fBase').innerHTML=BASE.map(x=>field('f',x)).join('');
 $('fBud').innerHTML=BUD.map(x=>field('f',x)).join('');
 $('fFoe').innerHTML=FOE.map(x=>field('f',x)).join('');
-$('a_typ').innerHTML=TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('a_typ').innerHTML='<option value="">bitte wählen</option>'+TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 $('presets').innerHTML=PRE.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('')+`<button data-pre="x">+ Leerer Baustein</button>`;
 $('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
 $('qs').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" class="chk" data-q="${i}">${esc(q)}</label>`).join('');
@@ -445,7 +445,7 @@ function fill(){const d=cur();
  bedarf();$('r_ok').checked=false;
  dls();paths();sems();items();calc()}
 
-function paths(){const d=cur(),typ=d.f.typ||'ff';
+function paths(){const d=cur(),typ=d.f.typ||'';
  $('paths').innerHTML=PATHS.filter(p=>p.t.includes(typ)).map(p=>{const v=d.p[p.id]||{};const s=v.s||'unbekannt';
   const src=p.s!=null?`<a href="${SRC[p.s][1]}">Quelle: ${esc(SRC[p.s][0])}</a>`:'';
   const mg=p.id==='scp'?`<div class="note">Teilnahme immer anhand der Schulnummer in der <a href="${SRC[6][1]}">offiziellen Teilnehmerliste</a> prüfen.</div>`:'';
@@ -498,7 +498,7 @@ function text(){const d=cur(),f=d.f,r=d._r,nu=d.items.filter(x=>!x.done);
  mail();picked();
  $('out').textContent=t}
 
-function overview(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'ff';
+function overview(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'';
  const L=[`FORTBILDUNGSKOMPASS BOS – ${f.name||'Einrichtung'}`,`Ort: ${f.ort||'offen'} · Träger: ${f.traeger||'offen'} · Wache: ${f.nr||'–'} · Zeitraum: ${f.zeit||'offen'}`,`Ansprechperson: ${f.ap||'offen'} · Auskunft vom: ${f.dat||'offen'}`,`Bedarf: ${f.bedarf||'offen'}`,'','FÖRDERWEGE'];
  PATHS.filter(p=>p.t.includes(typ)).forEach(p=>{const v=d.p[p.id]||{};L.push(`- ${p.n}: ${(ST.find(s=>s[0]===(v.s||'unbekannt'))||[])[1]}${v.n?' – '+v.n:''}`)});
  L.push('','BUDGET',`Freier Rahmen: ${isFinite(r.free)?eur(r.free):'unvollständig'} (bestätigt: ${f.bsrc||'nein'})`,'','BAUSTEINE');
@@ -521,7 +521,7 @@ document.addEventListener('input',e=>{const el=e.target,d=cur();
  else return;calc();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=cur();
  if(b.dataset.pre!=null){const p=PRE[b.dataset.pre];d.items.push(p?{n:p[0],a:p[1],m:1,s:ARTS[p[1]][2]??'',nk:0,ff:false,done:false}:{n:'',a:'pau',m:1,s:'',nk:0,ff:false,done:false});items();calc();save()}
- else if(b.dataset.chip!=null){const t=(SUG.bedarf[d.f.typ||'ff']||[])[+b.dataset.chip];if(t){d.f.bedarf=((d.f.bedarf||'').trim()+' '+t).trim();$('f_bedarf').value=d.f.bedarf;calc();save()}}
+ else if(b.dataset.chip!=null){const t=(SUG.bedarf[d.f.typ||'']||[])[+b.dataset.chip];if(t){d.f.bedarf=((d.f.bedarf||'').trim()+' '+t).trim();$('f_bedarf').value=d.f.bedarf;calc();save()}}
  else if(b.dataset.take!=null||b.dataset.ask!=null){const id=b.dataset.take??b.dataset.ask,x=allSems().find(z=>z.id===id);if(x){const k=d.items.findIndex(it=>it.n===x.n&&!it.done);
   if(b.dataset.ask!=null){if(k<0)addSem(x);location.hash='';$('anfrage').scrollIntoView({behavior:'smooth'})}else if(k<0)addSem(x);else d.items.splice(k,1);
   items();calc();sems();paths()}}
@@ -571,21 +571,21 @@ function bedarf(){const r=cur().r||{};
  $('scale').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="sk" data-b="sk" value="${n}"${String(r.sk)===String(n)?' checked':''}><span>${n}</span></label>`).join('');
  const box=(k,L)=>L.map(([o,t])=>`<label class="ck"><input type="checkbox" class="chk" data-b="${k}" value="${esc(o)}"${(r[k]||[]).includes(o)?' checked':''}><span>${esc(t)}</span></label>`).join('');
  $('o_hz').innerHTML=box('hz',HZ);$('o_th').innerHTML=box('th',TH)}
-const tname=()=>(TYPES.find(t=>t[0]===(cur().f.typ||'ff'))||[])[1]||'';
-function finAuto(){const d=cur(),r=d.r||{};if(r.fin)return r.fin;const typ=d.f.typ||'ff';
+const tname=()=>(TYPES.find(t=>t[0]===(cur().f.typ||''))||[])[1]||'';
+function finAuto(){const d=cur(),r=d.r||{};if(r.fin)return r.fin;const typ=d.f.typ||'';
  const p=PATHS.filter(p=>p.t.includes(typ)&&['gesichert','pruefung','moeglich'].includes((d.p[p.id]||{}).s)).map(p=>`${p.n} (${(ST.find(s=>s[0]===d.p[p.id].s)||[])[1]})`);
  return[d.f.prog,...p].filter(Boolean).join('; ')}
 const angText=()=>cur().items.filter(x=>!x.done).map(x=>x.n).filter(Boolean).join('\n');
 function reqText(){const d=cur(),f=d.f,r=d.r||{},nu=d.items.filter(x=>!x.done);
  return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${tname()}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nBedarf: ${f.bedarf||''}\n${r.sk?`Sicherheit im Team (1–10): ${r.sk}\n`:''}${(r.hz||[]).length?`Herausforderungen: ${r.hz.join(', ')}\n`:''}${(r.th||[]).length?`Wichtige Themen: ${r.th.join(', ')}\n`:''}${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}${r.mail?`\n${r.mail}`:''}${r.tel?`\n${r.tel}`:''}\n`}
 $('reqForm').addEventListener('submit',async e=>{e.preventDefault();const d=cur(),f=d.f,r=d.r||{},bad=[];
- const need=[['r_name',r.name,'Ihren Namen'],['r_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail||'')?'x':'','eine gültige E-Mail-Adresse'],['a_name',f.name,'den Namen der Einrichtung']];
+ const need=[['r_name',r.name,'Ihren Namen'],['r_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail||'')?'x':'','eine gültige E-Mail-Adresse'],['a_name',f.name,'den Namen der Einrichtung'],['a_typ',f.typ,'den Einrichtungstyp']];
  need.forEach(([id,v,t])=>{if(!String(v||'').trim()){$(id).classList.add('bad');bad.push(t)}});
  if(!$('r_ok').checked){$('r_ok').closest('.fbox').classList.add('bad');bad.push('Ihre Einwilligung zum Datenschutz')}
  if(bad.length){$('reqErr').textContent='Bitte ergänzen Sie noch: '+bad.join(', ')+'.';const first=document.querySelector('#reqForm .bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
  $('reqErr').textContent='';
  const fd=new URLSearchParams();const add=(k,v)=>{if(v!=null&&String(v).trim()!=='')fd.append(GE[k],String(v).trim())};
- add('name',r.name);add('mail',r.mail);add('tel',r.tel);add('kw',r.kw);add('ein',`${f.name} (${tname()})`);add('typ',GTYP[f.typ||'ff']||'Sonstige');add('ort',f.ort);
+ add('name',r.name);add('mail',r.mail);add('tel',r.tel);add('kw',r.kw);add('ein',tname()?`${f.name} (${tname()})`:f.name);add('typ',GTYP[f.typ||'']||'Sonstige');add('ort',f.ort);
  add('ang',angText()||'noch offen – Beratung gewünscht');add('tn',r.tn);add('form',r.form);add('wt',r.wt||f.zeit);add('fin',finAuto());add('sk',r.sk);
  (r.hz||[]).forEach(v=>add('hz',v));(r.th||[]).forEach(v=>add('th',v));
  add('msg',['Anfrage über den Fortbildungskompass BOS',r.msg,f.bedarf?`Bedarf / Entwicklungsziel: ${f.bedarf}`:'',f.zg?`Zielgruppe: ${f.zg}`:''].filter(Boolean).join('\n\n'));add('ok',OKTXT);
@@ -595,7 +595,7 @@ $('reqForm').addEventListener('submit',async e=>{e.preventDefault();const d=cur(
  catch(err){$('reqErr').textContent='Die Anfrage konnte gerade nicht gesendet werden (keine Verbindung?). Bitte versuchen Sie es erneut oder nutzen Sie „Lieber per eigener E-Mail“.'}
  finally{b.disabled=false;b.textContent='Anfrage absenden'}});
 $('bNew').onclick=()=>{$('reqOk').hidden=true;$('reqForm').hidden=false;$('r_ok').checked=false};function mail(){const a=$('aMail');if(a)a.href='mailto:traumapaedagogik.doehler@gmail.com?subject='+encodeURIComponent('Anfrage über den Fortbildungskompass BOS'+(cur().f.name?' – '+cur().f.name:''))+'&body='+encodeURIComponent(reqText())}
-function printView(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'ff';
+function printView(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'';
  const tn=(TYPES.find(t=>t[0]===typ)||[])[1]||'';
  const row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b||'offen')}</td></tr>`;
  const today=new Date().toLocaleDateString('de-DE');
