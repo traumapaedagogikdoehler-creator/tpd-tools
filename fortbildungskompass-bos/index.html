@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fortbildungskompass BOS – Traumapädagogik Döhler</title>
-<meta name="description" content="Fortbildungskompass BOS von Traumapädagogik Döhler: passende Seminare zu Belastung, Stress und kollegialer Unterstützung für Feuerwehr, Rettungsdienst, Leitstellen und Hilfsorganisationen in NRW finden, Finanzierungswege prüfen und unverbindlich anfragen.">
+<meta name="description" content="Fortbildungskompass BOS von Traumapädagogik Döhler: passende Seminare zu Belastung, Stress und kollegialer Unterstützung für Feuerwehr, Rettungsdienst, Leitstellen und Hilfsorganisationen in NRW finden, unverbindlich anfragen.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FCF6E8,#14262a);--pan:light-dark(#fff,#1c3237);--ink:light-dark(#1d2f33,#eef3f2);--mut:light-dark(#566a6e,#a9bfc1);--pri:light-dark(#35616C,#7EAFB2);--sec:#7EAFB2;--acc:light-dark(#c4562f,#f08a62);--line:light-dark(#dfd6c2,#2f4a50);--ok:light-dark(#2f7a4f,#7fd1a0);--warn:light-dark(#a8661a,#f2b25c);--no:light-dark(#9b2f2f,#f08080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,18 +42,18 @@ nav.steps a:hover{background:var(--pan)}
 <header>
  <div class="wrap">
   <h1>Fortbildungskompass BOS</h1>
-  <p class="sub">Passende Seminare finden · Förderung prüfen · unverbindlich anfragen</p>
-  <p>Für Feuerwehr, Rettungsdienst, Leitstellen und Hilfsorganisationen: passende Seminare zu Belastung, Stress und kollegialer Unterstützung sowie zu Führung, Mitarbeiterentwicklung und Gesundheit in der Leitstelle (MedBQ) finden, Finanzierungswege prüfen und die Kosten transparent planen. Schwerpunkt NRW. <a href="../fortbildungskompass/" style="color:#FCF6E8">Für Schulen, Kitas und Jugendhilfe geht es hier entlang.</a></p>
-  <ol class="how"><li><b>Orientieren</b> – Einrichtung eintragen, passende Angebote und Förderwege ansehen.</li><li><b>Anfragen</b> – unverbindlich ein Angebot anfordern.</li><li><b>Durchrechnen</b> – mit den Beträgen aus dem Angebot Förderung und Eigenanteil berechnen und ausdrucken.</li></ol>
-  <p class="priv"><b>Es wird nichts gespeichert.</b> Ihre Eingaben bleiben nur in diesem geöffneten Fenster. Beim Neuladen oder Schließen sind sie gelöscht. Übertragen wird nur, was Sie in Schritt 4 ausdrücklich als Anfrage absenden. Zum Aufbewahren das Ergebnis drucken oder als PDF sichern. <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener" style="color:#FCF6E8">Datenschutzhinweise</a></p>
+  <p class="sub">Passende Seminare finden · merken · unverbindlich anfragen</p>
+  <p>Für Feuerwehr, Rettungsdienst, Leitstellen und Hilfsorganisationen: passende Seminare zu Belastung, Stress und kollegialer Unterstützung sowie zu Führung, Mitarbeiterentwicklung und Gesundheit in der Leitstelle (MedBQ) finden und unverbindlich anfragen. Schwerpunkt NRW. <a href="../fortbildungskompass/" style="color:#FCF6E8">Für Schulen, Kitas und Jugendhilfe geht es hier entlang.</a></p>
+  <ol class="how"><li><b>Orientieren</b> – Einrichtung eintragen und passende Angebote ansehen.</li><li><b>Merken</b> – interessante Seminare auswählen.</li><li><b>Anfragen</b> – unverbindlich ein Angebot oder Vorgespräch anfordern.</li></ol>
+  <p class="priv"><b>Es wird nichts gespeichert.</b> Ihre Eingaben bleiben nur in diesem geöffneten Fenster. Beim Neuladen oder Schließen sind sie gelöscht. Übertragen wird nur, was Sie in Schritt 3 ausdrücklich als Anfrage absenden. <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener" style="color:#FCF6E8">Datenschutzhinweise</a></p>
   <div class="bar">
    <select id="sel" hidden aria-hidden="true"></select>
-   <button id="bPrint2">Drucken / PDF</button><button id="bReset">Alles zurücksetzen</button>
+   <button id="bPrint2" hidden>Drucken / PDF</button><button id="bReset">Alles zurücksetzen</button>
   </div>
  </div>
 </header>
 <nav class="steps"><div class="wrap">
- <a href="#s1">1 Einrichtung</a><a href="#sem">2 Angebote</a><a href="#s2">3 Förderwege</a><a href="#anfrage">4 Anfragen</a><a href="#rechnen">5 Durchrechnen</a><a href="#s8">Quellen</a>
+ <a href="#s1">1 Einrichtung</a><a href="#sem">2 Angebote</a><a href="#anfrage">3 Anfragen</a>
 </div></nav>
 
 <style>
@@ -107,7 +107,7 @@ section .wrap>h2{margin-bottom:6px}.hint{color:var(--mut);margin:0 0 16px;max-wi
 .note{background:light-dark(#fff3dd,#3a2f1c);border-radius:8px;padding:8px 10px;font-size:14px;margin-top:6px}
 @media(max-width:700px){.path{grid-template-columns:1fr}}
 </style>
-<section id="s2"><div class="wrap">
+<section id="s2" hidden><div class="wrap">
  <h2>3 · Passende Förderwege</h2>
  <p class="hint">Welche Wege in Frage kommen, hängt vom Einrichtungstyp ab. Setzen Sie den Status, sobald Sie eine Auskunft haben: gesichert = schriftlich zugesagt und passend · in Prüfung = plausibel, aber nicht bewilligt · unbekannt = noch keine Auskunft.</p>
  <div class="paths" id="paths"></div>
@@ -141,7 +141,7 @@ fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;margin-bottom
 .okbox h3{color:var(--ok);margin-bottom:8px}.okbox p{margin:6px 0}
 </style>
 <section id="anfrage"><div class="wrap">
- <h2>4 · Unverbindlich anfragen</h2>
+ <h2>3 · Unverbindlich anfragen</h2>
  <p class="hint">Sie erhalten ein persönliches Angebot oder einen Termin für ein kurzes Vorgespräch. Angaben aus Schritt 1 sind schon übernommen. Mit * markierte Felder sind Pflichtfelder.</p>
  <form id="reqForm" novalidate>
  <div class="fbox"><h3>Ausgewählte Angebote</h3>
@@ -167,7 +167,7 @@ fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;margin-bottom
   <div><label for="r_tn">Anzahl Teilnehmende (ca.)</label><input id="r_tn" data-r="tn" inputmode="numeric"></div>
   <div><label for="r_form">Format</label><select id="r_form" data-r="form"><option value="">bitte wählen</option><option>Präsenz in unserer Einrichtung</option><option>Online</option><option>Noch offen</option></select></div>
   <div><label for="r_wt">Wunschzeitraum</label><input id="r_wt" data-r="wt" placeholder="z. B. Pädagogischer Tag im Frühjahr"></div>
-  <div><label for="r_fin">Geplante Finanzierung (falls bekannt)</label><input id="r_fin" data-r="fin" placeholder="z. B. Fortbildungsbudget"></div>
+  
  </div></div>
 
  <details class="fbox" id="bedarfBox"><summary>Kurze Bedarfsfragen <span class="tag">freiwillig, ca. 1 Minute</span></summary>
@@ -194,7 +194,7 @@ fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;margin-bottom
 #calcbox section{background:light-dark(#fffdf7,#182d32)}
 #calcbox h2{font-size:21px}
 </style>
-<section id="rechnen"><div class="wrap">
+<section id="rechnen" hidden><div class="wrap">
  <div><h2>5 · Finanzierung genau durchrechnen</h2><p class="hint" style="margin:6px 0 0">Optional – sinnvoll, sobald Ihnen ein Angebot mit Beträgen vorliegt: Budget, Kosten, Förderung, offene Fragen und ein fertiger Finanzierungsvorschlag zum Drucken.</p></div>
  <button class="main" id="bCalc" aria-expanded="false" aria-controls="calcbox">Aufklappen</button>
 </div></section>
@@ -288,7 +288,7 @@ details{margin-top:20px;background:var(--pan);border:1px solid var(--line);borde
 summary{cursor:pointer;font-weight:700;color:var(--pri);min-height:30px}
 footer{padding:22px 0 40px;color:var(--mut);font-size:14px}footer a{color:var(--pri)}
 </style>
-<section id="s8"><div class="wrap">
+<section id="s8" hidden><div class="wrap">
  <h2>Quellen</h2>
  <p class="hint">Stand der Recherche: Dezember 2026; die genannten Zahlen werden monatlich geprüft. Förderbedingungen ändern sich regelmäßig – bitte immer die aktuelle Fassung bei der zuständigen Stelle erfragen. Diese Übersicht ist keine Förderzusage.</p>
  <ol id="src"></ol>
@@ -300,7 +300,7 @@ body{padding-bottom:70px}
 </style>
 <a class="btn main fab" id="fab" href="#anfrage">Unverbindlich anfragen<span id="fabn"></span></a>
 
-<footer><div class="wrap">Traumapädagogik Döhler · Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT) · Kerken · Orientierungshilfe ohne Gewähr, keine Rechts- oder Steuerberatung und keine Förderzusage.<br><a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise zu den Online-Tools</a> · <a href="https://traumapaedagogik-doehler.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a> · <a href="https://traumapaedagogik-doehler.de/impressum/" target="_blank" rel="noopener">Impressum</a></div></footer>
+<footer><div class="wrap">Traumapädagogik Döhler · Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT) · Kerken · Orientierungshilfe ohne Gewähr.<br><a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise zu den Online-Tools</a> · <a href="https://traumapaedagogik-doehler.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a> · <a href="https://traumapaedagogik-doehler.de/impressum/" target="_blank" rel="noopener">Impressum</a></div></footer>
 
 <script>
 {
@@ -368,7 +368,7 @@ function sems(){const d=cur(),typ=d.f.typ||'ff',all=$('allSem').checked;
   const fit=(x.foe||[]).map(id=>{const p=PATHS.find(q=>q.id===id);if(!p||!p.t.includes(typ))return'';const s=(d.p[id]||{}).s;return s==='aus'?'':(s==='gesichert'||s==='pruefung'||s==='moeglich'?`<b>${esc(p.n)}</b>`:esc(p.n))}).filter(Boolean);
   const sel=isPicked(x);return`<div class="card" id="card-${esc(x.id)}"><div class="meta"><span>ca. ${String(x.std).replace('.',',')} Std.</span>${x.fmt?`<span>${esc(x.fmt)}</span>`:''}</div>
   <h3>${esc(x.n)}</h3>${x.nu?`<p class="nutzen">Ziel: ${esc(x.nu)}</p>`:''}<p>${esc(x.zg)}</p><ul>${(x.inh||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
-  ${fit.length?`<p class="fit">Passende Förderwege: ${fit.join(' · ')}</p>`:''}
+  
   <div class="row" style="margin-top:auto"><button class="main" data-ask="${esc(x.id)}">Dieses Angebot anfragen</button><button data-take="${esc(x.id)}" aria-pressed="${sel}">${sel?'✓ Gemerkt':'Merken'}</button>${x.own?`<button class="rm" data-semdel="${esc(x.id)}" aria-label="Seminar löschen">✕</button>`:''}</div></div>`}).join('')||'<p class="hint">Keine Seminare für diesen Typ.</p>'}
 const ORTE=['Bielefeld','Bochum','Bonn','Bottrop','Dortmund','Duisburg','Düsseldorf','Essen','Gelsenkirchen','Hagen','Hamm','Herne','Köln','Krefeld','Leverkusen','Mönchengladbach','Mülheim an der Ruhr','Münster','Oberhausen','Remscheid','Solingen','Wuppertal','StädteRegion Aachen','Kreis Borken','Kreis Coesfeld','Kreis Düren','Ennepe-Ruhr-Kreis','Kreis Euskirchen','Kreis Gütersloh','Kreis Heinsberg','Kreis Herford','Hochsauerlandkreis','Kreis Höxter','Kreis Kleve','Kreis Lippe','Märkischer Kreis','Kreis Mettmann','Kreis Minden-Lübbecke','Oberbergischer Kreis','Kreis Olpe','Kreis Paderborn','Kreis Recklinghausen','Rhein-Erft-Kreis','Rheinisch-Bergischer Kreis','Rhein-Kreis Neuss','Rhein-Sieg-Kreis','Kreis Siegen-Wittgenstein','Kreis Soest','Kreis Steinfurt','Kreis Unna','Kreis Viersen','Kreis Warendorf','Kreis Wesel'];
 const SUG={
@@ -411,7 +411,7 @@ function dls(){const d=cur(),typ=d.f.typ||'ff',prev=k=>db.list.map(x=>x.f[k]).fi
  OPTS.nszg=[...new Set(Object.values(SUG.zg).flat())];
  const b=SUG.bedarf[typ]||[];
  $('chips').innerHTML=b.length?'<span class="tag">Vorschläge antippen:</span>'+b.map((x,i)=>`<button type="button" class="chip" data-chip="${i}">+ ${esc(x)}</button>`).join(''):''}
-const BASE=[['name','Name der Einrichtung','wide'],['typ','Einrichtungstyp'],['ort','Ort / Kreis'],['traeger','Träger'],['nr','Wache / Standort'],['zeit','Zeitraum / Haushaltsjahr'],['zg','Zielgruppe'],['ap','Ansprechperson'],['dat','Datum der Auskunft','','date'],['bedarf','Bedarf / Entwicklungsziel','wide','area']];
+const BASE=[['name','Name der Einrichtung','wide'],['typ','Einrichtungstyp'],['ort','Ort / Kreis'],['traeger','Träger'],['nr','Wache / Standort'],['zeit','Zeitraum'],['zg','Zielgruppe'],['ap','Ansprechperson'],['bedarf','Bedarf / Entwicklungsziel','wide','area']];
 const BUD=[['A','Zugewiesen €'],['B','Bereits bezahlt €'],['C','Offene Verpflichtungen €'],['D','Gesperrt oder zweckgebunden €'],['bsrc','Bestätigt durch / am','wide']];
 const FOE=[['quote','Förderquote %'],['deckel','Förderhöchstbetrag €'],['rahmen','Verfügbarer Förderrahmen €'],['eigen','Bestätigte Eigenmittel €'],['prog','Förderprogramm (Name)','wide']];
 
@@ -577,7 +577,7 @@ function finAuto(){const d=cur(),r=d.r||{};if(r.fin)return r.fin;const typ=d.f.t
  return[d.f.prog,...p].filter(Boolean).join('; ')}
 const angText=()=>cur().items.filter(x=>!x.done).map(x=>x.n).filter(Boolean).join('\n');
 function reqText(){const d=cur(),f=d.f,r=d.r||{},nu=d.items.filter(x=>!x.done);
- return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${tname()}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nGeplante Finanzierung: ${finAuto()}\nBedarf: ${f.bedarf||''}\n${r.sk?`Sicherheit im Team (1–10): ${r.sk}\n`:''}${(r.hz||[]).length?`Herausforderungen: ${r.hz.join(', ')}\n`:''}${(r.th||[]).length?`Wichtige Themen: ${r.th.join(', ')}\n`:''}${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}${r.mail?`\n${r.mail}`:''}${r.tel?`\n${r.tel}`:''}\n`}
+ return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${tname()}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nBedarf: ${f.bedarf||''}\n${r.sk?`Sicherheit im Team (1–10): ${r.sk}\n`:''}${(r.hz||[]).length?`Herausforderungen: ${r.hz.join(', ')}\n`:''}${(r.th||[]).length?`Wichtige Themen: ${r.th.join(', ')}\n`:''}${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}${r.mail?`\n${r.mail}`:''}${r.tel?`\n${r.tel}`:''}\n`}
 $('reqForm').addEventListener('submit',async e=>{e.preventDefault();const d=cur(),f=d.f,r=d.r||{},bad=[];
  const need=[['r_name',r.name,'Ihren Namen'],['r_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail||'')?'x':'','eine gültige E-Mail-Adresse'],['a_name',f.name,'den Namen der Einrichtung']];
  need.forEach(([id,v,t])=>{if(!String(v||'').trim()){$(id).classList.add('bad');bad.push(t)}});
@@ -604,18 +604,8 @@ function printView(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'ff';
  const open=Q.filter((q,i)=>!d.q[i]),done=Q.filter((q,i)=>d.q[i]);
  $('print').innerHTML=`<div class="ph"><div><h1>Fortbildungskompass BOS</h1><p>${esc(f.name||'Einrichtung')} · ${esc(tn)}</p></div><p>Stand: ${today}</p></div>
  <h2>Einrichtung</h2><table>${row('Ort / Kreis',f.ort)}${row('Träger',f.traeger)}${f.nr?row('Wache / Standort',f.nr):''}${row('Zeitraum',f.zeit)}${row('Zielgruppe',f.zg)}${row('Ansprechperson',f.ap)}${row('Bedarf / Ziel',f.bedarf)}</table>
- <h2>Förderwege</h2><table><tr><th>Förderweg</th><th>Status</th><th>Notiz</th></tr>${ps}</table>
- <h2>Budget der Einrichtung</h2><table>${row('Zugewiesen',isFinite(num(f.A))?eur(num(f.A)):'')}${row('Bereits bezahlt',isFinite(num(f.B))?eur(num(f.B)):'')}${row('Offene Verpflichtungen',isFinite(num(f.C))?eur(num(f.C)):'')}${row('Gesperrt / zweckgebunden',isFinite(num(f.D))?eur(num(f.D)):'')}${row('Noch frei verfügbar',isFinite(r.free)?eur(r.free):'unvollständig')}${row('Bestätigt durch / am',f.bsrc)}</table>
- <h2>Bausteine</h2><table><tr><th>Baustein</th><th>Umfang</th><th class="n">Summe</th><th>förderfähig</th></tr>${it}</table>
- <h2>Finanzierung</h2><table><tr><th></th><th class="n">mit Bewilligung</th><th class="n">ohne Bewilligung</th></tr>
- <tr><td>Kosten gesamt</td><td class="n">${eur(r.E)}</td><td class="n">${eur(r.E)}</td></tr>
- <tr><td>Förderbetrag${f.prog?' ('+esc(f.prog)+')':''}</td><td class="n">${eur(r.G)}</td><td class="n">${eur(0)}</td></tr>
- <tr><td>Bestätigte Eigenmittel</td><td class="n">${eur(r.eig)}</td><td class="n">${eur(r.eig)}</td></tr>
- <tr><td><b>Offene Lücke</b></td><td class="n"><b>${eur(r.gap)}</b></td><td class="n"><b>${eur(r.gap0)}</b></td></tr></table>
- ${r.done>0?`<p class="s">Bereits finanzierte Bausteine (${eur(r.done)}) sind nicht enthalten.</p>`:''}
- <h2>Offene Fragen</h2><ul>${open.map(q=>`<li>☐ ${esc(q)}</li>`).join('')}${done.map(q=>`<li>☑ ${esc(q)}</li>`).join('')}</ul>
- <h2>Finanzierungsvorschlag</h2><p class="v">${esc($('out').textContent)}</p>
- <p class="s">Arbeitshilfe ohne Gewähr, keine Rechts- oder Steuerberatung und keine Förderzusage. Förderbedingungen bitte bei der zuständigen Stelle bestätigen lassen. Traumapädagogik Döhler · traumapaedagogik-doehler.de</p>`}
+ <h2>Ausgewählte Angebote</h2><ul>${d.items.filter(x=>!x.done).map(x=>`<li>• ${esc(x.n||'Angebot')}</li>`).join('')||'<li>Noch keine Angebote ausgewählt</li>'}</ul>
+ <p class="s">Unverbindliche Orientierung. Anfrage: traumapaedagogik.doehler@gmail.com · 0152 28711575 · Traumapädagogik Döhler · traumapaedagogik-doehler.de</p>`}
 window.addEventListener('beforeprint',printView);
 $('bPrint').onclick=$('bPrint2').onclick=()=>{printView();try{window.print()}catch(e){}
  $('msg').textContent='Falls sich kein Druckfenster öffnet: Strg + P (Mac: ⌘ + P) oder im Browser „Teilen → Drucken“.';setTimeout(()=>$('msg').textContent='',7000)};
