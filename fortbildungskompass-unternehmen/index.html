@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fortbildungskompass Führungskräfte & Unternehmen – Traumapädagogik Döhler</title>
+<meta name="description" content="Fortbildungskompass Führungskräfte &amp; Unternehmen von Traumapädagogik Döhler: passende Seminare zu Führung, Stressmanagement, psychischer Gesundheit und Teamentwicklung für Unternehmen, Verwaltung und Organisationen in NRW finden und unverbindlich anfragen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCF6E8,#14262a);--pan:light-dark(#fff,#1c3237);--ink:light-dark(#1d2f33,#eef3f2);--mut:light-dark(#566a6e,#a9bfc1);--pri:light-dark(#35616C,#7EAFB2);--sec:#7EAFB2;--acc:light-dark(#c4562f,#f08a62);--line:light-dark(#dfd6c2,#2f4a50);--ok:light-dark(#2f7a4f,#7fd1a0);--warn:light-dark(#a8661a,#f2b25c);--no:light-dark(#9b2f2f,#f08080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:24px;color:var(--pri)}h3{font-size:17px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--pan);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--pri);background:var(--pan);color:var(--pri);font-weight:700;cursor:pointer}
+button.main{background:var(--pri);color:var(--bg)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#35616C;color:#FCF6E8;padding:28px 0 22px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header .sub{font-size:19px;font-weight:700;color:#FCF6E8;margin:4px 0 10px}
+header p{margin:6px 0 16px;color:#cfe2e3;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.bar .pick{flex:1 1 260px}
+header label{color:#cfe2e3}
+header select{background:#FCF6E8;color:#1d2f33;border:0}
+header button{background:transparent;color:#FCF6E8;border-color:#7EAFB2}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.steps a{flex:none;padding:8px 12px;border-radius:20px;color:var(--pri);text-decoration:none;font-weight:700;font-size:14px}
+nav.steps a:hover{background:var(--pan)}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Fortbildungskompass Führungskräfte &amp; Unternehmen</h1>
+  <p class="sub">Passende Seminare finden · merken · unverbindlich anfragen</p>
+  <p>Für Unternehmen, Verwaltung und Organisationen: passende Seminare und Beratung zu Führung, Stressmanagement, psychischer Gesundheit und Teamentwicklung finden und unverbindlich anfragen. Schwerpunkt NRW. <a href="../fortbildungskompass-bos/" style="color:#FCF6E8">BOS &amp; Medizin</a> · <a href="../fortbildungskompass/" style="color:#FCF6E8">Pädagogik &amp; Jugendhilfe</a></p>
+  <ol class="how"><li><b>Orientieren</b> – Einrichtung eintragen und passende Angebote ansehen.</li><li><b>Merken</b> – interessante Seminare auswählen.</li><li><b>Anfragen</b> – unverbindlich ein Angebot oder Vorgespräch anfordern.</li></ol>
+  <p class="priv"><b>Es wird nichts gespeichert.</b> Ihre Eingaben bleiben nur in diesem geöffneten Fenster. Beim Neuladen oder Schließen sind sie gelöscht. Übertragen wird nur, was Sie in Schritt 3 ausdrücklich als Anfrage absenden. <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener" style="color:#FCF6E8">Datenschutzhinweise</a></p>
+  <div class="bar">
+   <select id="sel" hidden aria-hidden="true"></select>
+   <button id="bPrint2" hidden>Drucken / PDF</button><button id="bReset">Alles zurücksetzen</button>
+  </div>
+ </div>
+</header>
+<nav class="steps"><div class="wrap">
+ <a href="#s1">1 Einrichtung</a><a href="#sem">2 Angebote</a><a href="#anfrage">3 Anfragen</a>
+</div></nav>
+
+<style>
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+section .wrap>h2{margin-bottom:6px}.hint{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.wide{grid-column:1/-1}
+</style>
+<section id="s1"><div class="wrap">
+ <h2>1 · Einrichtung</h2>
+ <p class="hint">Nur ausfüllen, was Sie schon wissen – alles andere bleibt offen und kann später ergänzt werden.</p>
+ <div class="grid" id="fBase"></div>
+</div></section>
+
+<style>
+.trust{background:var(--pan);border-left:5px solid #35616C;border-radius:8px;padding:10px 14px;margin:0 0 16px;max-width:900px}
+.nutzen{font-weight:600;color:var(--pri)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{color:var(--pri)}
+.card p{margin:0;font-size:15px}.card ul{margin:2px 0 4px;padding-left:20px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.meta span{padding:2px 9px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fit{font-size:14px;color:var(--mut)}.fit b{color:var(--ok)}
+.cb{position:relative}.cb input{padding-right:46px}.cbt{position:absolute;right:2px;top:2px;bottom:2px;min-height:0;width:42px;padding:0;border:0;background:transparent;font-size:18px;color:var(--pri)}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;max-height:280px;overflow-y:auto;background:var(--pan);border:1px solid var(--pri);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px}
+.dd button{display:block;width:100%;text-align:left;border:0;border-radius:6px;min-height:44px;padding:8px 12px;font-weight:600;color:var(--ink);background:transparent}
+.dd button small{display:block;font-weight:400;color:var(--mut)}
+.dd button.on,.dd button:hover{background:light-dark(#e6f0f0,#28454b)}
+.dd .none{padding:10px 12px;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.chip{text-align:left;min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;border-radius:18px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px;align-items:center}
+.filter label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-weight:600}
+</style>
+<section id="sem"><div class="wrap">
+ <h2>2 · Passende Angebote</h2>
+ <p class="hint">Inhalte und Umfang stimme ich mit Ihnen ab. Passend zu Ihrem Einrichtungstyp. Mit „Merken“ sammeln Sie Angebote für Ihre Anfrage; „Dieses Angebot anfragen“ führt direkt zur Anfrage. Preise auf Anfrage.</p>
+ <div class="trust"><b>Ihr Referent:</b> Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT), Traumapädagogik Döhler, Kerken. Fortbildungen und Fachberatung als Inhouse-Angebot in Ihrer Einrichtung in NRW; einzelne Formate auch online.</div>
+ <div class="filter"><label for="semTheme" style="font-weight:600">Thema</label><select id="semTheme" style="width:auto;min-width:260px"><option value="">Alle Themen</option><option value="fue">Führung und Persönlichkeit</option><option value="ges">Stress und psychische Gesundheit</option><option value="team">Team, Kommunikation und Krisen</option></select><label><input type="checkbox" class="chk" id="allSem"> Alle Seminare zeigen, nicht nur passende</label></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.paths{display:grid;gap:12px}
+.path{background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.path[data-s=gesichert]{border-left-color:var(--ok)}.path[data-s=pruefung]{border-left-color:var(--warn)}.path[data-s=moeglich]{border-left-color:var(--sec)}.path[data-s=aus]{border-left-color:var(--no);opacity:.75}
+.path p{margin:4px 0;font-size:15px}.path .tpd{color:var(--pri);font-weight:600}
+.path .zz{background:light-dark(#eef5f5,#223b40);border-radius:8px;padding:7px 10px}
+.fitsem{font-size:14px}.fitsem a{font-weight:600}
+.path a{color:var(--pri);font-size:14px}
+.note{background:light-dark(#fff3dd,#3a2f1c);border-radius:8px;padding:8px 10px;font-size:14px;margin-top:6px}
+@media(max-width:700px){.path{grid-template-columns:1fr}}
+</style>
+<section id="s2" hidden><div class="wrap">
+ <h2>3 · Passende Förderwege</h2>
+ <p class="hint">Welche Wege in Frage kommen, hängt vom Einrichtungstyp ab. Setzen Sie den Status, sobald Sie eine Auskunft haben: gesichert = schriftlich zugesagt und passend · in Prüfung = plausibel, aber nicht bewilligt · unbekannt = noch keine Auskunft.</p>
+ <div class="paths" id="paths"></div>
+</div></section>
+
+<style>
+#anfrage{background:light-dark(#e6f0f0,#1c3a40)}
+.picked{display:grid;gap:8px;margin:0 0 16px}
+.picked div{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px;font-weight:600}
+.contact{margin-top:16px;font-size:15px}
+.fbox{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.fbox>h3{color:var(--pri);margin:0 0 10px}
+.fbox .picked{margin:0}
+details.fbox summary{font-weight:700;color:var(--pri);font-size:17px}
+details.fbox summary .tag{font-weight:400;margin-left:6px}
+fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;margin-bottom:8px;padding:0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale input:checked+span{font-weight:800}
+.scale label:has(input:checked){background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.scale label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px}
+.ck{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;color:var(--ink)!important;font-size:15px!important;font-weight:400!important;cursor:pointer;padding:6px 4px;border-radius:6px}
+.ck .chk{flex:none;margin-top:1px}
+.consent .ck{font-weight:600!important}
+.err:not(:empty){background:light-dark(#fbe7e7,#3d1f1f);color:var(--no);border-radius:8px;padding:10px 12px;font-weight:700;margin:0 0 8px}
+.bad{border-color:var(--no)!important;box-shadow:0 0 0 2px light-dark(#f3c9c9,#5a2a2a)}
+.okbox{background:var(--pan);border:2px solid var(--ok);border-radius:12px;padding:18px 20px;margin-top:8px}
+.okbox h3{color:var(--ok);margin-bottom:8px}.okbox p{margin:6px 0}
+</style>
+<section id="anfrage"><div class="wrap">
+ <h2>3 · Unverbindlich anfragen</h2>
+ <p class="hint">Sie erhalten ein persönliches Angebot oder einen Termin für ein kurzes Vorgespräch. Angaben aus Schritt 1 sind schon übernommen. Mit * markierte Felder sind Pflichtfelder.</p>
+ <form id="reqForm" novalidate>
+ <div class="fbox"><h3>Ausgewählte Angebote</h3>
+ <div class="picked" id="picked"></div></div>
+
+ <div class="fbox"><h3>Kontakt</h3>
+ <div class="grid">
+  <div><label for="r_name">Ihr Name und Ihre Funktion *</label><input id="r_name" data-r="name" placeholder="z. B. Max Muster, Teamleitung" autocomplete="name"></div>
+  <div><label for="r_mail">E-Mail-Adresse *</label><input id="r_mail" data-r="mail" type="email" inputmode="email" autocomplete="email"></div>
+  <div><label for="r_tel">Telefon (optional)</label><input id="r_tel" data-r="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+  <div><label for="r_kw">Wie dürfen wir Sie kontaktieren?</label><select id="r_kw" data-r="kw"><option value="">bitte wählen</option><option>per E-Mail</option><option>telefonisch</option><option>kurzes Videogespräch</option><option>egal</option></select></div>
+ </div></div>
+
+ <div class="fbox"><h3>Einrichtung</h3>
+ <div class="grid">
+  <div class="wide"><label for="a_name">Name der Einrichtung *</label><input id="a_name" data-g="f" data-k="name"></div>
+  <div><label for="a_typ">Einrichtungstyp *</label><select id="a_typ" data-g="f" data-k="typ"></select></div>
+  <div><label for="a_ort">Ort / Kreis</label><input id="a_ort" data-g="f" data-k="ort"></div>
+ </div></div>
+
+ <div class="fbox"><h3>Ihr Vorhaben</h3>
+ <div class="grid">
+  <div><label for="r_tn">Anzahl Teilnehmende (ca.)</label><input id="r_tn" data-r="tn" inputmode="numeric"></div>
+  <div><label for="r_form">Format</label><select id="r_form" data-r="form"><option value="">bitte wählen</option><option>Präsenz in unserer Einrichtung</option><option>Online</option><option>Noch offen</option></select></div>
+  <div><label for="r_wt">Wunschzeitraum</label><input id="r_wt" data-r="wt" placeholder="z. B. Pädagogischer Tag im Frühjahr"></div>
+  
+ </div></div>
+
+ <details class="fbox" id="bedarfBox"><summary>Kurze Bedarfsfragen <span class="tag">freiwillig, ca. 1 Minute</span></summary>
+  <fieldset><legend>Wie sicher fühlt sich Ihr Team derzeit im Umgang mit stark belasteten oder herausfordernd reagierenden Menschen im Arbeitsalltag?</legend>
+   <div class="scale" id="scale"></div><div class="scl"><span>1 = sehr unsicher</span><span>10 = sehr sicher</span></div></fieldset>
+  <fieldset><legend>Was erleben Sie aktuell als besonders herausfordernd?</legend><div class="opts" id="o_hz"></div></fieldset>
+  <fieldset><legend>Welche Themen sind Ihnen besonders wichtig?</legend><div class="opts" id="o_th"></div></fieldset>
+ </details>
+
+ <div class="fbox"><label for="r_msg">Ihre Nachricht oder konkrete Frage (optional)</label><textarea id="r_msg" data-r="msg" rows="3"></textarea>
+ <p class="tag" style="margin:6px 0 0">Bitte keine Namen oder eindeutig identifizierenden Angaben zu Mitarbeitenden, Kundinnen und Kunden oder anderen Personen.</p></div>
+
+ <div class="fbox consent"><label class="ck"><input type="checkbox" class="chk" id="r_ok"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verwendet werden. *</span></label>
+ <p class="tag" style="margin:6px 0 0">Die Anfrage wird über Google Formulare an Traumapädagogik Döhler übermittelt und dort gespeichert (Google, Server auch in den USA). Die Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt. Widerruf jederzeit per E-Mail an traumapaedagogik.doehler@gmail.com. Mehr dazu in den <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweisen zu den Online-Tools</a> und in der <a href="https://traumapaedagogik-doehler.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung der Website</a>.</p></div>
+
+ <p id="reqErr" class="err" role="alert"></p>
+ <div class="row"><button type="submit" class="main" id="bSend">Anfrage absenden</button><a class="btn" id="aMail" href="#">Lieber per eigener E-Mail</a><button type="button" id="bCopyReq">Anfragetext kopieren</button></div>
+ </form>
+ <div id="reqOk" class="okbox" hidden tabindex="-1"><h3>Vielen Dank für Ihre Anfrage!</h3><p>Ihre Anfrage ist bei Traumapädagogik Döhler angekommen. Ich melde mich in den nächsten Tagen persönlich bei Ihnen.</p><p>Herzliche Grüße<br>Etienne Döhler</p><button type="button" id="bNew">Weitere Anfrage stellen</button></div>
+ <p class="contact">Lieber direkt? Traumapädagogik Döhler · E-Mail: traumapaedagogik.doehler@gmail.com · Telefon und WhatsApp Business: 0152 28711575</p>
+</div></section>
+<style>
+#rechnen .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#calcbox section{background:light-dark(#fffdf7,#182d32)}
+#calcbox h2{font-size:21px}
+</style>
+<section id="rechnen" hidden><div class="wrap">
+ <div><h2>5 · Finanzierung genau durchrechnen</h2><p class="hint" style="margin:6px 0 0">Optional – sinnvoll, sobald Ihnen ein Angebot mit Beträgen vorliegt: Budget, Kosten, Förderung, offene Fragen und ein fertiger Finanzierungsvorschlag zum Drucken.</p></div>
+ <button class="main" id="bCalc" aria-expanded="false" aria-controls="calcbox">Aufklappen</button>
+</div></section>
+<div id="calcbox" hidden>
+<style>
+table{width:100%;border-collapse:collapse;background:var(--pan);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:30px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.res div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.res small{display:block;color:var(--mut);font-weight:600}
+</style>
+<section id="s3"><div class="wrap">
+ <h2>5.1 · Budget der Einrichtung</h2>
+ <p class="hint">Zugewiesen, ausgezahlt und tatsächlich frei sind drei verschiedene Beträge. Den freien Rahmen erfahren Sie bei Geschäftsführung, Personalentwicklung, Träger oder Förderstelle; er wird nur berechnet, wenn alle vier Angaben vorliegen.</p>
+ <div class="grid" id="fBud"></div>
+ <div class="res"><div><small>Noch frei verfügbar</small><span class="big" id="free">–</span></div><div><small>Bestätigt durch / am</small><span id="freeSrc">–</span></div></div>
+</div></section>
+
+<style>
+#items input,#items select{min-height:40px;padding:6px 8px}
+#items td{padding:6px}
+.chk{width:22px;height:22px;min-height:0;accent-color:#35616C}
+.rm{border:0;color:var(--no);padding:0 10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.presets button{font-size:14px}
+.tag{font-size:13px;color:var(--mut)}
+@media(max-width:760px){#items thead{display:none}#items tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}#items td{border:0;padding:0}#items td:first-child{grid-column:1/-1}#items td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
+</style>
+<section id="s4"><div class="wrap">
+ <h2>5.2 · Kosten der Angebote</h2>
+ <p class="hint">Übernommene Angebote erscheinen hier; weitere können Sie über die Knöpfe hinzufügen. Beträge tragen Sie aus Ihrem Angebot ein (Preise auf Anfrage). „Förderfähig“ nur anhaken, wenn die Förderstelle es bestätigt hat, „schon finanziert“, wenn ein Baustein bereits bezahlt ist. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+ <div class="presets" id="presets"></div>
+ <div class="scroll"><table id="items"><thead><tr><th>Baustein</th><th>Art</th><th class="num">Anzahl</th><th class="num">Betrag €</th><th class="num">Nebenk. €</th><th class="num">Summe</th><th>Förderf.</th><th>Schon fin.</th><th></th></tr></thead><tbody></tbody></table></div>
+ <p class="hint" id="miss" style="margin-top:12px"></p>
+ <div class="res"><div><small>Kosten der geplanten Angebote</small><span class="big" id="E">–</span></div><div><small>davon förderfähig</small><span class="big" id="F">–</span></div><div><small>Schon finanziert (nicht enthalten)</small><span class="big" id="done">–</span></div></div>
+</div></section>
+
+<style>
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--line);margin:16px 0 6px}
+.stack span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.scen>div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.scen h3{margin-bottom:8px}.scen p{margin:3px 0;display:flex;justify-content:space-between;gap:10px}.scen b{font-variant-numeric:tabular-nums}
+.scen .gap b{color:var(--acc)}
+</style>
+<section id="s5"><div class="wrap">
+ <h2>5.3 · Förderung und Eigenanteil</h2>
+ <p class="hint">Förderbetrag = förderfähige Kosten × Förderquote, höchstens bis zum Förderhöchstbetrag und zum verfügbaren Rahmen. Leere Felder begrenzen nicht. Ohne bestätigte Förderquote wird kein Förderbetrag gerechnet.</p>
+ <div class="grid" id="fFoe"></div>
+ <div class="stack" id="stack"></div>
+ <div class="legend"><span><i style="background:var(--ok)"></i>Förderbetrag</span><span><i style="background:var(--sec)"></i>bestätigte Eigenmittel</span><span><i style="background:var(--acc)"></i>offene Lücke</span></div>
+ <div class="scen" id="scen"></div>
+</div></section>
+
+<style>
+.qs{display:grid;gap:8px}
+.qs label{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink);font-weight:400;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;cursor:pointer}
+</style>
+<section id="s6"><div class="wrap">
+ <h2>5.4 · Fragen, die Sie klären sollten</h2>
+ <p class="hint">Mit Geschäftsführung, Personalentwicklung oder Förderstelle. Abhaken, sobald die Antwort schriftlich vorliegt; wichtige Antworten in die Notizen der Förderwege übernehmen.</p>
+ <div class="qs" id="qs"></div>
+</div></section>
+
+<style>
+#out{white-space:pre-wrap;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--pri);font-weight:700;text-decoration:none}a.btn.main{background:var(--pri);color:var(--bg)}
+#msg:not(:empty){position:fixed;left:16px;right:16px;bottom:76px;z-index:50;background:#35616C;color:#FCF6E8;padding:12px 16px;border-radius:10px;text-align:center;font-weight:700}
+header .how{margin:0 0 14px;padding-left:22px;color:#e3eeee;max-width:70ch}header .how li{margin:3px 0}
+header .priv{background:rgba(252,246,232,.12);border-left:4px solid #7EAFB2;padding:8px 12px;border-radius:6px;color:#FCF6E8;font-size:15px}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block!important;color:#000;font:10.5pt/1.4 Arial,sans-serif}#print h1{font-size:20pt;color:#35616C;margin:0}#print h2{font-size:12pt;color:#35616C;margin:14pt 0 4pt;border-bottom:1.5pt solid #7EAFB2;padding-bottom:2pt;break-after:avoid}#print .ph{display:flex;justify-content:space-between;align-items:end;border-bottom:3pt solid #35616C;padding-bottom:6pt}#print .ph p{margin:2pt 0 0}#print table{width:100%;border-collapse:collapse;background:none;break-inside:avoid}#print th,#print td{border-bottom:.5pt solid #ccc;padding:3pt 5pt;text-align:left;vertical-align:top}#print th{width:32%;color:#333}#print .n{text-align:right;white-space:nowrap}#print ul{padding-left:0;list-style:none;margin:0}#print .v{white-space:pre-wrap}#print .s{font-size:9pt;color:#444}#print tr{break-inside:avoid}@page{margin:16mm}}
+</style>
+<section id="s7"><div class="wrap">
+ <h2>5.5 · Finanzierungsvorschlag</h2>
+ <p class="hint">Wird aus den Eingaben erzeugt. Nichts davon wird gespeichert – zum Aufbewahren drucken oder als PDF sichern. Nur bestätigte Mittel gelten als gesichert; zusätzliche Maßnahmen erst nach gesicherter Finanzierung beauftragen.</p>
+ <div id="out"></div>
+ <div class="row"><button class="main" id="bPrint">Drucken / als PDF sichern</button><button id="bCopy">Text kopieren</button><button id="bCopyAll">Gesamtübersicht kopieren</button><span id="msg"></span></div>
+</div></section>
+
+</div>
+<style>
+#s8 ol{padding-left:22px}#s8 li{margin:6px 0}#s8 a{color:var(--pri)}
+details{margin-top:20px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--pri);min-height:30px}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}footer a{color:var(--pri)}
+</style>
+<section id="s8" hidden><div class="wrap">
+ <h2>Quellen</h2>
+ <p class="hint">Stand der Recherche: Dezember 2026; die genannten Zahlen werden monatlich geprüft. Förderbedingungen ändern sich regelmäßig – bitte immer die aktuelle Fassung bei der zuständigen Stelle erfragen. Diese Übersicht ist keine Förderzusage.</p>
+ <ol id="src"></ol>
+</div></section>
+<div id="print" aria-hidden="true"></div>
+<style>
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.25);border-radius:24px;padding:10px 18px}
+body{padding-bottom:70px}
+</style>
+<a class="btn main fab" id="fab" href="#anfrage">Unverbindlich anfragen<span id="fabn"></span></a>
+
+<footer><div class="wrap">Traumapädagogik Döhler · Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT) · Kerken · Orientierungshilfe ohne Gewähr.<br><a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise zu den Online-Tools</a> · <a href="https://traumapaedagogik-doehler.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a> · <a href="https://traumapaedagogik-doehler.de/impressum/" target="_blank" rel="noopener">Impressum</a></div></footer>
+
+<script>
+{
+const eur=v=>isFinite(v)?v.toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:2}):'–';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return NaN;if(typeof v==='number')return v;let s=String(v).trim().replace(/\s|€|%/g,'');
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
+const $=id=>document.getElementById(id);
+
+const SRC=[
+ ['Fortbildungserlass Rettungsdienst NRW (MBl. NRW. 2021 S. 926): mindestens 30 Stunden jährlich','https://recht.nrw.de/mblnrw/2021-s926'],
+ ['BHKG NRW: jährliche Fortbildung der Feuerwehr (§ 32), Kosten (§ 50), Hilfsorganisationen (§ 51)','https://recht.nrw.de/lrgv/gesetz/01072021-gesetz-ueber-den-brandschutz-die-hilfeleistung-und-den-katastrophenschutz-bhkg/'],
+ ['DGUV Information 205-038: Leitfaden Psychosoziale Notfallversorgung für Einsatzkräfte','https://publikationen.dguv.de/widgets/pdf/download/article/3846'],
+ ['DGUV FBGIB-001: Gefährdungsbeurteilung psychischer Belastung ist Pflicht','https://publikationen.dguv.de/DguvWebcode/index/query/p012805'],
+ ['§ 20b SGB V: Betriebliche Gesundheitsförderung','https://www.gesetze-im-internet.de/sgb_5/__20b.html'],
+ ['GKV-Spitzenverband: Leitfaden Prävention (Fassung Dezember 2024)','https://gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/praevention__selbsthilfe__beratung/praevention/praevention_leitfaden/2024-12-19_GKV-Leitfaden_Praevention.pdf'],
+ ['Land NRW: Konzept „Psychosoziale Notfallversorgung für Einsatzkräfte“ (ÜPSNV-E, 2024)','https://www.land.nrw/pressemitteilung/psychosoziale-notfallversorgung-neues-konzept-staerkt-kraefte-belastenden']
+];
+const TYPES=[['kmu','Unternehmen (kleine und mittlere)'],['gross','Großunternehmen / Konzern'],['verw','Öffentliche Verwaltung / Behörde'],['sozial','Soziale Organisation, Verband oder Verein'],['bildung','Bildungsträger / Akademie'],['sonst','Sonstige']];
+const GTYP={kmu:'Sonstige',gross:'Sonstige',verw:'Sonstige',sozial:'Sonstige',bildung:'Sonstige',sonst:'Sonstige'};
+const ALL=['kmu','gross','verw','sozial','bildung','sonst'];
+const PATHS=[
+ {id:'rdfb',z:'Mindestens 30 Zeitstunden pro Jahr; davon bis zu 10 Stunden als Fernunterricht, mindestens 2,5 Stunden davon synchron (live).',t:['rd','hiorg','bf','lst','schule'],n:'Jährliche Rettungsdienst-Fortbildung (RettG NRW)',b:'Das nichtärztliche Personal im Rettungsdienst muss sich jedes Jahr fortbilden. Welche Inhalte angerechnet werden, entscheidet die Ärztliche Leitung Rettungsdienst (ÄLRD). Psychosoziale Themen wie Stressbewältigung, Deeskalation oder Belastung nach Einsätzen können dazugehören – die Anerkennung vorher mit der ÄLRD klären. Wachunterrichte im laufenden Einsatzdienst zählen nicht.',tpd:'Seminare als anerkennungsfähige Fortbildungsstunden; Teilnahmebescheinigung mit Zeitstunden',s:0},
+ {id:'fwfb',z:'Feuerwehrangehörige müssen jedes Jahr eine fachbezogene Fortbildung absolvieren; die Kosten tragen grundsätzlich Gemeinde bzw. Kreis.',t:['bf','ff'],n:'Jährliche Fortbildung der Feuerwehr (BHKG)',b:'Die Gemeinde sorgt für Aus- und Fortbildung ihrer Feuerwehr, weitergehende Fortbildung liegt bei Kreisen und kreisfreien Städten. Ob ein Seminar zu Belastung und Stress als Fortbildung angerechnet wird, legt die Wehrführung bzw. Leitung der Feuerwehr fest – vorher klären.',tpd:'Dienstabend, Wachausbildung oder Fortbildungstag zu Belastung, Stress und kollegialer Unterstützung',s:1},
+ {id:'gb',t:ALL,n:'Arbeitsschutz: Gefährdungsbeurteilung psychischer Belastung',b:'Psychische Belastung muss in der Gefährdungsbeurteilung berücksichtigt werden; daraus folgen Maßnahmen. Bei der Feuerwehr gilt die Verantwortung für Sicherheit und Gesundheit auch gegenüber ehrenamtlichen Einsatzkräften. Schulungen zu Stress, Belastungsreaktionen und kollegialer Unterstützung sind typische Maßnahmen und lassen sich so begründen. Finanzierung meist aus Arbeitsschutz- oder Personalbudget.',tpd:'Schulung als Maßnahme aus der Gefährdungsbeurteilung; Abstimmung mit Fachkraft für Arbeitssicherheit und Betriebsarzt',s:3},
+ {id:'psnv',t:ALL,n:'PSNV-E / PSU-Konzept der Organisation',b:'Viele Wachen und Organisationen haben ein PSU-Team oder ein Konzept zur psychosozialen Unterstützung nach belastenden Einsätzen. Vorbeugende Schulungen für alle Einsatzkräfte ergänzen die Arbeit dieser Teams – die Finanzierung läuft dann über deren Budget oder den Haushalt der Organisation. Die Seminare ersetzen keine PSU-Ausbildung nach dem NRW-Curriculum.',tpd:'Grundlagen-Schulung für alle Einsatzkräfte als Ergänzung zum PSU-Team',s:2},
+ {id:'bgf',z:'Keine feste Förderquote; Förderung projektbezogen nach den Kriterien des GKV-Leitfadens Prävention.',t:['bf','rd','hiorg','lst','schule','sonst'],n:'Betriebliche Gesundheitsförderung (§ 20b SGB V)',b:'Krankenkassen fördern Gesundheitsförderung in Betrieben und Dienststellen – vor allem für hauptamtlich Beschäftigte. Gefördert werden in der Regel Projekte mit Bedarfsanalyse und Auswertung, keine einzelne Fortbildung allein. Ansprechpartner: die Krankenkasse vieler Beschäftigter oder die regionale BGF-Koordinierungsstelle.',tpd:'Baustein „psychische Gesundheit nach Einsätzen“ in einem BGF-Projekt',s:4},
+ {id:'hio',t:['hiorg'],n:'Landeszuwendungen für Hilfsorganisationen (§ 51 BHKG)',b:'Das Land gewährt anerkannten Hilfsorganisationen nach Maßgabe des Haushaltsplans Zuwendungen für Übungen und Ausbildungen im Landesinteresse, vor allem im Katastrophenschutz. Ob ein Seminar darunter fällt, über den Landesverband klären.',tpd:'Schulung für Einheiten im Katastrophenschutz, z. B. zu Belastung in Großeinsätzen',s:1},
+ {id:'ltq',t:['lst','schule'],n:'Leitstellen-Qualifizierung und -Fortbildung',b:'Das Seminar „Psychische Belastung und Stressbewältigung in der Leitstelle“ lässt sich in die Qualifizierung oder Fortbildung des Leitstellenpersonals einplanen. Ob und wie es angerechnet wird, mit der Ausbildungsstelle, der Leitstellenleitung bzw. der ÄLRD klären.',tpd:'Seminar zur Stressbewältigung (8 UE) für Lehrgänge oder als Inhouse-Fortbildung',s:null},
+ {id:'qm',t:ALL,n:'Qualitätsmanagement / Führungskräfte- und Mitarbeiterentwicklung',b:'Führungs- und Kommunikationsseminare werden häufig über das Qualitätsmanagement oder die Personal- und Führungskräfteentwicklung finanziert. Passende Ziele dafür: klare Übergaben, frühe sachliche Konfliktklärung und mehr Handlungssicherheit in Mitarbeitergesprächen.',tpd:'Führungskräfteseminar, vertrauliche Einzelgespräche und Transfercheck nach 4–6 Wochen',s:null},
+ {id:'pe',t:ALL,n:'Eigenes Fortbildungs- und Personalentwicklungsbudget',b:'Fortbildungs-, Personalentwicklungs- oder Führungskräftebudget der Wache, des Trägers oder des Verbands prüfen. Bei Hilfsorganisationen oft über die eigene Akademie oder das Bildungswerk.',tpd:'Fortbildung, Fachberatung und Fallreflexion',s:null},
+ {id:'kom',t:['bf','ff','rd','lst','sonst'],n:'Kommune / Kreis als Träger',b:'Für Feuerwehr, kommunalen Rettungsdienst und Leitstelle ist die Kommune oder der Kreis Träger. Mittel können über den Haushalt der Feuerwehr bzw. des Rettungsdienstes eingeplant werden – rechtzeitig zur Haushaltsplanung anmelden.',tpd:'Wachübergreifende Schulung, z. B. für mehrere Löschzüge oder Rettungswachen',s:null},
+ {id:'stift',t:['ff','hiorg','sonst'],n:'Förderverein / Stiftungen',b:'Viele Freiwillige Feuerwehren und Ortsverbände haben einen Förderverein, der Fortbildungen mitfinanzieren kann. Stiftungen nur nach konkreter Recherche; antragsberechtigt sind meist gemeinnützige Vereine.',tpd:'Dienstabend oder Wochenendseminar für die Einheit',s:null}
+];
+const ZSTAND='Dezember 2026';
+const ST=[['unbekannt','unbekannt'],['pruefung','in Prüfung'],['moeglich','möglich'],['gesichert','gesichert'],['aus','ausgeschlossen']];
+const Q=['Aus welchem Budget werden Fortbildungen bei uns üblicherweise finanziert (Fortbildung, Arbeitsschutz, Qualitätsmanagement, Personal- und Führungskräfteentwicklung, Förderverein)?','Welche Mittel sind im laufenden und im nächsten Haushaltsjahr eingeplant, verbraucht oder gebunden?','Wird das Seminar als Pflichtfortbildung angerechnet (Rettungsdienst: Anerkennung durch die ÄLRD; Feuerwehr: jährliche Fortbildung)?','Läuft die Teilnahme als Dienstzeit? Wann können Ehrenamtliche teilnehmen (Dienstabend, Wochenende)?','Gibt es ein PSU-Team oder PSNV-Konzept, das eingebunden werden soll?','Ist das Thema Teil der Gefährdungsbeurteilung psychischer Belastung? Wer beauftragt und rechnet ab?'];
+const ARTS={modul8:['8 UE (360 Min.)','Modul',null],tag:['Ganzer Tag (ca. 6 Std.)','Tag',null],halb:['Halber Tag (ca. 3 Std.)','halber Tag',null],impuls:['Impuls (90 Min.)','Impuls',null],abend:['Dienstabend (ca. 2 Std.)','Abend',null],ber:['Fachberatung (90 Min.)','Termin',null],einzel:['Einzelgespräch (60 Min.)','Gespräch',null],modul:['Bedarfsanalyse / Evaluation','Modul',null],pau:['Nach Absprache','×',null]};
+const FMT={medbq:'modul8',lgesund:'modul',fuehrung:'tag',einzel:'einzel',feedback:'impuls',rd:'tag',pal:'impuls',reflex:'impuls',nerv90:'impuls',person:'halb',beratung:'ber',dienstabend:'abend'};
+const PHINT='Preise auf Anfrage. Liegt Ihnen bereits ein Angebot vor, tragen Sie die Beträge unter „Finanzierung genau durchrechnen“ ein. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.';
+const fmtOf=x=>x.art&&ARTS[x.art]?x.art:(FMT[x.id]||'pau');
+const PRE=[['Ganzer Tag','tag'],['Einzelgespräch (60 Min.)','einzel'],['Halber Tag','halb'],['Dienstabend','abend'],['Impuls (90 Min.)','impuls'],['Fachberatung (90 Min.)','ber'],['Nach Absprache','pau']];
+
+const SEM=[
+ {id:'fuehrung',k:'fue',nu:'Führungskräfte verstehen und regulieren ihre eigenen Reaktionen, sprechen schwieriges Verhalten respektvoll und klar an und regen Entwicklung an – ohne Zustimmung erzwingen zu müssen.',art:'tag',t:ALL,n:'Führung beginnt bei mir – Persönlichkeit verstehen, Verhalten reflektieren, schwierige Gespräche gestalten',zg:'Führungskräfte mit Personal- und Fachverantwortung; bis ca. 12 Personen',std:6,fmt:'Tagesseminar, 6 Std. plus Pausen; optional Einzelgespräche',inh:['Eigene Werte, Muster und Wirkung als Führungskraft reflektieren','Stress und Selbstregulation im Gespräch','Beobachtung statt Bewertung, Perspektivwechsel','Kritisches Verhalten ansprechen: Gesprächsstruktur in sechs Schritten','Gesprächstraining mit fiktiven Fällen, zweiter Versuch und Transfer'],foe:[]},
+ {id:'einzel',k:'fue',nu:'Führungskräfte bereiten vertraulich ein anstehendes Mitarbeitergespräch vor oder reflektieren eine Situation aus dem Arbeitsalltag – und nehmen einen konkreten nächsten Schritt mit.',t:ALL,n:'Vertrauliches Einzelgespräch für Führungskräfte',zg:'Führungskräfte, freiwillig; gut als Ergänzung zum Seminartag',std:1,fmt:'60 Min. je Person, Präsenz oder online',inh:['Thema bestimmt die Führungskraft selbst','Mitarbeitergespräch vorbereiten oder Situation reflektieren','Eigenen nächsten Schritt festhalten'],foe:[]},
+ {id:'feedback',k:'fue',nu:'Führungskräfte geben Feedback, das die Wirkung klar benennt und zugleich an eine Stärke des Gegenübers anknüpft.',t:ALL,n:'Feedback mit dem Entwicklungsquadrat',zg:'Führungskräfte, Teamleitungen, Ausbilderinnen und Ausbilder',std:1.5,fmt:'Impuls 90 Min. oder Baustein im Führungsseminar',inh:['Vom beobachteten Verhalten zur Stärke dahinter','Ergänzende Stärke als Entwicklungsrichtung','Feedbackgespräch an einem eigenen Fall vorbereiten'],foe:[]},
+ {id:'person',k:'fue',nu:'Die Teilnehmenden verstehen eigene Reaktionsmuster besser und gewinnen mehr Handlungsspielraum im Berufsalltag.',t:ALL,n:'Wie viele bin ich eigentlich?',zg:'Führungskräfte, Teams und Berufstätige',std:3,fmt:'Erfahrungsorientiert, Präsenz',inh:['Prägungen, innere Antreiber, Stärken','Warum ich anders reagiere, als ich will','Wertequadrat als Werkzeug'],foe:[]},
+ {id:'beratung',k:'fue',nu:'Führungskräfte bekommen Unterstützung, wenn ein Team oder einzelne Mitarbeitende stark belastet sind oder Konflikte festgefahren wirken.',t:ALL,n:'Fachberatung für Führungskräfte',zg:'Geschäftsführung, Abteilungs- und Teamleitungen, Personalverantwortliche',std:1.5,fmt:'Einzeln oder im Leitungsteam; Präsenz oder online',inh:['Belastung im Team einschätzen','Gespräche mit Betroffenen vorbereiten','Nächste Schritte und passende Unterstützung planen'],foe:[]},
+ {id:'stress',k:'ges',nu:'Woran merken Sie, dass Ihre Anspannung steigt? Sie lernen, Stresssignale in Körper, Gedanken und Verhalten wahrzunehmen, und erproben kurze Atem- und Aufmerksamkeitsübungen für belastende Momente und für das Abschalten nach der Arbeit.',t:ALL,n:'Stressmanagement und Selbstregulation',zg:'Mitarbeitende, Teams und Führungskräfte',std:null,fmt:'Kurzseminar, Praxistag oder Vertiefung; Präsenz oder online',inh:['Persönliche Stresssignale erkennen','Kurze Übungen zur Selbstregulation','Erholung nach der Arbeit'],foe:[]},
+ {id:'nerv90',k:'ges',nu:'Ein verständlicher Einstieg: Was im Nervensystem bei Stress passiert – und was beim Runterkommen hilft.',t:ALL,n:'In 90 Minuten das Nervensystem verstehen',zg:'Alle Berufsgruppen; auch als offener Online-Impuls',std:1.5,fmt:'Online oder Präsenz, z. B. als Gesundheitstag-Impuls',inh:['Nervensystem als Steuerzentrale','Sicherheit und Gefahr – altes System in moderner Arbeitswelt','Wasserglas-Modell und Erholung','Positiver, befähigender Abschluss'],foe:[]},
+ {id:'gesund',k:'ges',nu:'Psychische Gesundheit wird Teil guter Arbeit: Belastungen früh erkennen, Ressourcen stärken, Arbeitsbedingungen verbessern – und die Wirkung überprüfen.',t:ALL,n:'Gesunde Organisation – Baukasten für psychische Gesundheit',zg:'Organisation als Ganzes: Leitung, Personalentwicklung bzw. BGM, Führungskräfte und Mitarbeitende',std:null,fmt:'Einstieg als Workshop; optional als gemeinsam abgestimmtes Pilotprojekt',inh:['Bestandsaufnahme und Bedarfsanalyse','Stressmanagement und Selbstregulation','Teamkultur und kollegiale Unterstützung','Führung und gesundheitsförderliche Arbeitsbedingungen','Evaluation und Nachsteuerung'],foe:[]},
+ {id:'krisen',k:'team',nu:'Wie sprechen Sie eine Kollegin oder einen Kollegen nach einem belastenden Ereignis an? Sie üben, ein Gespräch anzubieten, aufmerksam zuzuhören und gemeinsam zu klären, welche Unterstützung gerade gewünscht ist – und erkennen die Grenzen der eigenen Rolle.',t:ALL,n:'Psychosoziale Krisenbegleitung',zg:'Führungskräfte, Personalverantwortliche, Kolleginnen und Kollegen mit Unterstützungsrolle',std:null,fmt:'Seminar oder Praxistag; Präsenz oder online',inh:['Gespräch nach einem belastenden Ereignis anbieten','Aufmerksam zuhören, Bedarf klären','Grenzen der eigenen Rolle, Vermittlung weiterführender Hilfe'],foe:[]},
+ {id:'belastung',k:'team',nu:'Ihr Team kann kollegiale Gespräche nach belastenden Situationen freiwillig, sicher und strukturiert führen – und erkennt, wann weitere Hilfe nötig ist.',art:'tag',t:ALL,n:'Belastungen teilen, Perspektiven entwickeln – Strukturierte kollegiale Gespräche im Arbeitsalltag',zg:'Teams aus Unternehmen, Verwaltung und sozialen Organisationen; 10–16 Personen',std:6,fmt:'Tagesseminar, 6 Std. plus Pausen',inh:['Belastung und Stressreaktionen einordnen – ohne vorschnelle Pathologisierung','Gesprächsmodell in sechs Schritten mit Moderationskarte','Drei Übungsrunden mit Rollenwechsel','Grenzen erkennen und passende Unterstützung vermitteln','Freiwillig: keine Therapie'],foe:[]},
+ {id:'team',k:'team',nu:'Teams stärken Zusammenarbeit und Kommunikation – gerade dann, wenn Druck, Veränderungen oder Konflikte den Alltag prägen.',t:ALL,n:'Teamentwicklung: Kommunikation und Zusammenarbeit',zg:'Teams und ihre Leitungen',std:null,fmt:'Workshop, Teamtag oder Inhouse-Reihe; Inhalte nach Absprache',inh:['Kommunikation und Beziehungskompetenz','Zusammenarbeit unter Druck','Konflikte früh und sachlich klären'],foe:[]}
+];
+const allSems=()=>SEM.concat(db.sem||[]);
+function isPicked(x){return cur().items.some(it=>it.n===x.n&&!it.done)}
+function addSem(x){const a=fmtOf(x);cur().items.push({n:x.n,a,m:1,s:ARTS[a][2]??'',nk:0,ff:false,done:false})}
+function sems(){const d=cur(),typ=d.f.typ||'',all=$('allSem').checked;
+ const th=$('semTheme').value;const list=allSems().filter(x=>(all||!typ||x.t.includes(typ))&&(!th||x.k===th));
+ $('cards').innerHTML=list.map(x=>{const a=fmtOf(x),price=ARTS[a][2];
+  const fit=(x.foe||[]).map(id=>{const p=PATHS.find(q=>q.id===id);if(!p||!p.t.includes(typ))return'';const s=(d.p[id]||{}).s;return s==='aus'?'':(s==='gesichert'||s==='pruefung'||s==='moeglich'?`<b>${esc(p.n)}</b>`:esc(p.n))}).filter(Boolean);
+  const sel=isPicked(x);return`<div class="card" id="card-${esc(x.id)}"><div class="meta">${x.std?`<span>ca. ${String(x.std).replace('.',',')} Std.</span>`:''}${x.fmt?`<span>${esc(x.fmt)}</span>`:''}</div>
+  <h3>${esc(x.n)}</h3>${x.nu?`<p class="nutzen">Ziel: ${esc(x.nu)}</p>`:''}<p>${esc(x.zg)}</p><ul>${(x.inh||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+  
+  <div class="row" style="margin-top:auto"><button class="main" data-ask="${esc(x.id)}">Dieses Angebot anfragen</button><button data-take="${esc(x.id)}" aria-pressed="${sel}">${sel?'✓ Gemerkt':'Merken'}</button>${x.own?`<button class="rm" data-semdel="${esc(x.id)}" aria-label="Seminar löschen">✕</button>`:''}</div></div>`}).join('')||'<p class="hint">Keine Seminare für diesen Typ.</p>'}
+const ORTE=['Bielefeld','Bochum','Bonn','Bottrop','Dortmund','Duisburg','Düsseldorf','Essen','Gelsenkirchen','Hagen','Hamm','Herne','Köln','Krefeld','Leverkusen','Mönchengladbach','Mülheim an der Ruhr','Münster','Oberhausen','Remscheid','Solingen','Wuppertal','StädteRegion Aachen','Kreis Borken','Kreis Coesfeld','Kreis Düren','Ennepe-Ruhr-Kreis','Kreis Euskirchen','Kreis Gütersloh','Kreis Heinsberg','Kreis Herford','Hochsauerlandkreis','Kreis Höxter','Kreis Kleve','Kreis Lippe','Märkischer Kreis','Kreis Mettmann','Kreis Minden-Lübbecke','Oberbergischer Kreis','Kreis Olpe','Kreis Paderborn','Kreis Recklinghausen','Rhein-Erft-Kreis','Rheinisch-Bergischer Kreis','Rhein-Kreis Neuss','Rhein-Sieg-Kreis','Kreis Siegen-Wittgenstein','Kreis Soest','Kreis Steinfurt','Kreis Unna','Kreis Viersen','Kreis Warendorf','Kreis Wesel'];
+const SUG={
+ traeger:{kmu:['Inhabergeführtes Unternehmen','GmbH / KG'],gross:['Konzern','Unternehmensgruppe'],verw:['Kommune / Kreis','Landesbehörde','Bundesbehörde'],sozial:['Wohlfahrtsverband','Gemeinnütziger Verein','Stiftung'],bildung:['Bildungswerk','Akademie','Privater Bildungsträger'],sonst:['Verband','Kammer','Sonstige Organisation']},
+ zg:{kmu:['Führungskräfte','Gesamtes Team','Geschäftsführung'],gross:['Führungskräfte','Abteilung / Team','Nachwuchsführungskräfte'],verw:['Führungskräfte','Sachgebiet / Team','Beschäftigte mit Publikumsverkehr'],sozial:['Leitungskräfte','Mitarbeitende','Ehrenamtliche'],bildung:['Dozierende','Lehrgangsteilnehmende','Leitung'],sonst:['Führungskräfte','Team']},
+ ap:{kmu:['Geschäftsführung','Personalverantwortliche'],gross:['Personalentwicklung','Betriebliches Gesundheitsmanagement','Bereichsleitung'],verw:['Personalentwicklung','Behördliches Gesundheitsmanagement','Amtsleitung'],sozial:['Geschäftsführung','Bereichsleitung','Personalentwicklung'],bildung:['Leitung','Programmplanung'],sonst:['Leitung','Personalentwicklung']},
+ bedarf:{kmu:['Führungskräfte in schwierigen Gesprächen stärken.','Stress und Belastung im Team reduzieren.','Zusammenarbeit und Kommunikation verbessern.'],gross:['Führungskräfteentwicklung mit Praxisbezug.','Psychische Gesundheit als Teil des BGM.','Teams in Veränderungsphasen stabilisieren.'],verw:['Führungskräfte in Mitarbeitergesprächen stärken.','Belastung durch Publikumsverkehr und Arbeitsdichte reduzieren.','Psychische Gesundheit im Gesundheitsmanagement verankern.'],sozial:['Leitungskräfte entlasten und stärken.','Mitarbeitende nach belastenden Situationen unterstützen.','Selbstfürsorge im Team stärken.'],bildung:['Dozierende für Stress und Belastung sensibilisieren.','Stressbewältigung als Lehrgangsbaustein.'],sonst:['Stress und Belastung im Arbeitsalltag besser regulieren.','Führung und Zusammenarbeit stärken.']},
+ zeit:(()=>{const n=new Date(),y=n.getFullYear(),r=[];for(let i=0;i<3;i++){const a=y+i;r.push(`1. Quartal ${a}`,`2. Quartal ${a}`,`3. Quartal ${a}`,`4. Quartal ${a}`,`Geschäftsjahr ${a}`)}return r})(),
+ bsrc:[]
+};
+const OPTS={},HINT={};
+const SUGKEYS=['name','ort','traeger','zg','ap','zeit','bsrc','prog'];
+function dls(){const d=cur(),typ=d.f.typ||'',prev=k=>db.list.map(x=>x.f[k]).filter(Boolean);
+ const pick=k=>{switch(k){case'ort':return ORTE;case'traeger':case'zg':case'ap':return typ?(SUG[k][typ]||[]):Object.values(SUG[k]).flat();case'zeit':case'bsrc':return SUG[k];
+  case'prog':return PATHS.filter(p=>p.t.includes(typ)).map(p=>p.n);default:return[]}};
+ SUGKEYS.forEach(k=>OPTS[k]=[...new Set(prev(k).concat(pick(k)))]);
+ OPTS.nszg=[...new Set(Object.values(SUG.zg).flat())];
+ const b=SUG.bedarf[typ]||[];
+ $('chips').innerHTML=b.length?'<span class="tag">Vorschläge antippen:</span>'+b.map((x,i)=>`<button type="button" class="chip" data-chip="${i}">+ ${esc(x)}</button>`).join(''):''}
+const BASE=[['name','Name der Einrichtung','wide'],['typ','Einrichtungstyp'],['ort','Ort / Kreis'],['traeger','Träger'],['nr','Standort / Abteilung'],['zeit','Zeitraum'],['zg','Zielgruppe'],['ap','Ansprechperson'],['bedarf','Bedarf / Entwicklungsziel','wide','area']];
+const BUD=[['A','Zugewiesen €'],['B','Bereits bezahlt €'],['C','Offene Verpflichtungen €'],['D','Gesperrt oder zweckgebunden €'],['bsrc','Bestätigt durch / am','wide']];
+const FOE=[['quote','Förderquote %'],['deckel','Förderhöchstbetrag €'],['rahmen','Verfügbarer Förderrahmen €'],['eigen','Bestätigte Eigenmittel €'],['prog','Förderprogramm (Name)','wide']];
+
+function blank(){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:{typ:''},p:{},q:{},items:[]}}
+function sample(){return blank()}
+
+let db=null;
+if(!db||!Array.isArray(db.list)||!db.list.length){const s=sample();db={list:[s],cur:s.id}}
+const cur=()=>db.list.find(x=>x.id===db.cur)||db.list[0];
+const save=()=>{};
+
+function field(group,[k,l,cls,kind]){const id=group+'_'+k;let inp;
+ if(k==='typ')inp=`<select id="${id}" data-g="${group}" data-k="${k}"><option value="">bitte wählen</option>${TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+ else if(kind==='area')inp=`<textarea id="${id}" rows="3" data-g="${group}" data-k="${k}"></textarea>${k==='bedarf'?'<div class="chips" id="chips"></div>':''}`;
+ else inp=`<input id="${id}" ${kind==='date'?'type="date"':(/€|%/.test(l)?'inputmode="decimal"':'')} data-g="${group}" data-k="${k}"${SUGKEYS.includes(k)?` data-sug="${k}" autocomplete="off" placeholder="Auswählen oder eintippen" role="combobox" aria-expanded="false"`:''}>`;
+ if(SUGKEYS.includes(k))inp=`<div class="cb">${inp}<button type="button" class="cbt" tabindex="-1" aria-label="Auswahlliste öffnen">▾</button></div>`;
+ return`<div class="${cls||''}"><label for="${id}">${l}</label>${inp}</div>`}
+$('fBase').innerHTML=BASE.map(x=>field('f',x)).join('');
+$('fBud').innerHTML=BUD.map(x=>field('f',x)).join('');
+$('fFoe').innerHTML=FOE.map(x=>field('f',x)).join('');
+$('a_typ').innerHTML='<option value="">bitte wählen</option>'+TYPES.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('presets').innerHTML=PRE.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('')+`<button data-pre="x">+ Leerer Baustein</button>`;
+$('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
+$('qs').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" class="chk" data-q="${i}">${esc(q)}</label>`).join('');
+
+function fill(){const d=cur();
+ $('sel').innerHTML=db.list.map(x=>`<option value="${x.id}">${esc(x.f.name||'Ohne Namen')}</option>`).join('');$('sel').value=d.id;
+ document.querySelectorAll('[data-g=f]').forEach(e=>e.value=d.f[e.dataset.k]??'');
+ document.querySelectorAll('[data-q]').forEach(e=>e.checked=!!d.q[e.dataset.q]);
+ document.querySelectorAll('[data-r]').forEach(e=>e.value=(d.r||{})[e.dataset.r]||'');
+ bedarf();$('r_ok').checked=false;
+ dls();paths();sems();items();calc()}
+
+function paths(){const d=cur(),typ=d.f.typ||'';
+ $('paths').innerHTML=PATHS.filter(p=>p.t.includes(typ)).map(p=>{const v=d.p[p.id]||{};const s=v.s||'unbekannt';
+  const src=p.s!=null?`<a href="${SRC[p.s][1]}">Quelle: ${esc(SRC[p.s][0])}</a>`:'';
+  const mg=p.id==='scp'?`<div class="note">Teilnahme immer anhand der Schulnummer in der <a href="${SRC[6][1]}">offiziellen Teilnehmerliste</a> prüfen.</div>`:'';
+  return`<div class="path" data-s="${s}"><div><h3>${esc(p.n)}</h3><p>${esc(p.b)}</p>${p.z?`<p class="zz"><b>Zahlen laut Quelle (Stand ${ZSTAND}):</b> ${esc(p.z)}</p>`:''}<p class="tpd">So kann Traumapädagogik Döhler unterstützen: ${esc(p.tpd)}</p>${(()=>{const m=allSems().filter(x=>(x.foe||[]).includes(p.id)&&x.t.includes(typ));return m.length?`<p class="fitsem">Passende Angebote: ${m.map(x=>`<a href="#card-${esc(x.id)}">${esc(x.n.split(' – ')[0])}</a>`).join(' · ')}</p>`:''})()}${src}${mg}</div>
+  <div><label for="ps_${p.id}">Status</label><select id="ps_${p.id}" data-p="${p.id}" data-pk="s">${ST.map(([k,t])=>`<option value="${k}"${k===s?' selected':''}>${t}</option>`).join('')}</select>
+  <label for="pn_${p.id}" style="margin-top:8px">Notiz / Auskunft</label><textarea id="pn_${p.id}" rows="2" data-p="${p.id}" data-pk="n">${esc(v.n||'')}</textarea></div></div>`}).join('')}
+
+function items(){const d=cur();
+ $('items').tBodies[0].innerHTML=d.items.map((it,i)=>`<tr data-i="${i}">
+ <td data-l="Baustein"><input aria-label="Baustein" data-it="n" value="${esc(it.n)}"></td>
+ <td data-l="Art"><select aria-label="Art" data-it="a">${Object.entries(ARTS).map(([k,v])=>`<option value="${k}"${k===it.a?' selected':''}>${v[0]}</option>`).join('')}</select></td>
+ <td data-l="Anzahl (${(ARTS[it.a]||ARTS.pau)[1]})"><input aria-label="Anzahl" data-it="m" inputmode="decimal" value="${esc(it.m)}"></td>
+ <td data-l="Betrag €"><input aria-label="Betrag" data-it="s" inputmode="decimal" placeholder="aus Ihrem Angebot" value="${esc(it.s)}"></td>
+ <td data-l="Nebenkosten €"><input aria-label="Nebenkosten" data-it="nk" inputmode="decimal" value="${esc(it.nk)}"></td>
+ <td data-l="Summe" class="num" data-sum="${i}"></td>
+ <td data-l="Förderfähig"><input type="checkbox" class="chk" aria-label="förderfähig" data-it="ff"${it.ff?' checked':''}></td>
+ <td data-l="Schon finanziert"><input type="checkbox" class="chk" aria-label="schon finanziert" data-it="done"${it.done?' checked':''}></td>
+ <td><button class="rm" data-rm="${i}" aria-label="Baustein entfernen">✕</button></td></tr>`).join('')||`<tr><td colspan="9" class="tag">Noch keine Bausteine – oben hinzufügen.</td></tr>`}
+
+const sumIt=it=>{const m=num(it.m),s=num(it.s),nk=num(it.nk);return(isFinite(m)?m:0)*(isFinite(s)?s:0)+(isFinite(nk)?nk:0)};
+function calc(){const d=cur(),f=d.f;
+ d.items.forEach((it,i)=>{const c=document.querySelector(`[data-sum="${i}"]`);if(c)c.textContent=eur(sumIt(it))});
+ const A=num(f.A),B=num(f.B),C=num(f.C),D=num(f.D);
+ const free=[A,B,C,D].every(isFinite)?Math.max(0,A-B-C-D):NaN;
+ $('free').textContent=isFinite(free)?eur(free):'unvollständig';$('freeSrc').textContent=f.bsrc||'nicht bestätigt';
+ const nu=d.items.filter(x=>!x.done),E=nu.reduce((a,x)=>a+sumIt(x),0),F=nu.filter(x=>x.ff).reduce((a,x)=>a+sumIt(x),0),done=d.items.filter(x=>x.done).reduce((a,x)=>a+sumIt(x),0);
+ const miss=nu.filter(x=>!isFinite(num(x.s))).length;d._miss=miss;
+ $('miss').textContent=miss?`${miss} Baustein${miss>1?'e':''} noch ohne Betrag. Preise auf Anfrage – liegt Ihnen ein Angebot vor, tragen Sie die Beträge ein, um zu rechnen.`:'';
+ $('E').textContent=eur(E);$('F').textContent=eur(F);$('done').textContent=eur(done);
+ const q=num(f.quote),lim=[num(f.deckel),num(f.rahmen)].filter(isFinite);
+ const G=isFinite(q)?Math.max(0,Math.min(F*q/100,...lim)):0;
+ const eig=isFinite(num(f.eigen))?num(f.eigen):0;
+ const own=E-G,gap=Math.max(0,own-eig),gap0=Math.max(0,E-eig);
+ const r={E,F,G,own,eig,gap,gap0,done,free,q};d._r=r;
+ const w=v=>E>0?(Math.max(0,v)/E*100).toFixed(2)+'%':'0';
+ const ec=Math.min(eig,own);
+ $('stack').innerHTML=E>0?`<span style="width:${w(G)};background:var(--ok)" title="Förderung"></span><span style="width:${w(ec)};background:var(--sec)" title="Eigenmittel"></span><span style="width:${w(gap)};background:var(--acc)" title="Lücke"></span>`:'';
+ const lim2=isFinite(q)?(G<F*q/100?' (begrenzt durch Deckel/Rahmen)':''):' – keine Quote eingetragen';
+ $('scen').innerHTML=`<div><h3>Mit Bewilligung</h3><p>Kosten gesamt<b>${eur(E)}</b></p><p>Förderbetrag${esc(lim2)}<b>${eur(G)}</b></p><p>Eigenanteil<b>${eur(own)}</b></p><p>Bestätigte Eigenmittel<b>${eur(eig)}</b></p><p class="gap">Offene Lücke<b>${eur(gap)}</b></p></div>
+ <div><h3>Ohne Bewilligung</h3><p>Kosten gesamt<b>${eur(E)}</b></p><p>Bestätigte Eigenmittel<b>${eur(eig)}</b></p><p class="gap">Offene Lücke<b>${eur(gap0)}</b></p>${isFinite(free)?`<p>Noch frei verfügbares Budget<b>${eur(free)}</b></p>`:''}</div>`;
+ text()}
+
+function text(){const d=cur(),f=d.f,r=d._r,nu=d.items.filter(x=>!x.done);
+ const mass=nu.map(x=>x.n).filter(Boolean).join(', ')||'[Maßnahmen]';
+ let t=`Für ${f.name||'[Einrichtung]'} empfehlen wir ${mass} mit dem Ziel ${f.bedarf?f.bedarf.replace(/\s+$/,'').replace(/\.$/,''):'[Entwicklungsziel]'}. Die Gesamtkosten betragen ${eur(r.E)}. Davon sind ${eur(Math.min(r.eig,r.E))} durch bestätigte Mittel gedeckt.`;
+ t+=r.G>0?` Für ${eur(r.G)} prüfen wir ${f.prog||'[Förderprogramm]'}. Der verbleibende Eigenanteil beträgt im Bewilligungsfall ${eur(r.gap)}; ohne Bewilligung ${eur(r.gap0)}.`:` Eine Förderung ist noch nicht beziffert; ohne weitere Mittel bleiben ${eur(r.gap0)} offen.`;
+ if(r.done>0)t+=` Bereits finanzierte Bausteine (${eur(r.done)}) sind darin nicht enthalten.`;
+ if(d._miss)t+=` Für ${d._miss} Baustein${d._miss>1?'e':''} liegt noch kein Betrag vor (Preis auf Anfrage); die Summe ist daher vorläufig.`;
+ t+=` Die Beauftragung zusätzlicher Maßnahmen erfolgt erst nach gesicherter Finanzierung.\n\n${PHINT}`;
+ mail();picked();
+ $('out').textContent=t}
+
+function overview(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'';
+ const L=[`FORTBILDUNGSKOMPASS FÜHRUNGSKRÄFTE & UNTERNEHMEN – ${f.name||'Einrichtung'}`,`Ort: ${f.ort||'offen'} · Träger: ${f.traeger||'offen'} · Standort: ${f.nr||'–'} · Zeitraum: ${f.zeit||'offen'}`,`Ansprechperson: ${f.ap||'offen'} · Auskunft vom: ${f.dat||'offen'}`,`Bedarf: ${f.bedarf||'offen'}`,'','FÖRDERWEGE'];
+ PATHS.filter(p=>p.t.includes(typ)).forEach(p=>{const v=d.p[p.id]||{};L.push(`- ${p.n}: ${(ST.find(s=>s[0]===(v.s||'unbekannt'))||[])[1]}${v.n?' – '+v.n:''}`)});
+ L.push('','BUDGET',`Freier Rahmen: ${isFinite(r.free)?eur(r.free):'unvollständig'} (bestätigt: ${f.bsrc||'nein'})`,'','BAUSTEINE');
+ d.items.forEach(x=>L.push(`- ${x.n||'Baustein'}: ${eur(sumIt(x))}${x.done?' (schon finanziert)':''}${x.ff?' (förderfähig)':''}`));
+ L.push('','RECHNUNG',`Kosten gesamt: ${eur(r.E)} · förderfähig: ${eur(r.F)} · Förderbetrag: ${eur(r.G)}`,`Eigenanteil: ${eur(r.own)} · bestätigte Eigenmittel: ${eur(r.eig)} · Lücke mit Bewilligung: ${eur(r.gap)} · ohne: ${eur(r.gap0)}`,'','OFFENE FRAGEN');
+ Q.forEach((q,i)=>{if(!d.q[i])L.push('☐ '+q)});
+ L.push('','VORSCHLAG',$('out').textContent);return L.join('\n')}
+
+async function copy(s){try{await navigator.clipboard.writeText(s);$('msg').textContent='Kopiert.'}catch(e){$('msg').textContent='Kopieren nicht erlaubt – Text markieren und kopieren.'}setTimeout(()=>$('msg').textContent='',2500)}
+
+document.addEventListener('input',e=>{const el=e.target,d=cur();
+ if(el.dataset.g==='f'){d.f[el.dataset.k]=el.value;document.querySelectorAll(`[data-g=f][data-k="${el.dataset.k}"]`).forEach(x=>{if(x!==el)x.value=el.value});el.classList.remove('bad');if(el.dataset.k==='typ'){paths();sems();dls()}if(el.dataset.k==='name')$('sel').options[$('sel').selectedIndex].text=el.value||'Ohne Namen'}
+ else if(el.id==='allSem'||el.id==='semTheme'){sems();return}
+ else if(el.dataset.r){(d.r=d.r||{})[el.dataset.r]=el.value;el.classList.remove('bad');mail();return}
+ else if(el.dataset.b){const r=d.r=d.r||{},k=el.dataset.b;if(k==='sk')r.sk=el.value;else{const s=new Set(r[k]||[]);el.checked?s.add(el.value):s.delete(el.value);r[k]=[...s]}mail();return}
+ else if(el.id==='r_ok'){$('r_ok').closest('.fbox').classList.remove('bad');return}
+ else if(el.dataset.p){const p=d.p[el.dataset.p]=d.p[el.dataset.p]||{};p[el.dataset.pk]=el.value;if(el.dataset.pk==='s')el.closest('.path').dataset.s=el.value}
+ else if(el.dataset.it){const i=+el.closest('tr').dataset.i;d.items[i][el.dataset.it]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.it==='a'){const a=ARTS[el.value];d.items[i].s=a[2]??'';items()}}
+ else if(el.dataset.q!=null)d.q[el.dataset.q]=el.checked;
+ else return;calc();save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=cur();
+ if(b.dataset.pre!=null){const p=PRE[b.dataset.pre];d.items.push(p?{n:p[0],a:p[1],m:1,s:ARTS[p[1]][2]??'',nk:0,ff:false,done:false}:{n:'',a:'pau',m:1,s:'',nk:0,ff:false,done:false});items();calc();save()}
+ else if(b.dataset.chip!=null){const t=(SUG.bedarf[d.f.typ||'']||[])[+b.dataset.chip];if(t){d.f.bedarf=((d.f.bedarf||'').trim()+' '+t).trim();$('f_bedarf').value=d.f.bedarf;calc();save()}}
+ else if(b.dataset.take!=null||b.dataset.ask!=null){const id=b.dataset.take??b.dataset.ask,x=allSems().find(z=>z.id===id);if(x){const k=d.items.findIndex(it=>it.n===x.n&&!it.done);
+  if(b.dataset.ask!=null){if(k<0)addSem(x);location.hash='';$('anfrage').scrollIntoView({behavior:'smooth'})}else if(k<0)addSem(x);else d.items.splice(k,1);
+  items();calc();sems();paths()}}
+ else if(b.dataset.unpick!=null){d.items.splice(+b.dataset.unpick,1);items();calc();sems();paths()}
+ else if(b.dataset.semdel!=null){db.sem=(db.sem||[]).filter(z=>z.id!==b.dataset.semdel);save();sems()}
+ else if(b.dataset.rm!=null){d.items.splice(+b.dataset.rm,1);items();calc();save()}});
+$('sel').onchange=e=>{db.cur=e.target.value;save();fill()};
+$('bReset').onclick=()=>{const b=$('bReset');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich alles löschen?';setTimeout(()=>{b.dataset.arm='';b.textContent='Alles zurücksetzen'},3000);return}
+ b.dataset.arm='';b.textContent='Alles zurücksetzen';const n=blank();db={list:[n],cur:n.id};fill();scrollTo(0,0)};
+document.addEventListener('change',e=>{if(SUGKEYS.includes(e.target.dataset.k))dls()});
+let ddEl=null,ddIn=null,ddI=-1;
+function ddClose(){if(ddEl){ddEl.remove();ddEl=null}if(ddIn)ddIn.setAttribute('aria-expanded','false');ddIn=null;ddI=-1}
+function ddOpen(inp,all){const o=OPTS[inp.dataset.sug]||[],v=inp.value.trim().toLowerCase();
+ const list=(all||!v||o.some(x=>x.toLowerCase()===v))?o:o.filter(x=>x.toLowerCase().includes(v));
+ if(ddIn!==inp){ddClose();ddIn=inp}
+ if(!ddEl){ddEl=document.createElement('div');ddEl.className='dd';ddEl.setAttribute('role','listbox');inp.parentNode.appendChild(ddEl)}
+ inp.setAttribute('aria-expanded','true');ddI=-1;
+ ddEl.innerHTML=list.length?list.map((x,i)=>`<button type="button" role="option" data-dd="${i}" tabindex="-1">${esc(x)}${HINT[x]&&inp.dataset.sug==='quote'?`<small>${esc(HINT[x])}</small>`:''}</button>`).join(''):'<div class="none">Kein Vorschlag – einfach weiter eintippen.</div>';
+ ddEl._list=list}
+function ddPick(i){const inp=ddIn,x=ddEl&&ddEl._list[i];if(x==null)return;inp.value=x;
+ inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));ddClose()}
+document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.sug)ddOpen(e.target,true);else if(ddEl&&!ddEl.contains(e.target))ddClose()});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.sug&&e.isTrusted)ddOpen(e.target)});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.dd,.cbt'))e.preventDefault()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-dd]');if(o){ddPick(+o.dataset.dd);return}
+ const t=e.target.closest('.cbt');if(t){const inp=t.parentNode.querySelector('input');if(ddIn===inp&&ddEl)ddClose();else{inp.focus();ddOpen(inp,true)}return}
+ if(ddEl&&!e.target.closest('.cb'))ddClose()});
+document.addEventListener('keydown',e=>{if(!ddEl||e.target!==ddIn)return;const n=ddEl._list.length;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!n)return;ddI=(ddI+(e.key==='ArrowDown'?1:-1)+n)%n;
+  [...ddEl.querySelectorAll('[data-dd]')].forEach((b,i)=>{b.classList.toggle('on',i===ddI);if(i===ddI)b.scrollIntoView({block:'nearest'})})}
+ else if(e.key==='Enter'&&ddI>=0){e.preventDefault();ddPick(ddI)}else if(e.key==='Escape'||e.key==='Tab')ddClose()});
+try{const fio=new IntersectionObserver(es=>{$('fab').style.display=es[0].isIntersecting?'none':''});fio.observe($('anfrage'))}catch(e){}
+$('bCalc').onclick=()=>{const box=$('calcbox'),o=box.hidden;box.hidden=!o;$('bCalc').setAttribute('aria-expanded',String(o));$('bCalc').textContent=o?'Zuklappen':'Aufklappen'};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&$('calcbox').contains(t)&&$('calcbox').hidden)$('bCalc').click()});
+$('bCopy').onclick=()=>copy($('out').textContent);
+$('bCopyAll').onclick=()=>copy(overview());
+$('bCopyReq').onclick=()=>copy(reqText());
+function picked(){const d=cur(),nu=d.items.map((x,i)=>[x,i]).filter(([x])=>!x.done);
+ $('picked').innerHTML=nu.length?nu.map(([x,i])=>`<div><span>${esc(x.n||'Angebot')}</span><button type="button" class="rm" data-unpick="${i}" aria-label="Entfernen">✕</button></div>`).join(''):'<p class="hint" style="margin:0">Noch nichts ausgewählt – unter „Passende Angebote“ auf „Merken“ tippen. Sie können auch ohne Auswahl anfragen.</p>';
+ const n=nu.length;$('fabn').textContent=n?` (${n})`:''}
+const GF='https://docs.google.com/forms/d/e/1FAIpQLSd6WVTlZ-7XUUmzoD7mHiC3o2KGihIR_vUqDGuH2bOB-UNawA/formResponse';
+const GE={name:'entry.1245993748',mail:'entry.866098370',tel:'entry.1019251379',kw:'entry.2123782357',ein:'entry.881576279',typ:'entry.569158011',ort:'entry.1986648388',ang:'entry.580353020',tn:'entry.1452370090',form:'entry.584197985',wt:'entry.1991023175',fin:'entry.682403767',sk:'entry.550789254',hz:'entry.1643915172',th:'entry.1679475289',msg:'entry.34994342',ok:'entry.1834847134'};
+const OKTXT='Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verwendet werden.';
+const HZ=[['belastende Einsätze oder Ereignisse','belastende Ereignisse im Arbeitsalltag'],['eigene emotionale Belastung im Team','emotionale Belastung im Team'],['starke Wut oder aggressive Reaktionen','Wut oder Aggression, z. B. von Kundschaft oder im Team'],['belastende Gespräche mit Eltern oder Angehörigen','belastende Gespräche mit Kundschaft oder Angehörigen'],['Konflikte in der Gruppe','Konflikte im Team oder in der Einheit'],['Uneinigkeit im Team über das Vorgehen','Uneinigkeit über den Umgang mit Belastung'],['Sonstiges','Sonstiges']];
+const TH=[['Grundlagen von Stress und Trauma','Grundlagen von Stress und Trauma'],['Nervensystem und Regulation','Nervensystem und Regulation'],['kollegiale Gespräche nach Belastung','kollegiale Gespräche nach Belastung'],['Deeskalation','Deeskalation'],['Beziehungsgestaltung und Kommunikation','wertschätzende und klare Kommunikation'],['Selbstfürsorge und Teamstärkung','Selbstfürsorge und Teamstärkung'],['Fallbesprechungen','Fallbesprechungen'],['Entwicklung eines traumasensiblen Konzepts','Konzept zur Unterstützung nach Belastung'],['Sonstiges','Sonstiges']];
+function bedarf(){const r=cur().r||{};
+ $('scale').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="sk" data-b="sk" value="${n}"${String(r.sk)===String(n)?' checked':''}><span>${n}</span></label>`).join('');
+ const box=(k,L)=>L.map(([o,t])=>`<label class="ck"><input type="checkbox" class="chk" data-b="${k}" value="${esc(o)}"${(r[k]||[]).includes(o)?' checked':''}><span>${esc(t)}</span></label>`).join('');
+ $('o_hz').innerHTML=box('hz',HZ);$('o_th').innerHTML=box('th',TH)}
+const tname=()=>(TYPES.find(t=>t[0]===(cur().f.typ||''))||[])[1]||'';
+function finAuto(){const d=cur(),r=d.r||{};if(r.fin)return r.fin;const typ=d.f.typ||'';
+ const p=PATHS.filter(p=>p.t.includes(typ)&&['gesichert','pruefung','moeglich'].includes((d.p[p.id]||{}).s)).map(p=>`${p.n} (${(ST.find(s=>s[0]===d.p[p.id].s)||[])[1]})`);
+ return[d.f.prog,...p].filter(Boolean).join('; ')}
+const angText=()=>cur().items.filter(x=>!x.done).map(x=>x.n).filter(Boolean).join('\n');
+function reqText(){const d=cur(),f=d.f,r=d.r||{},nu=d.items.filter(x=>!x.done);
+ return`Guten Tag,\n\nwir interessieren uns für folgendes Angebot von Traumapädagogik Döhler:\n${nu.length?nu.map(x=>`- ${x.n||'Angebot'}`).join('\n'):'- noch offen, wir freuen uns über eine Beratung'}\n\nEinrichtung: ${f.name||''}\nEinrichtungstyp: ${tname()}\nOrt / Kreis: ${f.ort||''}\nZielgruppe: ${f.zg||''}\nAnzahl Teilnehmende (ca.): ${r.tn||''}\nFormat: ${r.form||''}\nWunschzeitraum: ${r.wt||f.zeit||''}\nBedarf: ${f.bedarf||''}\n${r.sk?`Sicherheit im Team (1–10): ${r.sk}\n`:''}${(r.hz||[]).length?`Herausforderungen: ${r.hz.join(', ')}\n`:''}${(r.th||[]).length?`Wichtige Themen: ${r.th.join(', ')}\n`:''}${r.msg?`\nNachricht: ${r.msg}\n`:''}\nBitte senden Sie uns ein unverbindliches Angebot bzw. nehmen Sie Kontakt für ein Vorgespräch auf.\n\nMit freundlichen Grüßen\n${r.name||''}${r.mail?`\n${r.mail}`:''}${r.tel?`\n${r.tel}`:''}\n`}
+$('reqForm').addEventListener('submit',async e=>{e.preventDefault();const d=cur(),f=d.f,r=d.r||{},bad=[];
+ const need=[['r_name',r.name,'Ihren Namen'],['r_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail||'')?'x':'','eine gültige E-Mail-Adresse'],['a_name',f.name,'den Namen der Einrichtung'],['a_typ',f.typ,'den Einrichtungstyp']];
+ need.forEach(([id,v,t])=>{if(!String(v||'').trim()){$(id).classList.add('bad');bad.push(t)}});
+ if(!$('r_ok').checked){$('r_ok').closest('.fbox').classList.add('bad');bad.push('Ihre Einwilligung zum Datenschutz')}
+ if(bad.length){$('reqErr').textContent='Bitte ergänzen Sie noch: '+bad.join(', ')+'.';const first=document.querySelector('#reqForm .bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('reqErr').textContent='';
+ const fd=new URLSearchParams();const add=(k,v)=>{if(v!=null&&String(v).trim()!=='')fd.append(GE[k],String(v).trim())};
+ add('name',r.name);add('mail',r.mail);add('tel',r.tel);add('kw',r.kw);add('ein',tname()?`${f.name} (${tname()})`:f.name);add('typ',GTYP[f.typ||'']||'Sonstige');add('ort',f.ort);
+ add('ang',angText()||'noch offen – Beratung gewünscht');add('tn',r.tn);add('form',r.form);add('wt',r.wt||f.zeit);add('fin',finAuto());add('sk',r.sk);
+ (r.hz||[]).forEach(v=>add('hz',v));(r.th||[]).forEach(v=>add('th',v));
+ add('msg',['Anfrage über den Fortbildungskompass Führungskräfte & Unternehmen',r.msg,f.bedarf?`Bedarf / Entwicklungsziel: ${f.bedarf}`:'',f.zg?`Zielgruppe: ${f.zg}`:''].filter(Boolean).join('\n\n'));add('ok',OKTXT);
+ const b=$('bSend');b.disabled=true;b.textContent='Wird gesendet …';
+ try{await fetch(GF,{method:'POST',mode:'no-cors',body:fd});
+  $('reqForm').hidden=true;$('reqOk').hidden=false;$('reqOk').focus();$('reqOk').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(err){$('reqErr').textContent='Die Anfrage konnte gerade nicht gesendet werden (keine Verbindung?). Bitte versuchen Sie es erneut oder nutzen Sie „Lieber per eigener E-Mail“.'}
+ finally{b.disabled=false;b.textContent='Anfrage absenden'}});
+$('bNew').onclick=()=>{$('reqOk').hidden=true;$('reqForm').hidden=false;$('r_ok').checked=false};function mail(){const a=$('aMail');if(a)a.href='mailto:traumapaedagogik.doehler@gmail.com?subject='+encodeURIComponent('Anfrage über den Fortbildungskompass Führungskräfte & Unternehmen'+(cur().f.name?' – '+cur().f.name:''))+'&body='+encodeURIComponent(reqText())}
+function printView(){const d=cur(),f=d.f,r=d._r,typ=f.typ||'';
+ const tn=(TYPES.find(t=>t[0]===typ)||[])[1]||'';
+ const row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b||'offen')}</td></tr>`;
+ const today=new Date().toLocaleDateString('de-DE');
+ const ps=PATHS.filter(p=>p.t.includes(typ)).map(p=>{const v=d.p[p.id]||{};const st=(ST.find(s=>s[0]===(v.s||'unbekannt'))||[])[1];return`<tr><td>${esc(p.n)}${p.z?`<br><span class="s">${esc(p.z)} (Stand ${ZSTAND})</span>`:''}</td><td><b>${esc(st)}</b></td><td>${esc(v.n||'')}</td></tr>`}).join('');
+ const it=d.items.map(x=>`<tr><td>${esc(x.n||'Baustein')}${x.done?' <i>(schon finanziert)</i>':''}</td><td>${esc(String(x.m).replace('.',','))} × ${esc((ARTS[x.a]||ARTS.pau)[0])}</td><td class="n">${eur(sumIt(x))}</td><td>${x.ff?'ja':'–'}</td></tr>`).join('')||'<tr><td colspan="4">Keine Bausteine erfasst</td></tr>';
+ const open=Q.filter((q,i)=>!d.q[i]),done=Q.filter((q,i)=>d.q[i]);
+ $('print').innerHTML=`<div class="ph"><div><h1>Fortbildungskompass Führungskräfte &amp; Unternehmen</h1><p>${esc(f.name||'Einrichtung')} · ${esc(tn)}</p></div><p>Stand: ${today}</p></div>
+ <h2>Einrichtung</h2><table>${row('Ort / Kreis',f.ort)}${row('Träger',f.traeger)}${f.nr?row('Standort / Abteilung',f.nr):''}${row('Zeitraum',f.zeit)}${row('Zielgruppe',f.zg)}${row('Ansprechperson',f.ap)}${row('Bedarf / Ziel',f.bedarf)}</table>
+ <h2>Ausgewählte Angebote</h2><ul>${d.items.filter(x=>!x.done).map(x=>`<li>• ${esc(x.n||'Angebot')}</li>`).join('')||'<li>Noch keine Angebote ausgewählt</li>'}</ul>
+ <p class="s">Unverbindliche Orientierung. Anfrage: traumapaedagogik.doehler@gmail.com · 0152 28711575 · Traumapädagogik Döhler · traumapaedagogik-doehler.de</p>`}
+window.addEventListener('beforeprint',printView);
+$('bPrint').onclick=$('bPrint2').onclick=()=>{printView();try{window.print()}catch(e){}
+ $('msg').textContent='Falls sich kein Druckfenster öffnet: Strg + P (Mac: ⌘ + P) oder im Browser „Teilen → Drucken“.';setTimeout(()=>$('msg').textContent='',7000)};
+fill();
+}
+</script>
+</body>
+</html>
