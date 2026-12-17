@@ -367,7 +367,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <b>Traumapädagogik Döhler</b> · Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT)<br>
-    <a href="https://traumapaedagogik-doehler.de" target="_blank" rel="noopener">traumapaedagogik-doehler.de</a> · <a href="mailto:traumapaedagogik.doehler@gmail.com">traumapaedagogik.doehler@gmail.com</a> <button type="button" class="copymail" style="background:none;border:1px solid #fff;color:#fff;border-radius:6px;padding:1px 8px;font:inherit;font-size:.8rem;cursor:pointer">Adresse kopieren</button><br>
+    <a href="https://traumapaedagogik-doehler.de" target="_blank" rel="noopener">traumapaedagogik-doehler.de</a> · traumapaedagogik.doehler@gmail.com<br>
     <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise zu den Online-Tools</a> · <a href="https://traumapaedagogik-doehler.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a> · <a href="https://traumapaedagogik-doehler.de/impressum/" target="_blank" rel="noopener">Impressum</a><br>
     <span style="opacity:.8">Stand: Dezember 2026 · Inhalte aus TPD-Seminarunterlagen und geprüfter Fachliteratur · Es werden keine Daten gespeichert.</span>
   </div>
@@ -656,10 +656,7 @@ $("#akutBtn").addEventListener("click",()=>{
 });
 function closeAkut(){ $("#akut").classList.add("hidden"); $("#akutBtn").classList.remove("hidden"); if(lastFocus) lastFocus.focus(); }
 $("#akutClose").addEventListener("click",closeAkut);
-document.addEventListener("click",e=>{ const b=e.target.closest(".copymail"); if(!b) return;
-  const mail="traumapaedagogik.doehler@gmail.com", done=()=>{b.textContent="✓ kopiert";setTimeout(()=>b.textContent="Adresse kopieren",2500);};
-  try{ const t=document.createElement("textarea"); t.value=mail; document.body.appendChild(t); t.select(); const ok=document.execCommand("copy"); t.remove(); if(ok){done();return;} }catch(err){}
-  if(navigator.clipboard) navigator.clipboard.writeText(mail).then(done).catch(()=>{b.textContent=mail;}); else b.textContent=mail; });
+
 $("#shareTop").addEventListener("click",e=>openShare(e.currentTarget));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#akut").classList.contains("hidden")) closeAkut(); });
 $("#akutMore").addEventListener("click",()=>{ closeAkut(); if(!$("#gate").classList.contains("hidden")) return; const t=document.getElementById("s1"); if(t) t.scrollIntoView({behavior:"smooth"}); });
@@ -793,8 +790,7 @@ function openShare(btn){
    <div class="row"><button class="btn" type="button" data-copy>📋 Text kopieren</button>
    <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(SHARE_TXT)}" target="_blank" rel="noopener">WhatsApp</a>
    <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent("Tipp: Beobachtungskompass für den Schulalltag")}&body=${encodeURIComponent(SHARE_TXT)}" target="_blank" rel="noopener">Gmail</a>
-   <a class="btn ghost" href="mailto:?subject=${encodeURIComponent("Tipp: Beobachtungskompass für den Schulalltag")}&body=${encodeURIComponent(SHARE_TXT)}">E-Mail-Programm</a></div>
-   <p class="hint" style="margin:6px 0 0">„E-Mail-Programm“ öffnet nur etwas, wenn auf dem Gerät ein Mailprogramm wie Outlook oder Apple Mail eingerichtet ist. Wer im Browser mailt, nimmt „Gmail“ oder kopiert den Text.</p>
+
    <div class="ok" aria-live="polite"></div>`;
   btn.parentElement.after(box);
   const ta=box.querySelector("textarea"), ok=box.querySelector(".ok");
