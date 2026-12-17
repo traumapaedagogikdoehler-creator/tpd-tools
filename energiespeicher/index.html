@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Energiespeicher</title>
+<meta name="description" content="Energiespeicher – interaktives Reflexions-Tool von Traumapädagogik Döhler: Kraftquellen und Belastungen auf vier Ebenen sichtbar machen.">
+<meta name="claude:search" content="Interaktives Reflexions-Tool zum Energiespeicher: Teilnehmende wählen Kraftquellen und Belastungen auf vier Ebenen (emotional, seelisch, körperlich, mental) und füllen damit ein gezeichnetes Strichmännchen grün und rot. Steigt die Belastung zu stark, steht es bis zum Hals und läuft über. Mit Was-wäre-wenn-Test, Auswertung, Ideen für weitere Ressourcen und kurzer Erklärung zur Stress-Ressourcen-Balance.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCF6E8,#142226);--card:light-dark(#ffffff,#1c2f34);--ink:light-dark(#1f2a2e,#eef3f2);--mut:light-dark(#5b6b6f,#a9bcbe);--dk:#35616C;--lt:#7EAFB2;--soft:light-dark(#e6f0f0,#24393e);--gr:#4E9A6B;--rd:#C8553D;--line:light-dark(#d9e3e2,#2e4449)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em}h2{font-size:clamp(24px,6vw,32px);color:light-dark(var(--dk),#cfe4e4)}h3{font-size:19px;margin-top:4px}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--dk);background:var(--card);color:var(--ink);min-height:44px;padding:8px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lt);outline-offset:2px}
+button.pri{background:var(--dk);color:#fff;font-weight:650}
+input{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--dk);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-weight:700;font-size:15px;line-height:1.2}.brand small{display:block;font-weight:400;opacity:.85;font-size:13px}
+#mini{width:54px;height:76px;background:#fff;border-radius:10px;padding:3px;flex:none}
+#mini svg{width:100%;height:100%}
+.prog{display:flex;gap:6px;padding:12px 0 2px}
+.prog span{flex:1;font-size:13px;text-align:center;padding-top:8px;border-top:5px solid var(--line);color:var(--mut)}
+.prog span.on{border-color:var(--dk);color:var(--ink);font-weight:650}
+.prog span.done{border-color:var(--lt)}
+</style>
+<header class="top"><div class="wrap"><div class="brand">Traumapädagogik Döhler<small>Beratung • Fortbildung • Begleitung</small></div><div id="mini" class="hidden" aria-hidden="true"></div></div></header>
+<div class="wrap"><div class="prog" id="prog"></div></div>
+
+<style>
+.flip{border:3px solid var(--ink);padding:14px 18px;background:linear-gradient(transparent 0,transparent 100%),light-dark(#e3eff1,#21363b);box-shadow:inset 0 0 0 6px light-dark(#cfe3e6,#2b4449);border-radius:4px;margin:10px 0 16px}
+.flip h1{font-size:clamp(34px,9vw,52px);margin:0;letter-spacing:.5px}
+.checks{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.checks li::before{content:"✓ ";color:var(--dk);font-weight:700}
+.steps{padding-left:20px;margin:0 0 12px}.steps li{margin:4px 0}
+.note{font-size:14px;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}@media(max-width:520px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs button{border-width:2px;border-color:var(--line);padding:6px 12px;min-height:44px}
+.tabs button.on{border-color:var(--dk);background:var(--soft);font-weight:650}
+.tabs b{display:inline-block;min-width:22px;margin-left:6px;border-radius:11px;font-size:13px;color:#fff;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;background:var(--card)}
+.res .chip.sel{background:var(--gr);border-color:var(--gr);color:#fff}
+.str .chip.sel{background:var(--rd);border-color:var(--rd);color:#fff}
+.inrow{display:flex;gap:8px}.inrow button{flex:none}
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px;background:var(--soft)}
+.fb.ok{border-left:6px solid var(--gr)}.fb.warn{border-left:6px solid #D9822B}.fb .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sel-list{list-style:none;padding:0;margin:0}
+.sel-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sel-list .t{flex:1 1 100%;font-weight:600}.sel-list .t small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.seg{margin-left:auto;display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;padding:4px 10px;font-size:14px;background:transparent}
+.res .seg button.on{background:var(--gr);color:#fff}.str .seg button.on{background:var(--rd);color:#fff}
+.x{border:0;min-height:40px;padding:4px 10px;color:var(--mut);background:transparent;font-size:20px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 26px}
+.nav .pri{margin-left:auto}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:620px){.stage{grid-template-columns:minmax(0,1fr)}}
+.bigfig{background:#fff;border-radius:18px;padding:8px;max-width:340px;margin:0 auto;width:100%}
+.bigfig svg{width:100%;height:auto;display:block}
+.status{border-radius:14px;padding:14px 16px;color:#fff}
+.status h3{color:#fff;font-size:22px;margin:0 0 4px}
+.status p{margin:0}
+.score{display:flex;gap:10px;margin:12px 0}
+.score div{flex:1;border-radius:12px;padding:8px 10px;background:var(--soft);font-size:14px}
+.score strong{display:block;font-size:26px;line-height:1.1}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.sim .full{grid-column:1/-1}
+.sim .m{border-color:var(--rd)}.sim .p{border-color:var(--gr)}
+.bars .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.bars .b{height:14px;border-radius:7px;margin:2px 0}
+.bars .lab{font-size:14px;font-weight:600}
+.bars .num{font-size:12px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul{padding-left:18px;margin:4px 0 10px}.cols h4{margin:10px 0 2px;font-size:14px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;background:var(--soft);margin-left:4px}
+.idea{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.idea span{border:2px dashed var(--gr);border-radius:999px;padding:6px 12px;font-size:15px}
+.overlay{position:fixed;inset:0;background:rgba(10,20,24,.92);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;text-align:center}
+.overlay .bigfig{max-width:min(420px,58vh)}
+.overlay h3{color:#fff;font-size:26px;margin:12px 0 4px}
+.drop{animation:drip 1.3s infinite ease-in}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(150px);opacity:0}}
+.wave{animation:wv 2.4s linear infinite}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+@media print{.top,.prog,.nav,.noprint,button,#mini{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
+
+<style>
+footer{font-size:13px;color:var(--mut);padding:10px 0 40px}
+footer p{margin:0 0 8px}
+</style>
+<footer class="wrap">
+<p><strong>Hinweis:</strong> Dieses Tool dient der Selbstreflexion im Seminar. Es ist keine Diagnose und ersetzt keine Beratung oder Therapie. Nichts wird gespeichert oder übertragen – alles bleibt auf deinem Gerät und ist beim Schließen weg.</p>
+<p>Wenn es dir dauerhaft zu viel ist: Sprich mit jemandem, dem du vertraust – Kolleginnen und Kollegen, PSNV bzw. Einsatznachsorge, deine Hausarztpraxis oder eine Beratungsstelle.</p>
+<p>Traumapädagogik Döhler · Etienne Döhler · traumapaedagogik-doehler.de · traumapaedagogik.doehler@gmail.com</p>
+</footer>
+
+<script>
+{
+const LV=[
+ {k:'emotional',n:'emotional',d:'Gefühle, Beziehungen, Nähe'},
+ {k:'seelisch',n:'seelisch',d:'Sinn, Werte, innere Ruhe'},
+ {k:'koerperlich',n:'körperlich',d:'Körper, Schlaf, Bewegung, Ernährung'},
+ {k:'mental',n:'mental',d:'Kopf, Denken, Konzentration, Organisation'}];
+const LVN=Object.fromEntries(LV.map(l=>[l.k,l.n]));
+const SUG={
+ res:{emotional:['Gespräche mit Freunden','Zeit mit Familie','Umarmung & Nähe','Lachen','Haustier','Anerkennung','Zusammenhalt im Team','Musik hören'],
+  seelisch:['Sinn in meiner Arbeit','Natur erleben','Dankbarkeit','Glaube / Spiritualität','Stille & Ruhe','Kreativ sein','Nach meinen Werten handeln','Für andere da sein'],
+  koerperlich:['Genug Schlaf','Sport','Spazieren gehen','Gutes Essen','Pausen','Wasser trinken','Sauna / Wärme','Atemübungen'],
+  mental:['Klare Struktur','Neues lernen','Lesen','Humor','Erfolgserlebnisse','Abschalten können','Klare Absprachen','Kollegiale Beratung']},
+ str:{emotional:['Konflikte im Team','Streit zu Hause','Sorgen um Angehörige','Einsamkeit','Fehlende Wertschätzung','Ärger & Frust','Trauer / Verlust','Belastende Erlebnisse'],
+  seelisch:['Gefühl der Ohnmacht','Sinnverlust','Werte-Konflikte','Schuldgefühle','Ungerechtigkeit','Innere Unruhe','Innere Leere','Bilder, die nachwirken'],
+  koerperlich:['Schlafmangel','Schicht- / Nachtdienst','Schmerzen','Bewegungsmangel','Ungesundes Essen','Lärm','Krankheit','Erschöpfung'],
+  mental:['Zeitdruck','Ständige Erreichbarkeit','Grübeln','Reizüberflutung','Bürokratie','Multitasking','Perfektionismus','Unklare Aufgaben']}};
+
+/* ---------- Begriffsprüfung (läuft nur auf dem Gerät) ---------- */
+const POS=['schlaf','sport','beweg','laufen','joggen','spazier','wander','fahrrad','radfahr','radtour','schwimm','yoga','meditat','atem','ruhe','pause','urlaub','freizeit','freund','familie','partner','frau','mann','hund','katze','haustier','pferd','lachen','humor','witz','musik','singen','lesen','buch','natur','wald','garten','sonne','meer','strand','kochen','backen','tee','umarm','nähe','liebe','kuschel','gespräch','reden','austausch','zusammenhalt','anerkennung','lob','wertschätz','dankbar','dank','glaube','gebet','beten','kirche','spiritu','sinn','hobby','kreativ','malen','zeichnen','basteln','handwerk','werkeln','sauna','massage','baden','dusche','wasser','struktur','planung','ordnung','lernen','erfolg','supervision','beratung','therapie','hilfe','unterstütz','abschalten','grenzen','nein sagen','ehrenamt','tanzen','fitness','gym','krafttraining','entspann','auszeit','nickerchen','erholung','genuss','genieß','stille','achtsam','motorrad','angeln','reisen','kino','konzert','spiel','enkel','zärtlich','vertrauen','geborgen','sicherheit','gesund','obst','gemüse','frische luft','wellness','feierabend','wochenende','spaß','freude','glück','zufrieden','erfüllung','zeit','fotograf','camping','meer','berge','klettern','fußball','training','gemeinschaft','verein','chor','instrument','gitarre','klavier','podcast'];
+const NEG=['stress','druck','streit','konflikt','ärger','wut','zorn','angst','sorge','trauer','verlust','tod','sterben','einsam','krank','schmerz','müde','müdig','erschöpf','schlaflos','schlafstör','albtr','alptr','schicht','nachtdienst','überstunden','lärm','hektik','chaos','mobbing','kritik','termin','deadline','bürokrat','papierkram','grübel','perfektion','erreichbar','überforder','unterforder','langeweile','schuld','scham','ohnmacht','hilflos','ungerecht','schulden','geldsorgen','umzug','trennung','scheidung','reanimation','unfall','gewalt','aggress','unruh','frust','enttäusch','sinnlos','leere','burnout','ausgebrannt','verletz','belast','genervt','nervt','überlast','personalmangel','unterbesetz','neid','eifersucht','krieg','panik','flashback','bilder im kopf','alarm','prüfung','klausur','examen','hitze','kälte','hunger','zweifel','vorwurf','lüge','sorgen','ausfall','kündigung','arbeitslos','einsatzbelastung','übergriff','beleidig','respektlos','misstrauen','zoff'];
+const AMB=['arbeit','job','beruf','kinder','kind','handy','smartphone','kaffee','schule','einsatz','dienst','kolleg','social media','instagram','tiktok','fernseh','serie','netflix','zocken','gaming','computerspiel','shopping','einkaufen','essen','schokolade','süß','chef','vorgesetz','verantwortung','feuerwehr','rettungsdienst','haushalt','auto','pendeln','eltern','schwiegereltern','geld','ehrgeiz','pflege','nachrichten','facebook','whatsapp'];
+const RISK=['alkohol','bier','wein','schnaps','sekt','rauchen','zigarett','kippe','vape','kiffen','cannabis','energy','tablette','schlafmittel','beruhigungsmittel','drogen'];
+const EB={koerperlich:['garten','schlaf','sport','beweg','lauf','jogg','spazier','wander','rad','schwimm','yoga','sauna','massage','bad','dusch','wasser','essen','koch','back','obst','gemüse','schmerz','krank','müde','erschöpf','schicht','nacht','lärm','hitze','kälte','hunger','fitness','gym','kraft','tanz','atem','gesund','verletz','alkohol','rauch','zigarett','training','fußball','kletter','berge','luft','körper'],
+ mental:['struktur','plan','ordnung','lern','lesen','buch','humor','witz','erfolg','abschalten','grübel','termin','deadline','bürokrat','papier','perfektion','erreichbar','handy','multitask','überforder','konzentr','prüfung','klausur','arbeit','job','chaos','hektik','druck','nachrichten','social','podcast','spiel','kopf','gedanke'],
+ seelisch:['sinn','glaube','gebet','beten','kirche','spiritu','natur','wald','meer','stille','ruhe','dank','wert','kreativ','malen','ehrenamt','achtsam','meditat','schuld','scham','ohnmacht','hilflos','ungerecht','leere','unruh','bilder','flashback','seele','musik','singen','chor','instrument'],
+ emotional:['freund','familie','partner','frau','mann','kind','enkel','hund','katze','haustier','pferd','lachen','umarm','nähe','liebe','kuschel','gespräch','reden','team','kolleg','anerkennung','lob','streit','konflikt','ärger','wut','angst','sorge','trauer','einsam','mobbing','kritik','frust','enttäusch','eltern','trennung','verein','gemeinschaft','gefühl']};
+
+function hit(t,stem){if(stem.length>=5)return t.includes(stem);return new RegExp('(^|[^a-zäöüß])'+stem).test(t)}
+function stripHits(t,list){let found=false;for(const s of list){if(hit(t,s)){found=true;t=t.replace(new RegExp('[a-zäöüß]*'+s+'[a-zäöüß]*','g'),' # ')}}return[found,t]}
+function classify(raw){
+ let t=' '+raw.toLowerCase().replace(/\s+/g,' ')+' ';
+ const risk=RISK.some(s=>hit(t,s));
+ const negWord=/(^|\s)(kein\w*|wenig\w*|kaum|ohne|nicht|nie|selten|zu wenig)(\s|$)/.test(t);
+ const negator=negWord||/(^|\s)(schlecht\w*|fehl\w*)(\s|$)/.test(t)||/mangel|fehlend|losigkeit/.test(t);
+ const toomuch=/(zu viel|zuviel|übermäßig|ständig|dauernd|(^|\s)volle?[nrs]?\s)/.test(t);
+ let n,p,a;[n,t]=stripHits(t,NEG);p=POS.some(s=>hit(t,s));a=AMB.some(s=>hit(t,s));
+ let res;
+ if(risk)res='risk';
+ else if(negator&&p&&!n)res='str';
+ else if(negWord&&n&&!p)res='res';
+ else if(toomuch&&p)res='amb';
+ else if(p&&!n)res='res';
+ else if(n&&!p)res='str';
+ else if(p||n||a)res='amb';
+ else res='unk';
+ const low=raw.toLowerCase();let lv=null;
+ for(const k of ['koerperlich','mental','seelisch','emotional']){if(EB[k].some(s=>low.includes(s))){lv=k;break}}
+ return{res,lv};
+}
+
+/* ---------- Zustand ---------- */
+let S0=window.claude?.hot?.data||{};
+let st={step:0,items:[],tab:{res:'emotional',str:'emotional'},sim:{s:0,r:0},next:'',fb:null,...S0};
+let uid=st.items.reduce((m,i)=>Math.max(m,i.id),0);
+window.claude?.hot?.snapshot?.(()=>st);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pts=(type,lv)=>st.items.filter(i=>i.type===type&&(!lv||i.lv===lv)).reduce((a,i)=>a+i.w,0);
+const has=(type,text)=>st.items.find(i=>i.type===type&&i.text.toLowerCase()===text.toLowerCase());
+function addItem(type,text,lv,custom){if(has(type,text))return;st.items.push({id:++uid,type,text,lv,w:2,custom:!!custom})}
+
+/* ---------- Modell: Pegel ---------- */
+const calcH=(S,R)=>(S+0.3*R)/(8+1.2*R);
+function mapF(H){if(H<=.85)return H/.85*.672;if(H<=1)return .672+(H-.85)/.15*.051;if(H<=1.3)return .723+(H-1)/.3*.277;return 1}
+const ZONES=[
+ {max:.5,t:'Gut im Gleichgewicht',c:'#3f8a5c',x:'Deine Kraftquellen tragen dich gut. Pflege sie weiter – gerade dann, wenn es gut läuft.'},
+ {max:.85,t:'Gefordert, aber stabil',c:'#8a7a1f',x:'Es ist einiges los, aber du hast Gegengewicht. Behalte die Belastungen im Blick und nutze deine Kraftquellen regelmäßig.'},
+ {max:1,t:'Mir steht’s bis zum Hals',c:'#b8661c',x:'Der Pegel ist hoch. Jetzt ist ein guter Moment gegenzusteuern: Belastungen verringern, Pausen einplanen, Kraftquellen bewusst einsetzen.'},
+ {max:1.3,t:'Der Kopf ist voll',c:'#b4452f',x:'Es ist gerade sehr viel. Schone dich, wo es geht, gib Aufgaben ab und sprich mit jemandem, dem du vertraust.'},
+ {max:1e9,t:'Es läuft über',c:'#8f2a22',x:'Das ist mehr, als ein Speicher auf Dauer halten kann. Trag das nicht allein: Sprich mit Kolleginnen und Kollegen, der PSNV bzw. Einsatznachsorge, deiner Hausarztpraxis oder einer Beratungsstelle.'}];
+function zone(S,R){if(S+R===0)return{t:'Noch leer',c:'#35616C',x:'Wähle Kraftquellen und Belastungen aus – dann füllt sich dein Speicher.'};const H=calcH(S,R);return ZONES.find(z=>H<=z.max)}
+
+/* ---------- Strichmännchen ---------- */
+const BODY='M140 131 L138 150 L118 152 L30 232 L40 247 L114 196 L118 300 L96 400 L136 400 L148 306 L160 400 L206 400 L183 300 L187 196 L262 246 L272 231 L183 152 L162 150 L160 131';
+const GREEN='#4E9A6B',RED='#C8553D';let figN=0;
+function figInner(S,R,o={}){
+ const id='f'+(++figN),empty=S+R===0,H=calcH(S,R),f=empty?0:mapF(H),over=!empty&&H>1.3;
+ const bot=400,y=bot-Math.min(f,1)*372,L=bot-y,gH=empty?0:L*R/(R+S);
+ const topC=S>0?RED:GREEN;let w=`M-100 ${y.toFixed(1)}`;for(let i=0;i<6;i++)w+=' q25 -6 50 0 t50 0';w+=` L500 ${y+14} L-100 ${y+14} Z`;
+ const gY=Math.max(bot-gH,y+8),rTop=y+8,rBot=bot-gH;
+ let s=`<defs><clipPath id="${id}"><circle cx="150" cy="80" r="52"/><path d="${BODY} Z"/></clipPath></defs><g clip-path="url(#${id})"><rect width="300" height="430" fill="#fff"/>`;
+ if(L>0){
+  if(rBot>rTop)s+=`<rect x="0" y="${rTop}" width="300" height="${rBot-rTop}" fill="${RED}"/>`;
+  if(gH>0)s+=`<rect x="0" y="${gY}" width="300" height="${bot-gY+2}" fill="${GREEN}"/>`;
+  s+=`<g${o.anim?' class="wave"':''}><path d="${w}" fill="${topC}"/></g>`;}
+ s+='</g>';
+ if(o.labels){s+=`<g font-family="Arial,sans-serif" font-size="13" fill="#7a8a8d"><line x1="205" y1="150" x2="298" y2="150" stroke="#b9c6c7" stroke-dasharray="4 4"/><text x="222" y="144">Hals</text><line x1="205" y1="62" x2="298" y2="62" stroke="#b9c6c7" stroke-dasharray="4 4"/><text x="222" y="56">Kopf</text></g>`}
+ if(over){s+=`<path d="M112 46 C 96 60, 92 90, 96 120 M188 46 C 204 60, 208 90, 204 120" stroke="${RED}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="414" rx="125" ry="10" fill="${RED}" opacity=".85"/><ellipse cx="150" cy="27" rx="40" ry="7" fill="${RED}"/>`;
+  [[96,130,0],[204,130,.4],[92,150,.8],[208,150,1.1],[100,140,.6]].forEach(([x,yy,d])=>{s+=`<circle class="${o.anim?'drop':''}" style="animation-delay:${d}s" cx="${x}" cy="${yy}" r="6" fill="${RED}"/>`})}
+ s+=`<g fill="none" stroke="#1f2a2e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="150" cy="80" r="52"/><path d="${BODY}"/><path d="M156 22 L170 11 M150 28 L166 24"/></g>`;
+ return s}
+const figure=(S,R,o)=>`<svg viewBox="0 0 300 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Energiespeicher-Figur">${figInner(S,R,o)}</svg>`;
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+function renderProg(){const L=['Kraftquellen','Belastungen','Mein Speicher','Auswertung'];document.getElementById('prog').innerHTML=st.step===0?'':L.map((l,i)=>`<span class="${i+1===st.step?'on':i+1<st.step?'done':''}">${l}</span>`).join('')}
+function renderMini(){const m=document.getElementById('mini');m.classList.toggle('hidden',!(st.step===1||st.step===2));m.innerHTML=figure(pts('str'),pts('res'),{})}
+
+function vStart(){return`<div class="flip"><h1>Energiespeicher</h1></div>
+<div class="card"><p><strong>Was gibt dir Kraft – und was kostet dich Kraft?</strong> In wenigen Minuten füllst du deinen eigenen Energiespeicher: <span style="color:var(--gr);font-weight:700">grün</span> mit deinen Kraftquellen, <span style="color:var(--rd);font-weight:700">rot</span> mit deinen Belastungen. Am Ende siehst du, wie voll dein Speicher ist – und was dir noch zur Verfügung steht.</p>
+<p style="margin-bottom:4px">Schau dabei auf alle vier Ebenen:</p><ul class="checks">${LV.map(l=>`<li><strong>${l.n}</strong><br><span class="note">${l.d}</span></li>`).join('')}</ul>
+<ol class="steps"><li>Kraftquellen wählen (＋)</li><li>Belastungen wählen (－)</li><li>Deinen Speicher ansehen und testen</li><li>Auswertung und nächster Schritt</li></ol>
+<p class="note">Nur für dich: Nichts wird gespeichert oder übertragen. Ob und was du zeigen möchtest, entscheidest du selbst.</p></div>
+<div class="nav"><button class="pri" data-a="go" data-v="1">Los geht’s</button></div>`}
+
+function vPhase(type){
+ const tab=st.tab[type],isR=type==='res';
+ const lvInfo=LV.find(l=>l.k===tab);
+ const mine=st.items.filter(i=>i.type===type);
+ const fb=st.fb&&st.fb.type===type?vFb():'';
+ return`<section class="${type}"><h2>${isR?'＋ Was gibt dir Kraft?':'－ Was kostet dich Kraft?'}</h2>
+<p>${isR?'Tippe an, was dir gerade Energie gibt – auf allen vier Ebenen. Eigene Begriffe kannst du unten eintragen.':'Tippe an, was dich gerade belastet oder Energie zieht – auf allen vier Ebenen. Eigene Begriffe kannst du unten eintragen.'}</p>
+<div class="card"><div class="tabs" role="tablist">${LV.map(l=>{const c=st.items.filter(i=>i.type===type&&i.lv===l.k).length;return`<button role="tab" class="${l.k===tab?'on':''}" data-a="tab" data-v="${l.k}">${l.n}${c?`<b style="background:${isR?'var(--gr)':'var(--rd)'}">${c}</b>`:''}</button>`}).join('')}</div>
+<p class="note" style="margin:4px 0 0">${lvInfo.d}</p>
+<div class="chips">${SUG[type][tab].map(s=>`<button class="chip ${has(type,s)?'sel':''}" data-a="chip" data-v="${esc(s)}" aria-pressed="${!!has(type,s)}">${esc(s)}</button>`).join('')}</div>
+<label for="inp" style="font-weight:600;display:block;margin-bottom:6px">Eigener Begriff</label>
+<form class="inrow" id="addf"><input id="inp" autocomplete="off" placeholder="${isR?'z. B. Gartenarbeit':'z. B. volle Wochenenden'}" value="${esc(st.draft||'')}"><button class="pri" type="submit">Prüfen</button></form>${fb}</div>
+<div class="card"><h3>Deine Auswahl ${isR?'(Kraftquellen)':'(Belastungen)'}</h3>
+${mine.length?`<p class="note">Wie stark wirkt das gerade bei dir?</p><ul class="sel-list">${mine.map(i=>`<li><span class="t">${esc(i.text)}<small>${LVN[i.lv]}${i.custom?' · eigener Begriff':''}</small></span><span class="seg">${[1,2,3].map(w=>`<button class="${i.w===w?'on':''}" data-a="w" data-id="${i.id}" data-v="${w}">${['wenig','mittel','viel'][w-1]}</button>`).join('')}</span><button class="x" data-a="del" data-id="${i.id}" aria-label="Entfernen">×</button></li>`).join('')}</ul>`:'<p class="note">Noch nichts ausgewählt.</p>'}</div>
+<div class="nav"><button data-a="go" data-v="${st.step-1}">Zurück</button><button class="pri" data-a="go" data-v="${st.step+1}">Weiter</button></div></section>`}
+
+function vFb(){const f=st.fb,q=`„${esc(f.text)}“`,lv=LVN[f.lv];
+ const btns=`<div class="btns"><button data-a="put" data-v="res" style="border-color:var(--gr)">＋ als Kraftquelle</button><button data-a="put" data-v="str" style="border-color:var(--rd)">－ als Belastung</button></div>`;
+ const M={
+  okres:`<div class="fb ok">✓ Passt: ${q} klingt nach einer <strong>Kraftquelle</strong> – eingetragen bei <em>${lv}</em>.</div>`,
+  okstr:`<div class="fb ok">✓ Passt: ${q} klingt nach einer <strong>Belastung</strong> – eingetragen bei <em>${lv}</em>.</div>`,
+  dupe:`<div class="fb">${q} steht schon in deiner Auswahl.</div>`,
+  mis:`<div class="fb warn">Hm – ${q} klingt eher nach ${f.res==='str'?'einer <strong>Belastung</strong>':'einer <strong>Kraftquelle</strong>'}. Wo gehört es für dich hin?${btns}</div>`,
+  amb:`<div class="fb warn">${q} kann beides sein. Frag dich: <strong>Gibt es mir gerade Kraft – oder kostet es mich Kraft?</strong>${btns}</div>`,
+  risk:`<div class="fb warn">${q} fühlt sich oft kurzfristig entlastend an, kostet auf Dauer aber meist Energie. Ehrlich hinschauen lohnt sich – wo trägst du es ein?${btns}</div>`,
+  unk:`<div class="fb warn">Das kann ich nicht sicher zuordnen – du kennst dich am besten. <strong>Gibt es dir Kraft oder kostet es Kraft?</strong>${btns}</div>`};
+ return M[f.kind]}
+
+function totals(sim){return{S:pts('str')+(sim?st.sim.s:0),R:pts('res')+(sim?st.sim.r:0)}}
+function vSpeicher(){const{S,R}=totals(true),z=zone(S,R),simOn=st.sim.s||st.sim.r;
+ return`<h2>Dein Energiespeicher</h2><div class="stage"><div class="bigfig">${figure(S,R,{labels:1,anim:1})}</div>
+<div><div class="status" style="background:${z.c}"><h3>${z.t}</h3><p>${z.x}</p></div>
+<div class="score"><div><span style="color:var(--gr);font-weight:700">＋ Kraftquellen</span><strong>${R}</strong>Punkte</div><div><span style="color:var(--rd);font-weight:700">－ Belastungen</span><strong>${S}</strong>Punkte</div></div>
+<p class="note">Die <strong>Höhe</strong> zeigt den Druck: Belastungen lassen den Pegel steigen, Kraftquellen vergrößern deinen Speicher. Die <strong>Farbe</strong> zeigt dein Verhältnis von Grün zu Rot.</p></div></div>
+<div class="card noprint"><h3>Teste: Was wäre, wenn …?</h3><p class="note">Probier aus, was passiert, wenn noch etwas dazukommt – zum Beispiel ein belastender Einsatz, eine Woche mit wenig Schlaf – oder wenn du eine Kraftquelle stärker nutzt. Der Test zählt nicht für deine Auswertung.</p>
+<div class="sim"><button class="m" data-a="sim" data-v="s">－ Belastung dazu</button><button class="p" data-a="sim" data-v="r">＋ Kraftquelle dazu</button>${simOn?`<button class="full" data-a="simreset">Test zurücksetzen (${st.sim.s?'+'+st.sim.s+' Belastung ':''}${st.sim.r?'+'+st.sim.r+' Kraft':''})</button>`:''}</div></div>
+<div class="card noprint"><h3>Zeigen und teilen – wenn du möchtest</h3><p class="note">Freiwillig: Zeig deine Figur deiner Nachbarin, deinem Nachbarn oder in der Runde. Was rot ist, musst du nicht erklären.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button data-a="big">Großansicht</button><button data-a="png">Als Bild speichern</button></div><p class="note" id="pngmsg" style="margin-top:8px"></p></div>
+<div class="nav"><button data-a="go" data-v="2">Zurück</button><button class="pri" data-a="go" data-v="4">Zur Auswertung</button></div>`}
+
+function vAus(){const{S,R}=totals(false),z=zone(S,R);
+ const mx=Math.max(1,...LV.flatMap(l=>[pts('res',l.k),pts('str',l.k)]));
+ const bars=LV.map(l=>{const r=pts('res',l.k),s=pts('str',l.k);return`<div class="row"><div class="lab">${l.n}</div><div><div class="b" style="width:${r/mx*100}%;background:var(--gr);min-width:${r?6:0}px"></div><div class="b" style="width:${s/mx*100}%;background:var(--rd);min-width:${s?6:0}px"></div><div class="num">＋${r} · －${s}</div></div></div>`}).join('');
+ const list=type=>LV.map(l=>{const it=st.items.filter(i=>i.type===type&&i.lv===l.k);return it.length?`<h4>${l.n}</h4><ul>${it.map(i=>`<li>${esc(i.text)} <span class="tag">${['wenig','mittel','viel'][i.w-1]}</span>${i.custom?'<span class="tag">eigener Begriff</span>':''}</li>`).join('')}</ul>`:''}).join('')||'<p class="note">–</p>';
+ const def=LV.map(l=>({l,d:pts('str',l.k)-pts('res',l.k)})).sort((a,b)=>b.d-a.d);
+ const focus=def.filter(x=>x.d>0).slice(0,2);const fl=(focus.length?focus:def.slice(0,2)).map(x=>x.l);
+ const ideas=fl.map(l=>({l,s:SUG.res[l.k].filter(t=>!has('res',t)).slice(0,4)})).filter(x=>x.s.length);
+ const weak=LV.filter(l=>!pts('res',l.k));
+ return`<h2>Deine Auswertung</h2>
+<div class="card" style="display:flex;gap:16px;align-items:center"><div style="width:90px;flex:none;background:#fff;border-radius:12px;padding:4px">${figure(S,R,{})}</div><div><div style="font-weight:700;font-size:20px;color:${z.c}">${z.t}</div><div class="note">＋${R} Kraftquellen-Punkte · －${S} Belastungs-Punkte</div></div></div>
+<div class="card"><h3>Deine Bilanz nach Ebenen</h3><div class="bars">${bars}</div>${focus.length?`<p class="note">Am meisten Gegengewicht braucht gerade: <strong>${focus.map(x=>x.l.n).join(' und ')}</strong>.</p>`:''}${weak.length&&weak.length<4?`<p class="note">Noch ohne Kraftquelle: <strong>${weak.map(l=>l.n).join(', ')}</strong>.</p>`:''}</div>
+<div class="card"><h3>Deine Begriffe</h3><div class="cols"><div><div style="color:var(--gr);font-weight:700">＋ Kraftquellen</div>${list('res')}</div><div><div style="color:var(--rd);font-weight:700">－ Belastungen</div>${list('str')}</div></div></div>
+<div class="card"><h3>Das steht dir noch zur Verfügung</h3><p class="note">Ideen, die du noch nicht gewählt hast – passend zu den Ebenen, auf denen es gerade am meisten zieht:</p>${ideas.map(x=>`<div style="font-weight:600;margin-top:8px">${x.l.n}</div><div class="idea">${x.s.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('')}
+<p class="note" style="margin-top:10px">Oft hilft ein Ausgleich auf derselben Ebene (körperliche Belastung → körperlicher Ausgleich). Manchmal entlastet gerade eine andere Ebene – zum Beispiel Bewegung, wenn der Kopf voll ist.</p></div>
+<div class="card"><h3>Warum ist das so?</h3>
+<p>Belastungen allein machen nicht krank. Entscheidend ist das <strong>Verhältnis</strong> zwischen dem, was dich fordert, und dem, was dir zur Verfügung steht. Jede Belastung zieht Energie ab, jede Kraftquelle füllt nach.</p>
+<p>Steigen die Belastungen, gibt es zwei Wege: <strong>Kraftquellen gezielt stärken</strong> – oder <strong>Belastungen verringern und dich bewusst schonen</strong>. Am besten beides. Und: Kraftquellen wirken am besten, wenn du sie regelmäßig nutzt – nicht erst, wenn es schon bis zum Hals steht.</p>
+<p style="margin:0">Ist der Speicher zu voll, wird es schwerer, ruhig und klar zu bleiben: Wir reagieren schneller gereizt, ziehen uns zurück oder funktionieren nur noch. Das ist keine Schwäche, sondern eine normale Reaktion des Nervensystems auf zu viel Druck.</p></div>
+<div class="card"><h3>Mein nächster kleiner Schritt</h3><label for="next" class="note" style="display:block;margin-bottom:6px">Eine Kraftquelle, die ich diese Woche ganz bewusst nutze:</label><input id="next" value="${esc(st.next)}" placeholder="z. B. Dienstag nach dem Dienst 20 Minuten spazieren"></div>
+<div class="nav"><button data-a="go" data-v="3">Zurück zum Speicher</button><button data-a="print">Drucken / PDF</button><button data-a="reset">Neu starten</button></div>`}
+
+function render(){renderProg();renderMini();app.innerHTML=[vStart,()=>vPhase('res'),()=>vPhase('str'),vSpeicher,vAus][st.step]()}
+
+/* ---------- Großansicht & Bild ---------- */
+const ov=document.getElementById('overlay');
+function showBig(){const{S,R}=totals(true),z=zone(S,R);ov.innerHTML=`<div class="bigfig">${figure(S,R,{anim:1})}</div><h3>${z.t}</h3><p>＋${R} Kraft · －${S} Belastung</p><button class="pri" data-a="close" style="margin-top:10px;border-color:#fff">Schließen</button>`;ov.classList.remove('hidden');ov.querySelector('button').focus()}
+function wrapText(t,n){const w=t.split(' '),o=[];let l='';for(const x of w){if((l+' '+x).trim().length>n){o.push(l.trim());l=x}else l+=' '+x}if(l.trim())o.push(l.trim());return o}
+function makePng(){const{S,R}=totals(true),z=zone(S,R),msg=document.getElementById('pngmsg');
+ const lines=wrapText(z.x,46);const nx=st.next?wrapText('Mein nächster Schritt: '+st.next,46):[];
+ let y=700;const tx=lines.map(l=>`<text x="300" y="${y+=30}" text-anchor="middle" font-size="21" fill="#1f2a2e">${esc(l)}</text>`).join('');
+ const tn=nx.map(l=>`<text x="300" y="${y+=30}" text-anchor="middle" font-size="19" fill="#35616C" font-style="italic">${esc(l)}</text>`).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${y+90}" viewBox="0 0 600 ${y+90}" font-family="Arial,Helvetica,sans-serif"><rect width="600" height="${y+90}" fill="#FCF6E8"/><rect x="0" y="0" width="600" height="70" fill="#35616C"/><text x="300" y="45" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">Mein Energiespeicher</text><g transform="translate(135,85) scale(1.1)"><rect x="-10" y="-5" width="320" height="440" rx="18" fill="#fff"/>${figInner(S,R,{labels:1})}</g><text x="300" y="${640}" text-anchor="middle" font-size="28" font-weight="700" fill="${z.c}">${esc(z.t)}</text><text x="300" y="${676}" text-anchor="middle" font-size="20" fill="#5b6b6f">+${R} Kraftquellen · −${S} Belastungen</text>${tx}${tn}<text x="300" y="${y+60}" text-anchor="middle" font-size="15" fill="#5b6b6f">Traumapädagogik Döhler · traumapaedagogik-doehler.de</text></svg>`;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=(y+90)*2;const g=c.getContext('2d');g.drawImage(img,0,0,1200,c.height);c.toBlob(async b=>{const file=new File([b],'mein-energiespeicher.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mein Energiespeicher'});return}}catch(e){if(e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mein-energiespeicher.png';document.body.appendChild(a);a.click();a.remove();msg.textContent='Bild wird gespeichert. Falls nichts passiert: einfach einen Screenshot der Großansicht machen.'}catch(e){msg.textContent='Speichern ist hier nicht möglich – mach einfach einen Screenshot der Großansicht.'}},'image/png')};
+ img.onerror=()=>{msg.textContent='Speichern ist hier nicht möglich – mach einfach einen Screenshot der Großansicht.'};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+
+/* ---------- Ereignisse ---------- */
+function go(n){st.step=n;st.fb=null;st.draft='';render();scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,type=st.step===1?'res':'str';
+ if(a==='go')go(+v);
+ else if(a==='tab'){st.tab[type]=v;st.fb=null;render()}
+ else if(a==='chip'){const ex=has(type,v);if(ex)st.items=st.items.filter(i=>i!==ex);else addItem(type,v,st.tab[type]);st.fb=null;render()}
+ else if(a==='w'){const it=st.items.find(i=>i.id==b.dataset.id);it.w=+v;render()}
+ else if(a==='del'){st.items=st.items.filter(i=>i.id!=b.dataset.id);render()}
+ else if(a==='put'){const f=st.fb;if(has(v,f.text)){st.fb={...f,kind:'dupe'}}else{addItem(v,f.text,f.lv,true);st.fb={...f,type,kind:'ok'+v}}st.draft='';render()}
+ else if(a==='sim'){st.sim[v]+=2;render()}
+ else if(a==='simreset'){st.sim={s:0,r:0};render()}
+ else if(a==='big')showBig();
+ else if(a==='close')ov.classList.add('hidden');
+ else if(a==='png')makePng();
+ else if(a==='print'){try{window.print()}catch(e){}}
+ else if(a==='reset'){if(b.dataset.c){st={step:0,items:[],tab:{res:'emotional',str:'emotional'},sim:{s:0,r:0},next:'',fb:null};render()}else{b.dataset.c=1;b.textContent='Wirklich alles löschen?';b.style.borderColor='var(--rd)'}}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('inp'),text=inp.value.trim().replace(/\s+/g,' ').slice(0,60);if(!text)return;
+ const type=st.step===1?'res':'str',c=classify(text),lv=c.lv||st.tab[type];
+ if(has(type,text)){st.fb={type,text,lv,kind:'dupe'}}
+ else if(c.res===type){addItem(type,text,lv,true);st.fb={type,text,lv,kind:'ok'+type};st.draft=''}
+ else{st.fb={type,text,lv,res:c.res,kind:c.res==='res'||c.res==='str'?'mis':c.res};st.draft=text}
+ render();document.getElementById('inp').focus()});
+document.addEventListener('input',e=>{if(e.target.id==='inp')st.draft=e.target.value;if(e.target.id==='next')st.next=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.add('hidden')});
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.add('hidden')});
+render();
+}
+</script>
+</body>
+</html>
