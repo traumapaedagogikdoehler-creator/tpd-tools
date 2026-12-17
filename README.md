@@ -10,5 +10,6 @@ Interaktive Tools von Traumapädagogik Döhler – [traumapaedagogik-doehler.de]
 | Fortbildungskompass BOS & Medizin | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/fortbildungskompass-bos/ |
 | Fortbildungskompass Führungskräfte & Unternehmen | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/fortbildungskompass-unternehmen/ |
 | Beobachtungskompass (für Lehrkräfte nach dem Basismodul) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/beobachtungskompass/ |
+| TPD Praxistrainer (nur mit Schulkennwort, verschlüsselt) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/praxistrainer/ |
 
 Datenschutzhinweise zu den Tools: https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/
