@@ -23,7 +23,7 @@ header.top{background:var(--teal);color:#fff;padding:22px 0 26px}
 .brand{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 h1{margin:.2em 0 .15em;font-size:1.9rem;line-height:1.2}
 .sub{margin:0;opacity:.92;max-width:700px}
-.akut-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--hyper);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+.akut-btn{position:fixed;right:16px;bottom:16px;z-index:150;background:var(--hyper);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
 .akut-btn:focus-visible,button:focus-visible,.chip:focus-visible,.zone:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
 .step{display:flex;gap:12px;align-items:center;margin:0 0 8px}
@@ -91,7 +91,7 @@ details.sub .in{padding:0 14px 12px}
 .study .type.model{background:var(--edge-l);color:#7a5410}
 .study .type.crit{background:var(--hyper-l);color:#8a2f1c}
 .study p{margin:.2em 0;font-size:.93rem}
-.jetzt{display:grid;gap:10px;counter-reset:j}
+.jetzt{display:grid;gap:10px;counter-reset:j;padding:0;margin:0}
 .jetzt li{list-style:none;background:#fff;border:2px solid var(--teal);border-radius:12px;padding:12px 14px 12px 54px;position:relative;font-size:1.02rem}
 .jetzt li::before{counter-increment:j;content:counter(j);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -99,6 +99,36 @@ details.sub .in{padding:0 14px 12px}
 .offer h4{margin:0 0 4px;color:var(--teal-d)}
 .offer p{margin:0;font-size:.92rem}
 .disclaimer{background:var(--mint-l);border-radius:var(--r);padding:16px 20px;font-size:.92rem;margin:24px 0}
+/* Akut-Modus */
+.akut{position:fixed;inset:0;z-index:200;background:rgba(60,15,8,.55);overflow-y:auto;padding:16px}
+.akut .panel{max-width:860px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 50px rgba(0,0,0,.35)}
+.akut .ah{background:#B3261E;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.akut .ah h2{color:#fff;font-size:1.6rem;margin:0}
+.akut .ah p{margin:.3em 0 0;opacity:.95}
+.akut .x{background:#fff;color:#B3261E;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;flex:none}
+.akut .ab{padding:18px 22px}
+.akut h3{margin:18px 0 8px;color:#8a1d16;font-size:1.1rem}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calls a{display:block;text-decoration:none;color:#fff;border-radius:12px;padding:12px 14px}
+.calls a b{font-size:1.9rem;display:block;line-height:1}
+.calls a span{font-size:.88rem}
+.c112{background:#B3261E}.c110{background:#1F3A93}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tog button{border:2px solid transparent;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.tog .t-hyper{background:var(--hyper-l);color:#8a2f1c}.tog .t-hypo{background:var(--hypo-l);color:#2f4f73}
+.tog button.on{border-color:#1F2E33;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.tog small{display:block;font-weight:400;font-size:.82rem}
+.akut .jetzt li{border-color:#B3261E}.akut .jetzt li::before{background:#B3261E}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rules div{background:#FFF4F2;border:1px solid #F3C9C2;border-radius:12px;padding:10px 12px;font-size:.93rem}
+.rules b{display:block;color:#8a1d16}
+.halt{background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px}
+.halt ul{margin:.3em 0 0;padding-left:1.2em}
+.plan{background:var(--cream);border:2px dashed var(--teal);border-radius:12px;padding:12px 16px}
+.plan ul{margin:.3em 0;padding-left:1.2em}
+.akut .foot{background:var(--mint-l);padding:12px 22px;font-size:.88rem}
+@media (max-width:600px){.calls,.tog{grid-template-columns:1fr}.akut{padding:0}.akut .panel{border-radius:0}}
+@media print{.akut{position:static;background:none;padding:0}.akut .x{display:none}}
 /* Anzeichen-Gruppen farbig */
 .grp{border-radius:12px;padding:12px 14px;margin-top:14px;border-left:6px solid}
 .grp h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0;text-transform:none;letter-spacing:0}
@@ -183,7 +213,72 @@ footer a{color:#fff}
   </div>
 </div>
 
-<button class="akut-btn" id="akutBtn" aria-label="Sofort-Hilfe: Was kann ich jetzt tun?">⚡ Akut? Jetzt-Karte</button>
+<button class="akut-btn" id="akutBtn" aria-label="Akutmodus öffnen: Was tue ich jetzt?">🚨 Akut? Jetzt handeln</button>
+
+<div class="akut hidden" id="akut" role="dialog" aria-modal="true" aria-labelledby="akutTitle">
+ <div class="panel">
+  <div class="ah">
+   <div><h2 id="akutTitle">🚨 Akut: Sicherheit zuerst</h2><p>Kurz durchatmen. Sie müssen das nicht allein lösen.</p></div>
+   <button class="x" id="akutClose" type="button">✕ Schließen</button>
+  </div>
+  <div class="ab">
+   <h3>Bei Lebensgefahr oder schwerer Gewalt: sofort Notruf – vor jeder internen Absprache</h3>
+   <div class="calls">
+    <a class="c112" href="tel:112"><b>112</b><span>Rettungsdienst: schwere Verletzung, Bewusstlosigkeit, akute Selbstgefährdung</span></a>
+    <a class="c110" href="tel:110"><b>110</b><span>Polizei: Waffen, schwere Gewalt, ernsthafte Bedrohung</span></a>
+   </div>
+   <p class="hint" style="margin-top:6px">Schulleitung parallel oder danach informieren.</p>
+
+   <h3>Wie zeigt sich das Kind gerade?</h3>
+   <div class="tog">
+    <button type="button" class="t-hyper on" data-az="hyper">🔥 Laut, aggressiv, rennt weg<small>Kampf oder Flucht</small></button>
+    <button type="button" class="t-hypo" data-az="hypo">❄️ Still, erstarrt, „weg“<small>Herunterfahren</small></button>
+   </div>
+
+   <h3>Jetzt – Schritt für Schritt</h3>
+   <ol class="jetzt" id="akutSteps"></ol>
+
+   <h3>Die wichtigsten Regeln</h3>
+   <div class="rules">
+    <div><b>1 · Schutz geht vor</b>Andere Kinder aus der Gefahrenzone, Abstand, gefährliche Gegenstände weg.</div>
+    <div><b>2 · Erst ich, dann das Kind</b>Füße spüren, ausatmen, langsamer werden – Ihre Ruhe überträgt sich.</div>
+    <div><b>3 · Nicht allein bleiben</b>Hilfesignal geben, Unterstützung holen, Klasse versorgen lassen.</div>
+    <div><b>4 · Wenige Worte</b>Kurze Sätze, ruhige Stimme. Keine „Warum“-Fragen, keine Drohungen, keine Diskussion.</div>
+    <div><b>5 · Festhalten nur bei gegenwärtiger Gefahr</b>Nur zur Abwehr eines laufenden Angriffs oder einer unmittelbaren Gefahr – und nur so lange, wie sie besteht. Nie zur Strafe oder für Gehorsam.</div>
+    <div><b>6 · Nichts versprechen</b>Berichtet ein Kind von Gewalt: zuhören, kein Geheimnis versprechen – „Ich hole Hilfe, damit du geschützt bist.“</div>
+    <div><b>7 · Später klären</b>Ursachen, Verantwortung und Konsequenzen erst, wenn alle wieder ruhig sind.</div>
+   </div>
+
+   <h3>Halt geben – fünf Sätze</h3>
+   <div class="halt">Kurz, ruhig, wiederholbar:
+    <ul><li>„Ich bin da.“</li><li>„Du bist jetzt sicher.“ <i>(nur sagen, wenn es stimmt)</i></li><li>„Du bist nicht schuld.“</li><li>„Ich sage dir, was jetzt passiert.“</li><li>„Du bist nicht allein.“</li></ul>
+   </div>
+
+   <h3>Euer Notfallplan gilt vorrangig</h3>
+   <div class="plan">
+    <p style="margin:0">Der Notfall- bzw. Krisenplan Ihrer Schule geht diesem Kompass vor. Am besten klären Sie <b>vorher</b> mit Ihrer Schulleitung:</p>
+    <ul>
+     <li>Wie alarmieren wir Kollegium und Schulleitung? Gibt es ein Hilfesignal?</li>
+     <li>Wer übernimmt die Aufsicht für die Klasse?</li>
+     <li>Welcher betreute Rückzugsort steht zur Verfügung?</li>
+     <li>Wie läuft die Suchkette, wenn ein Kind das Gelände verlässt?</li>
+     <li>Wer informiert Eltern, Jugendamt, Polizei oder Rettungsdienst?</li>
+     <li>Wer dokumentiert – und wer begleitet Kind und Kollegium danach?</li>
+    </ul>
+    <p style="margin:0;font-size:.9rem">Orientierung für NRW: <a href="https://www.schulministerium.nrw/system/files/media/document/file/krisenpraeventionshandbuch_2023.pdf" target="_blank" rel="noopener">Krisenpräventionshandbuch des Schulministeriums NRW</a>. Ihr Notfallplan fehlt noch oder ist unklar? Traumapädagogik Döhler begleitet Schulen dabei – mit der <a href="https://traumapaedagogik-doehler.de/schulseminare/" target="_blank" rel="noopener">Konzeptwerkstatt</a> und dem Impuls „Ruhig bleiben, wenn ein Kind explodiert“ (Crew Resource Management für Lehrkräfte).</p>
+   </div>
+
+   <h3>Danach</h3>
+   <ul>
+    <li><b>Dokumentieren:</b> Datum, Uhrzeit, Ort, Beteiligte, was beobachtet wurde, welche Maßnahmen wie lange – Beobachtung und Deutung trennen.</li>
+    <li><b>Rückkehr gestalten:</b> Kontakt wieder aufnehmen, ohne Beschämung, erst wenn das Kind ansprechbar ist.</li>
+    <li><b>An sich denken:</b> kurz durchatmen, mit jemandem sprechen, im Team nachbesprechen.</li>
+   </ul>
+   <div class="btn-row"><button class="btn" id="akutMore" type="button">Ausführliche Orientierung öffnen</button></div>
+  </div>
+  <div class="foot"><b>Hinweis:</b> Pädagogische Orientierung von Traumapädagogik Döhler für Teilnehmende des Basismoduls – keine Therapie, keine Diagnose, keine Rechtsberatung. Die Notfall- und Kinderschutzwege Ihrer Schule haben Vorrang.</div>
+ </div>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -541,11 +636,20 @@ function sec(id,icon,title,sub,core,examples){
 const ul=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
 
 $("#goBtn").addEventListener("click",render);
+/* Akut-Modus: eigene Ansicht, umgeht die Basismodul-Abfrage nicht (diese bleibt dahinter bestehen) */
+let akutZone="hyper", lastFocus=null;
+function akutSteps(){ $("#akutSteps").innerHTML=ZONES[akutZone].jetzt.map(x=>`<li>${esc(x)}</li>`).join(""); }
+$$(".tog button").forEach(b=>b.addEventListener("click",()=>{akutZone=b.dataset.az;$$(".tog button").forEach(x=>x.classList.toggle("on",x===b));akutSteps();}));
 $("#akutBtn").addEventListener("click",()=>{
-  if($("#gate") && !$("#gate").classList.contains("hidden")){$("#gate").classList.add("hidden");}
-  if(!state.zone) setZone("hyper");
-  render(); const j=$("#sec-jetzt"); if(j){j.open=true; j.scrollIntoView({behavior:"smooth"});}
+  lastFocus=document.activeElement;
+  akutZone = state.zone && state.zone.startsWith("hypo") ? "hypo" : "hyper";
+  $$(".tog button").forEach(x=>x.classList.toggle("on",x.dataset.az===akutZone));
+  akutSteps(); $("#akut").classList.remove("hidden"); $("#akutBtn").classList.add("hidden"); $("#akut").scrollTop=0; $("#akutClose").focus();
 });
+function closeAkut(){ $("#akut").classList.add("hidden"); $("#akutBtn").classList.remove("hidden"); if(lastFocus) lastFocus.focus(); }
+$("#akutClose").addEventListener("click",closeAkut);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#akut").classList.contains("hidden")) closeAkut(); });
+$("#akutMore").addEventListener("click",()=>{ closeAkut(); if(!$("#gate").classList.contains("hidden")) return; const t=document.getElementById("s1"); if(t) t.scrollIntoView({behavior:"smooth"}); });
 
 function render(){
   const zone = state.zone || "hyperedge";
@@ -625,7 +729,7 @@ function render(){
   // E Jetzt
   h+=`<details class="sec" id="sec-jetzt" open><summary><span class="ic">⚡</span><span class="tt"><b>Was kann ich jetzt tun?</b><span>Ihre Jetzt-Karte für die Zone „${Z.n}“</span></span><span class="chev">›</span></summary>
     <div class="secbody"><ol class="jetzt">${Z.jetzt.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-    <p style="margin-top:12px"><b>Kurzform Akutkompass:</b> Wahrnehmen → mich regulieren → sichern → begrenzen → orientieren → Handlung ermöglichen → später reflektieren.</p>
+    <p style="margin-top:12px"><button class="btn" type="button" style="background:#B3261E" onclick="document.getElementById(\'akutBtn\').click()">🚨 Akutmodus mit Notruf, Regeln und Notfallplan öffnen</button></p>\n    <p style="margin-top:12px"><b>Kurzform Akutkompass:</b> Wahrnehmen → mich regulieren → sichern → begrenzen → orientieren → Handlung ermöglichen → später reflektieren.</p>
     <details class="sub"><summary>Was sagt die Forschung?</summary><div class="in">${studyHTML(SEC_STUDIES.jetzt)}</div></details></div></details>`;
 
   // F Danach
