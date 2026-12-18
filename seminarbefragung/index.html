@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminarbefragung – Traumapädagogik in der Schule | Traumapädagogik Döhler</title>
+<meta name="description" content="Anonyme Befragung zum Seminar „Traumapädagogik in der Schule“ von Traumapädagogik Döhler.">
+<meta name="robots" content="noindex">
+<style>
+/* ==========================================================
+   FARBEN Traumapädagogik Döhler
+   ========================================================== */
+:root{
+  --dunkel:#35616C; --mittel:#7EAFB2; --hell:#FCF6E8;
+  --text:#24363b; --weiss:#ffffff; --linie:#d9e6e7; --fehler:#a5432f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hell);color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.kopf{background:var(--dunkel);color:var(--hell);padding:22px 20px 18px}
+.kopf .marke{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kopf h1{margin:4px 0 0;font-size:1.45rem;font-weight:600}
+.kopf .schule{margin-top:4px;font-size:1rem;color:var(--mittel);font-weight:600}
+.fortschritt{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
+.fortschritt div{height:100%;width:0;background:var(--mittel);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.karte{background:var(--weiss);border-radius:14px;padding:22px 20px;margin-bottom:16px;
+  box-shadow:0 1px 3px rgba(53,97,108,.12)}
+h2{color:var(--dunkel);font-size:1.25rem;margin:0 0 6px}
+.hinweis{color:#4d6469;font-size:.95rem;margin:0 0 4px}
+.frage{padding:16px 0;border-top:1px solid var(--linie)}
+.frage:first-of-type{border-top:0}
+.frage>label,.frage .ftitel{display:block;font-weight:600;margin-bottom:8px}
+.pflicht{color:var(--fehler)}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--linie);
+  border-radius:9px;background:#fdfcf8}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--mittel);box-shadow:0 0 0 3px rgba(126,175,178,.3)}
+textarea{min-height:84px;resize:vertical}
+.skala{display:flex;gap:8px}
+.skala button{flex:1;min-height:46px;font:inherit;font-weight:600;border:1.5px solid var(--linie);
+  background:#fdfcf8;border-radius:9px;color:var(--dunkel);cursor:pointer}
+.skala button[aria-pressed=true]{background:var(--dunkel);border-color:var(--dunkel);color:var(--hell)}
+.skalatext{display:flex;justify-content:space-between;font-size:.82rem;color:#5c7276;margin-top:5px}
+.optionen{display:flex;flex-direction:column;gap:8px}
+.optionen button{text-align:left;font:inherit;padding:11px 14px;border:1.5px solid var(--linie);
+  background:#fdfcf8;border-radius:9px;cursor:pointer;color:var(--text)}
+.optionen button[aria-pressed=true]{background:#e8f1f1;border-color:var(--dunkel);font-weight:600}
+.knoepfe{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.btn{font:inherit;font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer}
+.btn.haupt{background:var(--dunkel);color:var(--hell)}
+.btn.neben{background:transparent;color:var(--dunkel);border:1.5px solid var(--mittel)}
+.btn:disabled{opacity:.55;cursor:wait}
+.fehlertext{color:var(--fehler);font-size:.92rem;margin-top:6px;display:none}
+.frage.fehlt .fehlertext{display:block}
+.frage.fehlt input,.frage.fehlt .skala button,.frage.fehlt .optionen button{border-color:var(--fehler)}
+.zeitpunkt-info{background:#e8f1f1;border-left:4px solid var(--mittel);padding:10px 14px;border-radius:8px;margin-top:12px;font-weight:600;color:var(--dunkel)}
+.danke{text-align:center;padding:34px 20px}
+.danke .zeichen{font-size:2.6rem;color:var(--mittel)}
+footer{text-align:center;font-size:.85rem;color:#5c7276;padding:0 16px 30px}
+[hidden]{display:none!important}
+@media (max-width:480px){ .skala{gap:5px} .kopf h1{font-size:1.2rem} }
+</style>
+</head>
+<body>
+
+<div class="kopf">
+  <div class="marke">Traumapädagogik Döhler</div>
+  <h1>Seminarbefragung – Traumapädagogik in der Schule</h1>
+  <div class="schule" id="schulname" hidden></div>
+  <div class="fortschritt" aria-hidden="true"><div id="balken"></div></div>
+</div>
+
+<main id="app"></main>
+
+<footer>Traumapädagogik Döhler · Etienne Döhler · traumapaedagogik.doehler@gmail.com</footer>
+
+<script>
+/* ==========================================================
+   EINSTELLUNGEN – hier werden Fragen gepflegt
+   ----------------------------------------------------------
+   Jede Frage braucht ihre "entry"-Nummer aus dem Google-
+   Formular. Textänderungen hier sollten auch im Formular
+   gemacht werden, damit die Auswertung (Spaltenüberschrift)
+   weiter passt. Neue Fragen erst im Formular anlegen.
+   ========================================================== */
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSegHzUWIujFletGUH5UdSqj38Gtng_HfwngDgFwFoeY0x0P_w/formResponse";
+const PAGE_HISTORY = "0,1,2,3,4,5";   // Abschnitte im Google-Formular
+
+const ZEITPUNKTE = {
+  T0: { wert: "T0 – etwa 8 Wochen vor dem Seminar",  name: "vor dem Seminar" },
+  T1: { wert: "T1 – kurz nach dem Seminar",          name: "kurz nach dem Seminar" },
+  T2: { wert: "T2 – etwa 8 Wochen nach dem Seminar", name: "etwa 8 Wochen nach dem Seminar" }
+};
+const ENTRY_ZEITPUNKT = 1362772862;
+const ENTRY_CODE      = 1964810565;
+
+const SKALA_ZUSTIMMUNG = ["trifft gar nicht zu", "trifft voll zu"];
+const WEISS_NICHT = "Weiß ich (noch) nicht";
+
+const SEITEN = [
+  { titel: "Vor dem Seminar", nur: "T0",
+    hinweis: "Zwei kurze Fragen zu Ihrer Ausgangslage. Beide sind freiwillig.",
+    fragen: [
+      { entry: 26170118,  typ: "text", text: "Welche Situationen beschäftigen Sie im Schulalltag derzeit am meisten?" },
+      { entry: 329034582, typ: "text", text: "Was erhoffen Sie sich vom Seminar?" }
+  ]},
+  { titel: "Kurz nach dem Seminar", nur: "T1",
+    hinweis: "Ihre Rückmeldung zum Seminartag.",
+    fragen: [
+      { entry: 1480582883, typ: "skala", text: "Wie hilfreich war der Seminartag für Ihren Schulalltag?", pole: ["gar nicht hilfreich", "sehr hilfreich"] },
+      { entry: 1311005988, typ: "text", text: "Das nehme ich mit:" },
+      { entry: 47260051,   typ: "text", text: "Diese Übung oder diesen Schritt probiere ich als Erstes aus:" },
+      { entry: 1013238092, typ: "text", text: "Rückmeldung zur Gestaltung des Seminartags (was war hilfreich, was hat gefehlt?):" }
+  ]},
+  { titel: "Etwa 8 Wochen nach dem Seminar", nur: "T2",
+    hinweis: "Der Blick in Ihren Schulalltag seit dem Seminar.",
+    fragen: [
+      { entry: 1787114204, typ: "wahl", text: "Wie oft haben Sie Inhalte aus dem Seminar seit dem Seminartag angewendet?",
+        optionen: ["noch gar nicht", "ein- bis zweimal", "mehrmals", "regelmäßig"] },
+      { entry: 272084977, typ: "text", text: "Was konnten Sie seit dem Seminar umsetzen?" },
+      { entry: 276471731, typ: "text", text: "Was hat die Umsetzung erschwert – und welche Unterstützung wäre hilfreich?" }
+  ]},
+  { titel: "Teil 1 – Ihre Einschätzung: Handlungssicherheit",
+    hinweis: "Wie sehr treffen die Aussagen auf Sie zu? Es gibt keine richtigen oder falschen Antworten.",
+    fragen: [
+      { entry: 435568634,  typ: "skala", text: "Ich kann Stress- und Schutzreaktionen von Kindern (Kampf, Flucht, Erstarrung) in einfachen Worten erklären." },
+      { entry: 307818350,  typ: "skala", text: "Ich erkenne Frühwarnzeichen, bevor eine Situation eskaliert." },
+      { entry: 1439758227, typ: "skala", text: "Ich weiß, was in einer akuten Eskalation mein erster Schritt ist." },
+      { entry: 1078569432, typ: "skala", text: "Ich kann kurze Regulationsübungen im Unterricht anleiten." },
+      { entry: 57192593,   typ: "skala", text: "Ich kann mit meiner Klasse altersgerecht über Stress und Anspannung sprechen." },
+      { entry: 35647231,   typ: "skala", text: "Ich kenne die Notfall- und Alarmierungswege meiner Schule." },
+      { entry: 716217811,  typ: "skala", text: "Ich weiß, wie ich bei Verdacht auf Kindeswohlgefährdung vorgehe und wen ich hinzuziehe." },
+      { entry: 1378685885, typ: "skala", text: "Ich bemerke meine eigene Anspannung früh und kann gegensteuern." }
+  ]},
+  { titel: "Teil 1 – Ihre Einschätzung: Haltung",
+    hinweis: "Wie sehr treffen die Aussagen auf Sie zu? Es gibt keine richtigen oder falschen Antworten.",
+    fragen: [
+      { entry: 1804884342, typ: "skala", text: "Herausforderndes Verhalten hat oft einen nachvollziehbaren Grund." },
+      { entry: 1061785952, typ: "skala", text: "In einer Eskalation kommt zuerst Sicherheit – die Klärung später." },
+      { entry: 781698361,  typ: "skala", text: "Meine eigene Ruhe beeinflusst, wie schnell sich ein Kind beruhigt." },
+      { entry: 2000363768, typ: "skala", text: "Kinder sollten bei Regulationsangeboten mitentscheiden können." },
+      { entry: 1802694150, typ: "skala", text: "Wenn ein Kind eine Aufgabe verweigert, will es mich meistens provozieren." },
+      { entry: 2059515930, typ: "skala", text: "Belastungen durch schwierige Situationen spreche ich im Team an." }
+  ]},
+  { titel: "Teil 2 – Wissens-Check",
+    hinweis: "Acht kurze Fragen mit jeweils einer passenden Antwort. Wenn Sie es nicht wissen, wählen Sie bitte „Weiß ich (noch) nicht“ – das ist ausdrücklich in Ordnung.",
+    fragen: [
+      { entry: 188789483, typ: "wahl", text: "Ein Kind sitzt still da, reagiert kaum und wirkt „weg“. In welchem Zustand befindet es sich am ehesten?",
+        optionen: ["Im Regulationsbereich", "In Übererregung", "In Untererregung", "Es verweigert bewusst die Mitarbeit", WEISS_NICHT] },
+      { entry: 1353070790, typ: "wahl", text: "Was steht im Traumapädagogischen Akutkompass an erster Stelle?",
+        optionen: ["Eine klare Grenze setzen", "Wahrnehmen: Was passiert tatsächlich – besteht Gefahr?", "Die Ursache des Verhaltens klären", "Die Eltern informieren", WEISS_NICHT] },
+      { entry: 377365091, typ: "wahl", text: "Ein Kind ist hoch aufgebracht. Was hilft im Moment am ehesten?",
+        optionen: ["Ausführlich erklären, warum das Verhalten falsch ist", "Kurze, klare Sätze und Orientierung geben", "Eine sofortige Entschuldigung einfordern", "Die Situation vor der Klasse besprechen", WEISS_NICHT] },
+      { entry: 1396206813, typ: "wahl", text: "Was bedeutet die traumapädagogische Annahme des „guten Grundes“?",
+        optionen: ["Das Verhalten wird entschuldigt, Grenzen entfallen", "Verhalten kann eine Schutzfunktion haben – Grenzen bleiben bestehen", "Jedes schwierige Verhalten ist eine Traumafolge", "Erst wenn die Ursache geklärt ist, darf man handeln", WEISS_NICHT] },
+      { entry: 1417011244, typ: "wahl", text: "Wann ist der richtige Zeitpunkt für eine Nachbesprechung nach einer Eskalation?",
+        optionen: ["Sofort, solange alles noch frisch ist", "Wenn das Kind wieder ausreichend reguliert und ansprechbar ist", "Gemeinsam mit der ganzen Klasse", "Am besten gar nicht, um nichts aufzuwühlen", WEISS_NICHT] },
+      { entry: 613152343, typ: "wahl", text: "Ein Schüler hat vor fünf Minuten einen Mitschüler geschlagen und will nun den Raum verlassen. Was gilt?",
+        optionen: ["Er darf festgehalten werden, bis die Schulleitung kommt", "Festhalten zur Erziehung ist zulässig", "Allein deshalb kein Festhalten – Aufsicht sichern, Unterstützung und ggf. Suchkette organisieren", "Er darf fixiert werden", WEISS_NICHT] },
+      { entry: 1007974238, typ: "wahl", text: "Ein Kind erzählt Ihnen von Gewalt zu Hause. Was ist richtig?",
+        optionen: ["Genau nachfragen, um alle Details zu klären", "Versprechen, es niemandem zu erzählen", "Zuhören, wörtlich dokumentieren, Schulleitung bzw. insoweit erfahrene Fachkraft einbeziehen", "Sofort die Eltern anrufen", WEISS_NICHT] },
+      { entry: 1169227470, typ: "wahl", text: "Ein Kind wird nach einer Eskalation plötzlich sehr schläfrig und ist kaum ansprechbar. Was tun Sie?",
+        optionen: ["Eine längere Regulationspause abwarten", "Als möglichen medizinischen Notfall behandeln und den Rettungsdienst (112) rufen", "Das Kind zurück in die Klasse schicken", "Die Eltern bitten, das Kind abzuholen", WEISS_NICHT] }
+  ]}
+];
+/* ================= Ende der Einstellungen ================= */
+
+/* Gruppencode und Zeitpunkt kommen unsichtbar aus dem Link:
+   …/seminarbefragung/?g=G2702&t=T1                              */
+const params = new URLSearchParams(location.search);
+const GRUPPE = (params.get("g") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+const SCHULE = (params.get("s") || "").trim().slice(0, 80);   // nur zur Anzeige, wird nicht gesendet
+let zeitpunkt = (params.get("t") || "").trim().toUpperCase();
+if (!ZEITPUNKTE[zeitpunkt]) zeitpunkt = "";
+
+const antworten = {};   // entry -> Wert
+let code = "";
+let seiten = [];        // aktive Seiten (abhängig vom Zeitpunkt)
+let index = -1;         // -1 = Start
+
+const app = document.getElementById("app");
+const balken = document.getElementById("balken");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function aktiveSeiten(){ return SEITEN.filter(s => !s.nur || s.nur === zeitpunkt); }
+function fortschritt(){
+  const gesamt = seiten.length + 1;
+  balken.style.width = (index < 0 ? 4 : Math.round(((index + 1) / gesamt) * 100)) + "%";
+}
+
+function startSeite(){
+  index = -1; fortschritt();
+  const zpWahl = zeitpunkt ? `
+      <div class="zeitpunkt-info">Sie füllen den Fragebogen ${esc(ZEITPUNKTE[zeitpunkt].name)} aus.</div>`
+    : `
+      <div class="frage" id="f-zp">
+        <span class="ftitel">Wann füllen Sie den Fragebogen aus? <span class="pflicht">*</span></span>
+        <div class="optionen">${Object.keys(ZEITPUNKTE).map(k =>
+          `<button type="button" data-zp="${k}" aria-pressed="false">${esc(ZEITPUNKTE[k].wert)}</button>`).join("")}</div>
+        <div class="fehlertext">Bitte wählen Sie einen Zeitpunkt.</div>
+      </div>`;
+  app.innerHTML = `
+    <section class="karte">
+      <h2>Herzlich willkommen</h2>
+      <p class="hinweis">Vielen Dank, dass Sie mitmachen! Diesen Fragebogen füllen Sie zu drei Zeitpunkten aus: etwa 8 Wochen vor dem Seminar, kurz danach und etwa 8 Wochen danach.</p>
+      <p class="hinweis">Teil 1 ist Ihre Einschätzung – hier gibt es keine richtigen oder falschen Antworten. Teil 2 ist ein kurzer Wissens-Check; er zeigt mir, ob ich die Inhalte verständlich vermittelt habe, nicht, was Sie können.</p>
+      <p class="hinweis">Die Teilnahme ist freiwillig und anonym: Namen und E-Mail-Adressen werden nicht erfasst, ausgewertet werden nur Gruppenergebnisse. Bitte nennen Sie in Freitexten keine Namen. Dauer: etwa 10–12 Minuten.</p>
+      <p class="hinweis">– Etienne Döhler, Traumapädagogik Döhler</p>
+      ${zpWahl}
+      <div class="frage" id="f-code">
+        <label for="code">Persönlicher Code (statt Name) <span class="pflicht">*</span></label>
+        <p class="hinweis">Bitte bilden Sie den Code jedes Mal gleich: 2. Buchstabe des Vornamens Ihrer Mutter + Ihr Geburtstag (nur der Tag, zweistellig) + letzter Buchstabe Ihres eigenen Vornamens. Beispiel: N07A. Der Code verbindet nur Ihre Antworten der drei Zeitpunkte.</p>
+        <input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" value="${esc(code)}" placeholder="z. B. N07A">
+        <div class="fehlertext">Bitte geben Sie Ihren Code ein (z. B. N07A).</div>
+      </div>
+      <div class="knoepfe"><span></span><button class="btn haupt" id="weiter">Los geht's</button></div>
+    </section>`;
+  app.querySelectorAll("[data-zp]").forEach(b => b.onclick = () => {
+    zeitpunkt = b.dataset.zp;
+    app.querySelectorAll("[data-zp]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.getElementById("f-zp").classList.remove("fehlt");
+  });
+  document.getElementById("weiter").onclick = () => {
+    code = document.getElementById("code").value.trim().toUpperCase().replace(/\s+/g, "");
+    let ok = true;
+    if (!zeitpunkt) { document.getElementById("f-zp").classList.add("fehlt"); ok = false; }
+    if (!/^[A-ZÄÖÜ0-9]{3,8}$/.test(code)) { document.getElementById("f-code").classList.add("fehlt"); ok = false; }
+    else document.getElementById("f-code").classList.remove("fehlt");
+    if (!ok) return;
+    seiten = aktiveSeiten(); zeigeSeite(0);
+  };
+}
+
+function frageHtml(f){
+  const id = "q" + f.entry, wert = antworten[f.entry];
+  if (f.typ === "text") return `
+    <div class="frage"><label for="${id}">${esc(f.text)}</label>
+      <textarea id="${id}" data-entry="${f.entry}">${esc(wert || "")}</textarea></div>`;
+  if (f.typ === "skala") { const pole = f.pole || SKALA_ZUSTIMMUNG; return `
+    <div class="frage"><span class="ftitel">${esc(f.text)}</span>
+      <div class="skala" role="group" aria-label="${esc(f.text)}">${[1,2,3,4,5].map(n =>
+        `<button type="button" data-entry="${f.entry}" data-wert="${n}" aria-pressed="${wert == n}">${n}</button>`).join("")}</div>
+      <div class="skalatext"><span>1 = ${esc(pole[0])}</span><span>5 = ${esc(pole[1])}</span></div></div>`; }
+  return `
+    <div class="frage"><span class="ftitel">${esc(f.text)}</span>
+      <div class="optionen">${f.optionen.map(o =>
+        `<button type="button" data-entry="${f.entry}" data-wert="${esc(o)}" aria-pressed="${wert === o}">${esc(o)}</button>`).join("")}</div></div>`;
+}
+
+function zeigeSeite(i){
+  index = i; fortschritt();
+  const s = seiten[i], letzte = i === seiten.length - 1;
+  app.innerHTML = `
+    <section class="karte">
+      <h2>${esc(s.titel)}</h2>
+      ${s.hinweis ? `<p class="hinweis">${esc(s.hinweis)}</p>` : ""}
+      ${s.fragen.map(frageHtml).join("")}
+      <div class="knoepfe">
+        <button class="btn neben" id="zurueck">Zurück</button>
+        <button class="btn haupt" id="weiter">${letzte ? "Absenden" : "Weiter"}</button>
+      </div>
+      <div class="fehlertext" id="sendefehler"></div>
+    </section>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  app.querySelectorAll("button[data-entry]").forEach(b => b.onclick = () => {
+    antworten[b.dataset.entry] = b.dataset.wert;
+    app.querySelectorAll(`button[data-entry="${b.dataset.entry}"]`).forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  app.querySelectorAll("textarea[data-entry]").forEach(t => t.oninput = () => { antworten[t.dataset.entry] = t.value; });
+  document.getElementById("zurueck").onclick = () => i === 0 ? startSeite() : zeigeSeite(i - 1);
+  document.getElementById("weiter").onclick = () => letzte ? absenden() : zeigeSeite(i + 1);
+}
+
+async function absenden(){
+  const knopf = document.getElementById("weiter"), fehler = document.getElementById("sendefehler");
+  knopf.disabled = true; knopf.textContent = "Wird gesendet …";
+  const daten = new URLSearchParams();
+  daten.append("entry." + ENTRY_ZEITPUNKT, ZEITPUNKTE[zeitpunkt].wert);
+  // Gruppencode wird unsichtbar vor den persönlichen Code gesetzt: G2702-N07A
+  daten.append("entry." + ENTRY_CODE, GRUPPE ? GRUPPE + "-" + code : code);
+  seiten.forEach(s => s.fragen.forEach(f => {
+    const w = antworten[f.entry];
+    if (w !== undefined && String(w).trim() !== "") daten.append("entry." + f.entry, String(w).trim());
+  }));
+  daten.append("pageHistory", PAGE_HISTORY);
+  try {
+    await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: daten });
+    dankeSeite();
+  } catch (e) {
+    knopf.disabled = false; knopf.textContent = "Erneut absenden";
+    fehler.textContent = "Das Senden hat nicht geklappt. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.";
+    fehler.style.display = "block";
+  }
+}
+
+function dankeSeite(){
+  balken.style.width = "100%";
+  const naechstes = { T0: "Wir sehen uns beim Seminar!", T1: "In etwa 8 Wochen bekommen Sie noch einmal einen kurzen Link.", T2: "Damit ist die Befragung abgeschlossen." }[zeitpunkt];
+  app.innerHTML = `
+    <section class="karte danke">
+      <div class="zeichen">✓</div>
+      <h2>Herzlichen Dank!</h2>
+      <p>Ihre Antworten sind angekommen. ${esc(naechstes)}</p>
+      <p class="hinweis">Sie können dieses Fenster jetzt schließen.</p>
+    </section>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+if (SCHULE) { const el = document.getElementById("schulname"); el.textContent = SCHULE; el.hidden = false; }
+startSeite();
+</script>
+</body>
+</html>
