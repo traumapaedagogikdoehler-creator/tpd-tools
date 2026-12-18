@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPD Praxistrainer – Vorschau für Schulen</title>
+<meta name="description" content="TPD Praxistrainer von Traumapädagogik Döhler: Übungstool für Lehrkräfte nach der Fortbildung – Fallsimulationen, Satztraining, Akutkompass, Werkzeugkiste Gefühle und Konferenz-Impulse. Schullizenz für das ganze Kollegium.">
+<style>
+:root{color-scheme:light;--teal:#35616C;--teal-d:#264850;--mint:#7EAFB2;--mint-l:#DCEBEC;--cream:#FCF6E8;--paper:#FFFDF8;--ink:#1F2E33;--muted:#5B6B70;--line:#E4DCC8;--good:#2f7a4f;--good-l:#DFF0E5;--mid:#a8661a;--mid-l:#FBEED2;--bad:#B3261E;--bad-l:#F8E1DA;--r:14px;--sh:0 2px 10px rgba(38,72,80,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+a{color:var(--teal)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
+
+header.top{background:var(--teal);color:#fff;padding:26px 0 30px}
+.brand{font-size:.85rem;letter-spacing:.06em;opacity:.85}
+header h1{margin:.15em 0 .15em;font-size:2.1rem;line-height:1.15}
+header p{margin:0;max-width:660px;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;min-height:46px;text-decoration:none}
+.btn.light{background:#fff;color:var(--teal-d)}
+.btn.outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+
+main{padding:10px 0 30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0;box-shadow:var(--sh)}
+h2{margin:0 0 6px;font-size:1.45rem;color:var(--teal-d)}
+h3{margin:0 0 6px;font-size:1.1rem;color:var(--teal-d)}
+.hint{color:var(--muted);font-size:.93rem;margin:.2em 0 .9em}
+.badge{display:inline-block;background:var(--mint-l);color:var(--teal-d);font-size:.78rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-size:1.04rem;color:var(--teal-d)}
+.tile span{font-size:.9rem;color:var(--muted)}
+.tile em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--c)}
+
+.demo .scene{background:var(--cream);border-left:5px solid var(--teal);border-radius:10px;padding:12px 16px;margin:10px 0}
+.zone{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:6px;background:var(--mid-l);color:#7a4c10}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--mint);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:46px;color:var(--ink)}
+.opt:hover:not(:disabled){background:var(--mint-l)}
+.opt:disabled{cursor:default}
+.opt.good{background:var(--good-l);border-color:var(--good)}
+.opt.mid{background:var(--mid-l);border-color:var(--mid)}
+.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0}
+.fb.good{background:var(--good-l)}.fb.mid{background:var(--mid-l)}.fb.bad{background:var(--bad-l)}
+.fb b{display:block;margin-bottom:2px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.price{font-size:1.9rem;font-weight:800;color:var(--teal-d);line-height:1.1}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.door{border:2px solid var(--mint);border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.door.main{border-color:var(--teal)}
+
+form label{display:block;font-weight:600;margin:12px 0 4px;color:var(--teal-d)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--mint);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.radios{display:grid;gap:8px;margin-top:6px}
+.radios label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);cursor:pointer}
+.radios input{width:auto;min-height:0;margin-top:4px;accent-color:var(--teal)}
+.err{color:var(--bad);font-size:.9rem;margin-top:8px}
+.ok{background:var(--good-l);border-radius:12px;padding:12px 14px;margin-top:12px}
+
+.foot{background:var(--mint-l);border:2px solid var(--teal);border-radius:var(--r);padding:16px 20px;font-size:.92rem;margin:24px 0}
+footer{background:var(--teal-d);color:#E7F0F0;padding:22px 0;font-size:.9rem}
+footer a{color:#fff}
+.hidden{display:none!important}
+@media (max-width:600px){header h1{font-size:1.65rem}.card{padding:16px}.cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <div class="brand">Traumapädagogik Döhler · Für Schulen</div>
+  <h1>TPD Praxistrainer</h1>
+  <p>Handlungssicher im Schulalltag: üben, was in der Fortbildung gelernt wurde – in kurzen Einheiten, allein oder im Kollegium.</p>
+  <div class="cta">
+   <a class="btn light" href="#anfrage">Lizenz anfragen</a>
+   <a class="btn outline" href="./">Mit Schulkennwort anmelden</a>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+
+ <section class="card">
+  <span class="badge">VORSCHAU</span>
+  <h2>Was ist der Praxistrainer?</h2>
+  <p>Wer in einer schwierigen Situation ruhig und klar handeln will, braucht mehr als einmal Gehörtes. Was im Alltag vertraut ist, steht unter Stress leichter zur Verfügung. Der Praxistrainer hält die Inhalte der Fortbildung „Traumapädagogik in der Schule“ lebendig: mit kurzen Übungen, die in eine Freistunde oder an den Anfang einer Konferenz passen.</p>
+  <p class="hint">Für Lehrkräfte und pädagogische Fachkräfte. Läuft im Browser auf Computer, Tablet und Handy – ohne Installation, ohne Konto, ohne gespeicherte Eingaben.</p>
+ </section>
+
+ <section class="card">
+  <h2>Das steckt drin</h2>
+  <p class="hint">Zwölf Bereiche, die meisten Übungen dauern nur wenige Minuten. Die Inhalte werden laufend ergänzt.</p>
+  <div class="tiles">
+   <div class="tile" style="--c:#35616C"><em>ca. 5 Min. je Fall</em><b>Fallsimulationen</b><span>Situationen aus dem Schulalltag Schritt für Schritt entscheiden – mit Rückmeldung.</span></div>
+   <div class="tile" style="--c:#4E8F6B"><em>ca. 5 Min.</em><b>Satztraining</b><span>Welcher Satz hilft jetzt wirklich? Typische Situationen zum Üben.</span></div>
+   <div class="tile" style="--c:#B3261E"><em>ca. 2 Min.</em><b>Akutkompass-Drill</b><span>Die sieben Schritte im Ernstfall in die richtige Reihenfolge bringen, bis sie sitzen.</span></div>
+   <div class="tile" style="--c:#7a4f8c"><em>ca. 5 Min.</em><b>Gefühle erkennen</b><span>Verhalten – Gefühl – Bedürfnis: den Blick unter die Oberfläche üben.</span></div>
+   <div class="tile" style="--c:#7a4f8c"><em>ca. 5 Min.</em><b>Gefühle verstehen</b><span>Gefühle als Signale, beobachten statt bewerten.</span></div>
+   <div class="tile" style="--c:#5B7FA6"><em>ca. 3 Min.</em><b>Toleranzfenster</b><span>Verhalten der passenden Zone zuordnen und das passende Angebot finden.</span></div>
+   <div class="tile" style="--c:#2f7a4f"><em>1–5 Min. je Übung</em><b>Werkzeugkiste Gefühle</b><span>30 kurze Übungen bei Angst, Wut und Trauer – mit Wegweiser: Was passt gerade?</span></div>
+   <div class="tile" style="--c:#5B7FA6"><em>ca. 4 Min.</em><b>Fidget Toys</b><span>Welches Hilfsmittel passt wann – traumasensibel eingesetzt und ehrlich eingeordnet.</span></div>
+   <div class="tile" style="--c:#D99A2B"><em>1 Min.</em><b>Spruchkarten</b><span>Eine Karte ziehen – für sich, die Konferenz oder die Klasse.</span></div>
+   <div class="tile" style="--c:#35616C"><em>ca. 6 Min.</em><b>Wissen kompakt</b><span>Gehirn, Stress und Trauma in zehn Bausteinen, mit Wissens-Check.</span></div>
+   <div class="tile" style="--c:#a8661a"><em>ca. 5 Min.</em><b>Geflüchtete Kinder</b><span>Sicherheit, Struktur und Beziehung: was im Schulalltag hilft.</span></div>
+   <div class="tile" style="--c:#D99A2B"><em>10 Min. im Team</em><b>Konferenz-Impuls</b><span>Monatlich ein neuer Impuls zum gemeinsamen Üben im Kollegium – mit Timer.</span></div>
+  </div>
+ </section>
+
+ <section class="card demo">
+  <span class="badge">EINMAL AUSPROBIEREN</span>
+  <h2>Eine Übung aus dem Satztraining</h2>
+  <div class="scene"><span class="zone">Oberer Rand</span> Eine Schülerin schiebt das Blatt weg: „Kann ich eh nicht.“</div>
+  <h3>Welcher Satz hilft am ehesten?</h3>
+  <div id="opts">
+   <button class="opt" type="button" data-k="bad">„Du kannst das, stell dich nicht so an.“</button>
+   <button class="opt" type="button" data-k="good">„Wir beginnen mit einer Aufgabe. Willst du sie selbst lesen oder soll ich vorlesen?“</button>
+   <button class="opt" type="button" data-k="mid">„Dann mach halt die Hälfte.“</button>
+   <button class="opt" type="button" data-k="bad">„Du kannst jetzt freiwillig anfangen – oder du bleibst in der Pause drin.“</button>
+  </div>
+  <div id="fb" aria-live="polite"></div>
+ </section>
+
+ <section class="card">
+  <h2>So funktioniert die Schullizenz</h2>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3>Fortbildung</h3><p>Ihre Schule bucht die Fortbildung „Traumapädagogik in der Schule“ bei Traumapädagogik Döhler.</p></div>
+   <div class="step"><div class="n">2</div><h3>Kennenlernjahr</h3><p>Im Kalenderjahr der Fortbildung ist der Praxistrainer <b>kostenfrei</b> – als Zugabe für das ganze Kollegium. Ihre Schule erhält Link, QR-Code und ein eigenes Kennwort.</p></div>
+   <div class="step"><div class="n">3</div><h3>Weiter nutzen</h3><p class="price">240 € / Jahr</p><p>für das ganze Kollegium (entspricht 20 € im Monat). Das Kennwort bleibt gleich.</p></div>
+  </div>
+  <p class="hint" style="margin-top:14px">Ohne Rückmeldung endet der Zugang automatisch am 31. Dezember – es gibt nichts zu kündigen. Mögliche Finanzierungswege (z. B. Fortbildungsbudget, Förderverein) zeigt der <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/fortbildungskompass/" target="_blank" rel="noopener">Fortbildungskompass</a>.</p>
+ </section>
+
+ <section class="card" id="anfrage">
+  <h2>Wie geht es weiter?</h2>
+  <div class="two">
+   <div class="door">
+    <h3>Ihre Schule hat schon einen Zugang?</h3>
+    <p>Melden Sie sich mit dem Kennwort Ihrer Schule an. Link und Kennwort erhalten Sie über Ihre Schulleitung.</p>
+    <a class="btn" href="./">Zum Praxistrainer anmelden</a>
+   </div>
+   <div class="door main">
+    <h3>Interesse an einer Lizenz?</h3>
+    <p>Schreiben Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen.</p>
+    <p class="hint" style="margin:0">Etienne Döhler · Traumapädagoge und traumazentrierter Fachberater (DeGPT)</p>
+   </div>
+  </div>
+
+  <form id="f" novalidate>
+   <label>Worum geht es?</label>
+   <div class="radios">
+    <label><input type="radio" name="art" value="Fortbildung und Praxistrainer" checked> Wir interessieren uns für die Fortbildung mit Praxistrainer.</label>
+    <label><input type="radio" name="art" value="Schullizenz verlängern"> Wir hatten das Kennenlernjahr und möchten die Schullizenz verlängern.</label>
+    <label><input type="radio" name="art" value="Frage zum Praxistrainer"> Ich habe eine Frage zum Praxistrainer.</label>
+   </div>
+   <label for="schule">Schule und Ort</label>
+   <input id="schule" autocomplete="organization" placeholder="z. B. Grundschule am Park, Kerken">
+   <label for="name">Ihr Name</label>
+   <input id="name" autocomplete="name">
+   <label for="mail">Ihre E-Mail-Adresse</label>
+   <input id="mail" type="email" autocomplete="email">
+   <label for="text">Nachricht <span style="font-weight:400;color:var(--muted)">(freiwillig)</span></label>
+   <textarea id="text" placeholder="z. B. Größe des Kollegiums, Wunschzeitraum, Fragen"></textarea>
+   <div class="err hidden" id="err">Bitte geben Sie Schule, Namen und eine E-Mail-Adresse an.</div>
+   <div style="margin-top:14px"><button class="btn" type="submit">Anfrage per E-Mail vorbereiten</button></div>
+   <p class="hint" style="margin-top:10px">Es wird nichts gespeichert oder automatisch versendet. Ihr E-Mail-Programm öffnet sich mit dem fertigen Text, und Sie entscheiden selbst, ob Sie ihn abschicken. Bitte keine Namen von Kindern angeben.</p>
+   <div class="ok hidden" id="ok">Falls sich kein E-Mail-Programm geöffnet hat: Schreiben Sie gern direkt an <a href="mailto:traumapaedagogik.doehler@gmail.com">traumapaedagogik.doehler@gmail.com</a> oder rufen Sie an: <a href="tel:+4915228711575">0152 28711575</a>.</div>
+  </form>
+ </section>
+
+ <div class="foot"><b>Hinweis:</b> Der TPD Praxistrainer ist ein pädagogisches Übungsangebot für Lehrkräfte und pädagogische Fachkräfte, die eine Fortbildung bei Traumapädagogik Döhler besucht haben. Er ist keine Therapie, keine Diagnostik und keine Rechtsberatung.</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <b>TPD Praxistrainer</b> · Inhalte: Etienne Döhler, Traumapädagoge und traumazentrierter Fachberater (DeGPT), Traumapädagogik Döhler<br>
+  <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/beobachtungskompass/" target="_blank" rel="noopener">Beobachtungskompass</a> · <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/fortbildungskompass/" target="_blank" rel="noopener">Fortbildungskompass</a> · <a href="https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> · <a href="https://traumapaedagogik-doehler.de/impressum/" target="_blank" rel="noopener">Impressum</a><br>
+  <span style="opacity:.8">Vorschau · Stand Dezember 2026</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+ "use strict";
+ var V={good:"Passt gut.",mid:"Teilweise hilfreich.",bad:"Eher ungünstig."};
+ var W="Kleiner Einstieg plus echte Wahl. Eine Scheinwahl („freiwillig – oder Pause drin“) erhöht den Druck.";
+ var opts=document.querySelectorAll("#opts .opt"),fb=document.getElementById("fb");
+ opts.forEach(function(b){b.addEventListener("click",function(){
+  opts.forEach(function(x){x.disabled=true;if(x.dataset.k==="good")x.classList.add("good");});
+  b.classList.add(b.dataset.k);
+  fb.innerHTML='<div class="fb '+b.dataset.k+'"><b>'+V[b.dataset.k]+'</b>'+W+'</div>'+
+   '<p class="hint">Im Praxistrainer warten Dutzende solcher Übungen – mit Fallsimulationen, Auswertung und Impulsen für das Kollegium.</p>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#anfrage">Lizenz anfragen</a><button class="btn ghost" type="button" id="again">Noch einmal</button></div>';
+  document.getElementById("again").addEventListener("click",function(){
+   opts.forEach(function(x){x.disabled=false;x.className="opt";});fb.innerHTML="";
+  });
+ });});
+
+ var f=document.getElementById("f");
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var schule=v("schule"),name=v("name"),mail=v("mail"),text=v("text");
+  var art=(f.querySelector('input[name="art"]:checked')||{}).value||"";
+  var err=document.getElementById("err");
+  if(!schule||!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.classList.remove("hidden");return;}
+  err.classList.add("hidden");
+  var body="Guten Tag Herr Döhler,\n\nAnliegen: "+art+"\n\nSchule: "+schule+"\nName: "+name+"\nE-Mail: "+mail+(text?"\n\nNachricht:\n"+text:"")+"\n\nViele Grüße\n"+name;
+  location.href="mailto:traumapaedagogik.doehler@gmail.com?subject="+encodeURIComponent("Anfrage TPD Praxistrainer – "+art)+"&body="+encodeURIComponent(body);
+  document.getElementById("ok").classList.remove("hidden");
+ });
+})();
+</script>
+</body>
+</html>
