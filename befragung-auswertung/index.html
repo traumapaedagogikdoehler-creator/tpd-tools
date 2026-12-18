@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auswertung Seminarbefragung | Traumapädagogik Döhler</title>
+<meta name="description" content="Interne Auswertung der Seminarbefragung „Traumapädagogik in der Schule“ – Traumapädagogik Döhler.">
+<meta name="robots" content="noindex, nofollow">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--dunkel:#35616C;--mittel:#7EAFB2;--hell:#FCF6E8;--text:#24363b;--weiss:#fff;--linie:#d9e6e7;
+  --t0:#c9d9da;--t1:#7EAFB2;--t2:#35616C;--warn:#a5432f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hell);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+.kopf{background:var(--dunkel);color:var(--hell);padding:18px 22px}
+.kopf .marke{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kopf h1{margin:2px 0 0;font-size:1.35rem;font-weight:600}
+nav{display:flex;gap:6px;max-width:1000px;margin:16px auto 0;padding:0 16px}
+nav button{font:inherit;font-weight:600;padding:9px 16px;border-radius:9px 9px 0 0;border:0;background:#e9efef;color:var(--dunkel);cursor:pointer}
+nav button.aktiv{background:var(--weiss)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 50px}
+.karte{background:var(--weiss);border-radius:0 12px 12px 12px;padding:22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(53,97,108,.12)}
+.karte+.karte{border-radius:12px}
+h2{color:var(--dunkel);font-size:1.2rem;margin:0 0 10px}
+h3{color:var(--dunkel);font-size:1.02rem;margin:22px 0 8px}
+.klein{font-size:.88rem;color:#5c7276}
+label{font-weight:600;display:block;margin:10px 0 4px}
+input,select{font:inherit;padding:9px 11px;border:1.5px solid var(--linie);border-radius:8px;background:#fdfcf8;width:100%}
+.zeile{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.zeile>div{flex:1;min-width:200px}
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:9px;border:0;cursor:pointer;background:var(--dunkel);color:var(--hell)}
+.btn.neben{background:transparent;color:var(--dunkel);border:1.5px solid var(--mittel)}
+.meldung{margin-top:10px;font-weight:600}
+.meldung.fehler{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linie);vertical-align:top}
+th{color:var(--dunkel);font-weight:600}
+td.zahl,th.zahl{text-align:right;white-space:nowrap}
+tr.klickbar{cursor:pointer} tr.klickbar:hover{background:#f3f7f7}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.kachel{border:1.5px solid var(--linie);border-radius:10px;padding:12px 14px}
+.kachel .titel{font-size:.86rem;color:#5c7276;font-weight:600}
+.kachel .werte{display:flex;gap:10px;margin-top:6px;align-items:baseline;flex-wrap:wrap}
+.kachel .w{font-size:.82rem;color:#5c7276}
+.kachel .w b{display:block;font-size:1.3rem;color:var(--dunkel)}
+.legende{display:flex;gap:16px;font-size:.85rem;margin:6px 0 2px;flex-wrap:wrap}
+.legende span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.item{padding:10px 0;border-bottom:1px solid var(--linie);page-break-inside:avoid}
+.item .text{font-size:.93rem;margin-bottom:6px}
+.balken{display:grid;grid-template-columns:30px 1fr 56px;gap:6px;align-items:center;font-size:.8rem;margin:2px 0}
+.balken .spur{background:#f1f4f4;border-radius:4px;height:12px;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px}
+.balken .wert{text-align:right;font-weight:600;color:var(--dunkel)}
+.offen h4{margin:14px 0 4px;font-size:.95rem;color:var(--dunkel)}
+.offen ul{margin:0 0 6px;padding-left:20px}
+.offen li{margin:3px 0}
+.zp-label{display:inline-block;font-size:.75rem;font-weight:700;color:var(--weiss);background:var(--mittel);border-radius:4px;padding:0 6px;margin-right:6px}
+.warnung{background:#fbefe9;border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.92rem}
+.info{background:#e8f1f1;border-left:4px solid var(--mittel);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.92rem}
+.linkbox{border:1.5px solid var(--linie);border-radius:10px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;page-break-inside:avoid}
+.linkbox code{word-break:break-all;font-size:.85rem;background:#f5f8f8;padding:4px 6px;border-radius:5px;display:block;margin-top:4px}
+.qr{width:120px;height:120px}
+.berichtkopf{display:none}
+[hidden]{display:none!important}
+@media print{
+  body{background:#fff;font-size:12px}
+  .kopf,nav,.nicht-drucken{display:none!important}
+  main{max-width:none;padding:0}
+  .karte{box-shadow:none;padding:0 0 10px;border-radius:0}
+  .berichtkopf{display:block;border-bottom:3px solid var(--dunkel);padding-bottom:8px;margin-bottom:12px}
+  .berichtkopf .marke{color:var(--dunkel);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem}
+  .berichtkopf h1{margin:2px 0;font-size:1.4rem;color:var(--dunkel)}
+  h3{page-break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="kopf">
+  <div class="marke">Traumapädagogik Döhler · intern</div>
+  <h1>Auswertung Seminarbefragung – Traumapädagogik in der Schule</h1>
+</div>
+
+<nav>
+  <button data-tab="auswertung" class="aktiv">Auswertung</button>
+  <button data-tab="gruppe">Neue Gruppe &amp; Links</button>
+  <button data-tab="einstellungen">Verbindung</button>
+</nav>
+
+<main>
+<!-- ============ AUSWERTUNG ============ -->
+<section id="tab-auswertung">
+  <div class="karte nicht-drucken">
+    <h2>Gruppen</h2>
+    <div class="zeile">
+      <div><button class="btn" id="laden">Gruppen laden</button>
+        <button class="btn neben" id="demo">Beispieldaten ansehen</button></div>
+    </div>
+    <div class="meldung" id="meldung"></div>
+    <div id="gruppenliste"></div>
+  </div>
+  <div class="karte" id="bericht" hidden></div>
+</section>
+
+<!-- ============ NEUE GRUPPE ============ -->
+<section id="tab-gruppe" hidden>
+  <div class="karte">
+    <h2>Neue Gruppe anlegen</h2>
+    <p class="klein">Jede Schule bekommt einen neutralen Gruppencode. Code und Schulname stecken im Link – die Lehrkräfte sehen oben auf der Befragung nur ihre eigene Schule, nie andere Schulen. Tragen Sie Code, Schule und Seminardatum zusätzlich im Blatt „Gruppen“ der Antworttabelle ein, dann erscheint die Schule auch in der Auswertung.</p>
+    <div class="zeile nicht-drucken">
+      <div><label for="gcode">Gruppencode</label><input id="gcode" maxlength="12" placeholder="z. B. G2702A" list="bekannte"><datalist id="bekannte"></datalist></div>
+      <div><label for="gschule">Schule (sehen nur die Lehrkräfte dieser Schule)</label><input id="gschule" maxlength="80" placeholder="z. B. Musterschule Nord"></div>
+    </div>
+    <div class="zeile nicht-drucken">
+      <div><label for="basis">Adresse der Befragungsseite</label><input id="basis"></div>
+      <div style="flex:0"><button class="btn neben" id="vorschlag">Code vorschlagen</button></div>
+      <div style="flex:0"><button class="btn" id="erzeugen">Links erzeugen</button></div>
+    </div>
+    <div id="links"></div>
+  </div>
+</section>
+
+<!-- ============ EINSTELLUNGEN ============ -->
+<section id="tab-einstellungen" hidden>
+  <div class="karte">
+    <h2>Verbindung zur Antworttabelle</h2>
+    <p class="klein">Die Daten liegen weiter in Ihrer privaten Google-Tabelle. Diese Seite holt sie über Ihr Google-Skript – nur mit Kennwort, ohne persönliche Codes und Zeitstempel.</p>
+    <label for="url">Web-App-Adresse des Google-Skripts</label>
+    <input id="url" placeholder="https://script.google.com/macros/s/…/exec">
+    <label for="kennwort">Kennwort (wird nicht gespeichert)</label>
+    <input id="kennwort" type="password" autocomplete="off">
+    <p><button class="btn" id="speichern">Übernehmen</button></p>
+    <div class="info">Die Web-App-Adresse merkt sich dieser Browser. Das Kennwort geben Sie nach jedem Neuladen der Seite neu ein.</div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ==========================================================
+   EINSTELLUNGEN – müssen zur Befragungsseite passen
+   ========================================================== */
+const BEFRAGUNG_STANDARD = "https://traumapaedagogikdoehler-creator.github.io/tpd-tools/seminarbefragung/";
+const ZP = { T0:"T0 – etwa 8 Wochen vor dem Seminar", T1:"T1 – kurz nach dem Seminar", T2:"T2 – etwa 8 Wochen nach dem Seminar" };
+const ZP_KURZ = { T0:"T0 vorher", T1:"T1 kurz danach", T2:"T2 nach 8 Wochen" };
+const FARBE = { T0:"var(--t0)", T1:"var(--t1)", T2:"var(--t2)" };
+const MIN_N = 5;   // ab dieser Gruppengröße ohne Vorsichtshinweis
+
+const HANDLUNG = [
+  "Ich kann Stress- und Schutzreaktionen von Kindern (Kampf, Flucht, Erstarrung) in einfachen Worten erklären.",
+  "Ich erkenne Frühwarnzeichen, bevor eine Situation eskaliert.",
+  "Ich weiß, was in einer akuten Eskalation mein erster Schritt ist.",
+  "Ich kann kurze Regulationsübungen im Unterricht anleiten.",
+  "Ich kann mit meiner Klasse altersgerecht über Stress und Anspannung sprechen.",
+  "Ich kenne die Notfall- und Alarmierungswege meiner Schule.",
+  "Ich weiß, wie ich bei Verdacht auf Kindeswohlgefährdung vorgehe und wen ich hinzuziehe.",
+  "Ich bemerke meine eigene Anspannung früh und kann gegensteuern."
+];
+const HALTUNG = [
+  { t:"Herausforderndes Verhalten hat oft einen nachvollziehbaren Grund." },
+  { t:"In einer Eskalation kommt zuerst Sicherheit – die Klärung später." },
+  { t:"Meine eigene Ruhe beeinflusst, wie schnell sich ein Kind beruhigt." },
+  { t:"Kinder sollten bei Regulationsangeboten mitentscheiden können." },
+  { t:"Wenn ein Kind eine Aufgabe verweigert, will es mich meistens provozieren.", umgepolt:true },
+  { t:"Belastungen durch schwierige Situationen spreche ich im Team an." }
+];
+const WISSEN = [
+  { t:"Ein Kind sitzt still da, reagiert kaum und wirkt „weg“. In welchem Zustand befindet es sich am ehesten?", r:"In Untererregung" },
+  { t:"Was steht im Traumapädagogischen Akutkompass an erster Stelle?", r:"Wahrnehmen: Was passiert tatsächlich – besteht Gefahr?" },
+  { t:"Ein Kind ist hoch aufgebracht. Was hilft im Moment am ehesten?", r:"Kurze, klare Sätze und Orientierung geben" },
+  { t:"Was bedeutet die traumapädagogische Annahme des „guten Grundes“?", r:"Verhalten kann eine Schutzfunktion haben – Grenzen bleiben bestehen" },
+  { t:"Wann ist der richtige Zeitpunkt für eine Nachbesprechung nach einer Eskalation?", r:"Wenn das Kind wieder ausreichend reguliert und ansprechbar ist" },
+  { t:"Ein Schüler hat vor fünf Minuten einen Mitschüler geschlagen und will nun den Raum verlassen. Was gilt?", r:"Allein deshalb kein Festhalten – Aufsicht sichern, Unterstützung und ggf. Suchkette organisieren" },
+  { t:"Ein Kind erzählt Ihnen von Gewalt zu Hause. Was ist richtig?", r:"Zuhören, wörtlich dokumentieren, Schulleitung bzw. insoweit erfahrene Fachkraft einbeziehen" },
+  { t:"Ein Kind wird nach einer Eskalation plötzlich sehr schläfrig und ist kaum ansprechbar. Was tun Sie?", r:"Als möglichen medizinischen Notfall behandeln und den Rettungsdienst (112) rufen" }
+];
+const HILFREICH = "Wie hilfreich war der Seminartag für Ihren Schulalltag?";
+const ANGEWENDET = "Wie oft haben Sie Inhalte aus dem Seminar seit dem Seminartag angewendet?";
+const ANGEWENDET_OPT = ["noch gar nicht","ein- bis zweimal","mehrmals","regelmäßig"];
+const OFFEN = [
+  { zp:"T0", t:"Welche Situationen beschäftigen Sie im Schulalltag derzeit am meisten?" },
+  { zp:"T0", t:"Was erhoffen Sie sich vom Seminar?" },
+  { zp:"T1", t:"Das nehme ich mit:" },
+  { zp:"T1", t:"Diese Übung oder diesen Schritt probiere ich als Erstes aus:" },
+  { zp:"T1", t:"Rückmeldung zur Gestaltung des Seminartags (was war hilfreich, was hat gefehlt?):" },
+  { zp:"T2", t:"Was konnten Sie seit dem Seminar umsetzen?" },
+  { zp:"T2", t:"Was hat die Umsetzung erschwert – und welche Unterstützung wäre hilfreich?" }
+];
+/* ================= Ende der Einstellungen ================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const komma = (x, d=2) => x == null || isNaN(x) ? "–" : x.toFixed(d).replace(".", ",");
+const prozent = x => x == null || isNaN(x) ? "–" : Math.round(x * 100) + " %";
+const speicher = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+let kennwort = "", demoModus = false, demoDaten = null, gruppenInfo = {};
+
+/* ---------- Reiter ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("aktiv", x === b));
+  ["auswertung","gruppe","einstellungen"].forEach(t => $("tab-" + t).hidden = t !== b.dataset.tab);
+});
+function zeigeReiter(t){ document.querySelector(`nav button[data-tab="${t}"]`).click(); }
+
+/* ---------- Verbindung ---------- */
+$("url").value = speicher.get("tpd-befragung-url") || "";
+$("basis").value = speicher.get("tpd-befragung-basis") || BEFRAGUNG_STANDARD;
+$("speichern").onclick = () => {
+  speicher.set("tpd-befragung-url", $("url").value.trim());
+  kennwort = $("kennwort").value;
+  zeigeReiter("auswertung"); ladeGruppen();
+};
+
+async function abrufen(params){
+  if (demoModus) return demoAbruf(params);
+  const url = $("url").value.trim();
+  if (!url || !kennwort) { zeigeReiter("einstellungen"); throw new Error("Bitte zuerst Web-App-Adresse und Kennwort eintragen."); }
+  const q = new URLSearchParams({ key: kennwort, ...params });
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + q.toString());
+  const daten = await r.json();
+  if (daten.fehler) throw new Error(daten.fehler);
+  return daten;
+}
+
+/* ---------- Gruppenliste ---------- */
+$("laden").onclick = () => { demoModus = false; ladeGruppen(); };
+$("demo").onclick = () => { demoModus = true; ladeGruppen(); };
+
+async function ladeGruppen(){
+  const m = $("meldung"); m.className = "meldung"; m.textContent = "Wird geladen …";
+  $("bericht").hidden = true;
+  try {
+    const d = await abrufen({ aktion: "gruppen" });
+    const namen = Object.keys(d.gruppen).sort();
+    m.textContent = demoModus ? "Beispieldaten (erfunden) – so sieht eine Auswertung aus." : "";
+    if (!namen.length) { $("gruppenliste").innerHTML = '<p class="klein">Noch keine Antworten vorhanden.</p>'; return; }
+    gruppenInfo = d.gruppen;
+    $("gruppenliste").innerHTML = `
+      <table><thead><tr><th>Gruppe</th><th>Schule</th><th>Seminar</th><th class="zahl">T0</th><th class="zahl">T1</th><th class="zahl">T2</th><th></th></tr></thead><tbody>
+      ${namen.map(n => { const g = d.gruppen[n]; return `
+        <tr class="klickbar" data-g="${esc(n)}"><td><b>${esc(n)}</b></td><td>${esc(g.schule || "–")}</td><td>${esc(g.datum || "")}</td>
+        <td class="zahl">${g.T0}</td><td class="zahl">${g.T1}</td><td class="zahl">${g.T2}</td>
+        <td class="zahl"><a href="#" onclick="return false">Auswerten ›</a></td></tr>`; }).join("")}
+      </tbody></table>
+      <p class="klein">Schulnamen und Seminardaten pflegen Sie im Blatt „Gruppen“ der Antworttabelle. „(ohne Gruppe)“ sind Antworten, die nicht über einen Gruppen-Link abgegeben wurden.</p>`;
+    document.querySelectorAll("tr[data-g]").forEach(tr => tr.onclick = () => ladeGruppe(tr.dataset.g));
+  } catch (e) { m.className = "meldung fehler"; m.textContent = e.message || "Abruf fehlgeschlagen."; }
+}
+
+/* ---------- Bericht ---------- */
+async function ladeGruppe(g){
+  const m = $("meldung"); m.className = "meldung"; m.textContent = "Wird geladen …";
+  try {
+    const d = await abrufen({ g });
+    m.textContent = demoModus ? "Beispieldaten (erfunden) – so sieht eine Auswertung aus." : "";
+    zeigeBericht(g, d.antworten, d.schule || "", d.datum || "");
+  } catch (e) { m.className = "meldung fehler"; m.textContent = e.message || "Abruf fehlgeschlagen."; }
+}
+
+const zpVon = a => String(a["Zeitpunkt"] || "").slice(0, 2);
+const zahl = v => { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; };
+function mittel(liste){ const w = liste.filter(x => x != null); return w.length ? w.reduce((a,b)=>a+b,0) / w.length : null; }
+
+function zeigeBericht(g, antworten, schule, datum){
+  const bezeichnungStart = [schule, datum ? "Seminar am " + datum : ""].filter(Boolean).join(" · ");
+  const nach = { T0:[], T1:[], T2:[] };
+  antworten.forEach(a => { const z = zpVon(a); if (nach[z]) nach[z].push(a); });
+  const n = { T0:nach.T0.length, T1:nach.T1.length, T2:nach.T2.length };
+  const zpMitDaten = ["T0","T1","T2"].filter(z => n[z] > 0);
+
+  const skalaMittel = (z, titel, umgepolt) => mittel(nach[z].map(a => { const v = zahl(a[titel]); return v == null ? null : (umgepolt ? 6 - v : v); }));
+  const anteilRichtig = (z, w) => n[z] ? nach[z].filter(a => a[w.t] === w.r).length / n[z] : null;
+  const gesamt = { H:{}, G:{}, W:{} };
+  ["T0","T1","T2"].forEach(z => {
+    gesamt.H[z] = mittel(HANDLUNG.map(t => skalaMittel(z, t)));
+    gesamt.G[z] = mittel(HALTUNG.map(h => skalaMittel(z, h.t, h.umgepolt)));
+    gesamt.W[z] = mittel(WISSEN.map(w => anteilRichtig(z, w)));
+  });
+
+  const legende = `<div class="legende">${zpMitDaten.map(z => `<span style="--c:${FARBE[z]}">${ZP_KURZ[z]} (n = ${n[z]})</span>`).join("")}</div>`;
+  const balken = (z, wert, max, text) => `
+    <div class="balken"><span>${z}</span><div class="spur"><div class="fuell" style="width:${wert == null ? 0 : Math.max(2, wert / max * 100)}%;background:${FARBE[z]}"></div></div><span class="wert">${text}</span></div>`;
+  const skalaItem = (text, f, hinweis) => `
+    <div class="item"><div class="text">${esc(text)}${hinweis ? ` <span class="klein">(${hinweis})</span>` : ""}</div>
+      ${zpMitDaten.map(z => { const v = f(z); return balken(z, v, 5, komma(v)); }).join("")}</div>`;
+  const kachel = (titel, f, fmt) => `
+    <div class="kachel"><div class="titel">${titel}</div><div class="werte">
+      ${zpMitDaten.map(z => `<div class="w">${z}<b>${fmt(f[z])}</b></div>`).join("")}</div></div>`;
+
+  const kleineGruppe = zpMitDaten.some(z => n[z] < MIN_N);
+  const hilfreich = mittel(nach.T1.map(a => zahl(a[HILFREICH])));
+  const angewendet = ANGEWENDET_OPT.map(o => ({ o, anteil: n.T2 ? nach.T2.filter(a => a[ANGEWENDET] === o).length / n.T2 : null }));
+  const heute = new Date().toLocaleDateString("de-DE");
+
+  const offenHtml = OFFEN.map(q => {
+    const liste = nach[q.zp].map(a => String(a[q.t] || "").trim()).filter(Boolean);
+    if (!liste.length) return "";
+    return `<h4><span class="zp-label">${q.zp}</span>${esc(q.t)}</h4><ul>${liste.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  }).join("");
+
+  $("bericht").innerHTML = `
+    <div class="berichtkopf">
+      <div class="marke">Traumapädagogik Döhler</div>
+      <h1>Seminarbefragung „Traumapädagogik in der Schule“</h1>
+      <div id="druckname" style="font-weight:600">${esc(bezeichnungStart)}</div>
+      <div class="klein">Stand: ${heute}</div>
+    </div>
+    <div class="nicht-drucken zeile">
+      <div><h2 style="margin:0">Gruppe ${esc(g)}${schule ? " – " + esc(schule) : ""}</h2></div>
+      <div><label for="bezeichnung">Bezeichnung im PDF</label>
+        <input id="bezeichnung" value="${esc(bezeichnungStart)}" placeholder="z. B. Name der Schule, Seminar am …"></div>
+      <div style="flex:0"><button class="btn" id="drucken">Als PDF / Drucken</button></div>
+    </div>
+    ${legende}
+    ${kleineGruppe ? `<div class="warnung">Weniger als ${MIN_N} Antworten in mindestens einem Zeitpunkt: Werte bitte vorsichtig deuten und bei der Weitergabe auf Anonymität achten.</div>` : ""}
+    <div class="kacheln">
+      ${kachel("Handlungssicherheit (Ø 1–5)", gesamt.H, v => komma(v))}
+      ${kachel("Haltung (Ø 1–5)", gesamt.G, v => komma(v))}
+      ${kachel("Wissens-Check richtig", gesamt.W, prozent)}
+    </div>
+    <div class="kacheln">
+      <div class="kachel"><div class="titel">Seminartag hilfreich (T1, Ø 1–5)</div><div class="werte"><div class="w"><b>${komma(hilfreich)}</b></div></div></div>
+      <div class="kachel"><div class="titel">Seit dem Seminar angewendet (T2)</div>
+        ${angewendet.map(x => `<div class="balken" style="grid-template-columns:120px 1fr 48px"><span>${x.o}</span><div class="spur"><div class="fuell" style="width:${(x.anteil||0)*100}%;background:var(--t2)"></div></div><span class="wert">${prozent(x.anteil)}</span></div>`).join("")}
+      </div>
+    </div>
+
+    <h3>Teil 1 · Handlungssicherheit (Mittelwert, 1 = trifft gar nicht zu, 5 = trifft voll zu)</h3>
+    ${HANDLUNG.map(t => skalaItem(t, z => skalaMittel(z, t))).join("")}
+
+    <h3>Teil 1 · Haltung (Mittelwert 1–5; höher = traumapädagogisch günstigere Haltung)</h3>
+    ${HALTUNG.map(h => skalaItem(h.t, z => skalaMittel(z, h.t, h.umgepolt), h.umgepolt ? "umgepolt: niedrige Zustimmung = hoher Wert" : "")).join("")}
+
+    <h3>Teil 2 · Wissens-Check (Anteil richtiger Antworten)</h3>
+    ${WISSEN.map(w => `<div class="item"><div class="text">${esc(w.t)}<br><span class="klein">✔ ${esc(w.r)}</span></div>
+      ${zpMitDaten.map(z => { const v = anteilRichtig(z, w); return balken(z, v, 1, prozent(v)); }).join("")}</div>`).join("")}
+
+    ${offenHtml ? `<h3>Offene Antworten</h3><div class="offen">${offenHtml}</div>` : ""}
+
+    <p class="klein" style="margin-top:20px">Ausgewertet werden nur Gruppenwerte. Eigenentwicklung von Traumapädagogik Döhler, kein validiertes Messinstrument. Ein Anstieg direkt nach dem Seminar ist erwartbar; aussagekräftiger für den Transfer in den Schulalltag ist T2.</p>`;
+  $("bericht").hidden = false;
+  $("bezeichnung").oninput = e => { $("druckname").textContent = e.target.value; };
+  $("drucken").onclick = () => window.print();
+  $("bericht").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Neue Gruppe & Links ---------- */
+$("vorschlag").onclick = () => {
+  const d = new Date(); d.setMonth(d.getMonth() + 2);
+  const buchstabe = "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)];
+  $("gcode").value = "G" + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + buchstabe;
+};
+$("gcode").oninput = () => {
+  const c = $("gcode").value.trim().toUpperCase();
+  if (gruppenInfo[c] && gruppenInfo[c].schule && !$("gschule").value) $("gschule").value = gruppenInfo[c].schule;
+};
+document.querySelector('nav button[data-tab="gruppe"]').addEventListener("click", () => {
+  $("bekannte").innerHTML = Object.keys(gruppenInfo).filter(c => c !== "(ohne Gruppe)")
+    .map(c => `<option value="${esc(c)}">${esc(gruppenInfo[c].schule || "")}</option>`).join("");
+});
+$("erzeugen").onclick = () => {
+  const code = $("gcode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const schule = $("gschule").value.trim();
+  const basis = $("basis").value.trim();
+  const zusatz = schule ? "&s=" + encodeURIComponent(schule) : "";
+  if (!code) { $("links").innerHTML = '<p class="meldung fehler">Bitte einen Gruppencode eingeben oder vorschlagen lassen.</p>'; return; }
+  speicher.set("tpd-befragung-basis", basis);
+  const zeilen = [["T0","etwa 8 Wochen vor dem Seminar"],["T1","kurz nach dem Seminar (z. B. als QR-Code am Seminartag)"],["T2","etwa 8 Wochen nach dem Seminar"]];
+  $("links").innerHTML = `<h3>Links für Gruppe ${esc(code)}${schule ? " – " + esc(schule) : ""}</h3>` + zeilen.map(([z, wann]) => {
+    const link = basis + (basis.includes("?") ? "&" : "?") + "g=" + encodeURIComponent(code) + "&t=" + z + zusatz;
+    return `<div class="linkbox"><div><b>${z}</b> – ${wann}<code>${esc(link)}</code>
+      <button class="btn neben nicht-drucken" style="margin-top:6px;padding:6px 12px" data-kopie="${esc(link)}">Link kopieren</button></div>
+      <div class="qr" id="qr-${z}"></div></div>`;
+  }).join("") + `<p class="nicht-drucken"><button class="btn neben" onclick="window.print()">Links und QR-Codes drucken</button></p>`;
+  zeilen.forEach(([z]) => {
+    const link = basis + (basis.includes("?") ? "&" : "?") + "g=" + encodeURIComponent(code) + "&t=" + z + zusatz;
+    if (window.QRCode) new QRCode($("qr-" + z), { text: link, width: 120, height: 120, colorDark: "#35616C", colorLight: "#ffffff" });
+    else $("qr-" + z).innerHTML = '<span class="klein">QR-Code nicht verfügbar</span>';
+  });
+  document.querySelectorAll("[data-kopie]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.kopie); b.textContent = "Kopiert ✓"; }
+    catch (e) { b.textContent = "Bitte Link markieren und kopieren"; }
+  });
+};
+
+/* ---------- Beispieldaten (erfunden, nur zur Ansicht) ---------- */
+function demoAbruf(params){
+  if (!demoDaten) demoDaten = erzeugeDemo();
+  if (params.aktion === "gruppen") {
+    const g = {};
+    demoDaten.forEach(z => { const e = g[z.gruppe] || (g[z.gruppe] = {T0:0,T1:0,T2:0}); e[zpVon(z.daten)]++; });
+    const namen = { G2702A:["Musterschule Nord (Beispiel)","15.02.2027"], G2703K:["Beispielschule Süd (Beispiel)","22.03.2027"] };
+    Object.keys(g).forEach(k => { g[k].schule = namen[k][0]; g[k].datum = namen[k][1]; });
+    return Promise.resolve({ gruppen: g });
+  }
+  const nm = { G2702A:["Musterschule Nord (Beispiel)","15.02.2027"], G2703K:["Beispielschule Süd (Beispiel)","22.03.2027"] }[params.g] || ["",""];
+  return Promise.resolve({ gruppe: params.g, schule: nm[0], datum: nm[1], antworten: demoDaten.filter(z => z.gruppe === params.g).map(z => z.daten) });
+}
+function erzeugeDemo(){
+  let s = 7; const zufall = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const klemme = x => String(Math.max(1, Math.min(5, Math.round(x))));
+  const falsch = "Weiß ich (noch) nicht";
+  const plus = { T0:0, T1:1.4, T2:1.0 }, pW = { T0:.35, T1:.9, T2:.8 };
+  const texte = {
+    "Welche Situationen beschäftigen Sie im Schulalltag derzeit am meisten?": ["Wutausbrüche im Unterricht","Kinder, die komplett abschalten","Streit in der Pause","Arbeitsverweigerung"],
+    "Was erhoffen Sie sich vom Seminar?": ["Konkrete Sätze für akute Situationen","Mehr innere Ruhe","Übungen für die ganze Klasse","Klarheit, wann ich Hilfe hole"],
+    "Das nehme ich mit:": ["Erst Sicherheit, dann Klärung","Der Akutkompass am Pult","Der „gute Grund“ hinter dem Verhalten","Meine eigene Ruhe ist das wichtigste Werkzeug"],
+    "Diese Übung oder diesen Schritt probiere ich als Erstes aus:": ["Atemübung zu Stundenbeginn","Ampel-Check im Morgenkreis","Ruheecke einrichten","Ersten Satz für Eskalationen vorbereiten"],
+    "Rückmeldung zur Gestaltung des Seminartags (was war hilfreich, was hat gefehlt?):": ["Viele Praxisbeispiele","Gerne mehr Zeit für Fallarbeit","Sehr anschauliche Flipcharts","Etwas viel Stoff für einen Tag"],
+    "Was konnten Sie seit dem Seminar umsetzen?": ["Atemübung läuft fast täglich","Ich bleibe in Eskalationen ruhiger","Vorfälle kurz im Team besprechen","Akutkompass hängt am Pult"],
+    "Was hat die Umsetzung erschwert – und welche Unterstützung wäre hilfreich?": ["Zeitdruck im Stundenplan","Kollegium noch nicht einheitlich","Ein Auffrischungstermin wäre gut","Kein Raum für eine Ruheecke"]
+  };
+  const daten = [];
+  [["G2702A", 12], ["G2703K", 9]].forEach(([gruppe, anzahl]) => {
+    ["T0","T1","T2"].forEach(z => {
+      for (let i = 0; i < anzahl - (z === "T2" ? 2 : 0); i++) {
+        const basis = 1.8 + zufall() * 1.4, d = { "Zeitpunkt": ZP[z] };
+        HANDLUNG.forEach(t => d[t] = klemme(basis + plus[z] + (zufall() - .5) * 1.4));
+        HALTUNG.forEach(h => { const v = basis + .8 + plus[z] * .6 + (zufall() - .5) * 1.4; d[h.t] = h.umgepolt ? klemme(6 - v) : klemme(v); });
+        WISSEN.forEach(w => d[w.t] = zufall() < pW[z] ? w.r : falsch);
+        if (z === "T1") d[HILFREICH] = klemme(4.3 + (zufall() - .5) * 1.4);
+        if (z === "T2") d[ANGEWENDET] = ANGEWENDET_OPT[Math.min(3, Math.floor(zufall() * 4.4))];
+        OFFEN.filter(q => q.zp === z).forEach(q => { if (i < 4) d[q.t] = texte[q.t][i]; });
+        daten.push({ gruppe, daten: d });
+      }
+    });
+  });
+  return daten;
+}
+</script>
+</body>
+</html>
