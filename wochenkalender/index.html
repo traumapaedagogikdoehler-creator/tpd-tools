@@ -242,6 +242,10 @@
   .ksym a:hover{border-color:var(--mint);background:#fff}
   .ksym svg{width:24px;height:24px}
   .yeartop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .yearnav{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .yearnav button{width:34px;height:34px;border-radius:50%;border:0;background:#EAF2F2;color:var(--petrol);font-size:1.2rem;cursor:pointer}
+  .yearnav button:hover{background:var(--mint);color:#fff}
+  .yearnav b{min-width:52px;text-align:center;color:var(--petrol)}
   #yearSec:not(.open) .months, #yearSec:not(.open) .grid{display:none}
   .tmarks{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
   .tm{font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:99px}
@@ -395,7 +399,7 @@
 
     <section class="year" id="yearSec">
       <div class="yearhead">
-        <div class="yeartop"><h2 id="yearTitle">Das Jahr im Überblick</h2><button class="btn" type="button" id="yearToggle" aria-expanded="false" aria-controls="grid">Jahresübersicht öffnen</button></div>
+        <div class="yeartop"><h2 id="yearTitle">Das Jahr im Überblick</h2><div class="yearnav" aria-label="Jahr wählen"><button type="button" id="yPrev" aria-label="Vorheriges Jahr">&#8249;</button><b id="yNum"></b><button type="button" id="yNext" aria-label="Nächstes Jahr">&#8250;</button></div><button class="btn" type="button" id="yearToggle" aria-expanded="false" aria-controls="grid">Jahresübersicht öffnen</button></div>
         <div class="months" id="months"></div>
       </div>
       <div class="grid" id="grid"></div>
@@ -658,6 +662,7 @@ function monatAnwenden(m){
 }
 function buildGrid(){
   $("yearTitle").textContent = "Das Jahr " + YEAR + " im Überblick";
+  $("yNum").textContent = YEAR;
   const heute = weekOf(new Date());
   $("grid").innerHTML = Array.from({length:NW()},(_,i)=>i).map(i=>{
     const w = impuls(i); const th = new Date(monday(i)); th.setDate(th.getDate()+3); const d0 = days(i)[0];
@@ -675,6 +680,9 @@ function buildGrid(){
     render(+t.dataset.i); $("card").scrollIntoView({behavior:"smooth",block:"start"});
   });
   mb.addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) monatAnwenden(+b.dataset.m); });
+  const jahrWechseln = d => { const k = cur; jahrSetzen(YEAR + d); render(Math.min(k, NW()-1)); const sec=$("yearSec"); if(!sec.classList.contains("open")) $("yearToggle").click(); };
+  $("yPrev").addEventListener("click", ()=>jahrWechseln(-1));
+  $("yNext").addEventListener("click", ()=>jahrWechseln(1));
   $("yearToggle").addEventListener("click", ()=>{
     const sec = $("yearSec"); const auf = !sec.classList.contains("open");
     sec.classList.toggle("open", auf);
@@ -922,7 +930,11 @@ buildGrid();
 renderToday();
 const h = fromHash();
 if(h){ YEAR = h.y; mischen(); buildGrid(); render(h.i, false); }
-else { render(weekOf(new Date()), false); }
+else {
+  const jetzt = new Date();
+  if(jetzt.getMonth() === 11 && isoWeekYear(jetzt) === jetzt.getFullYear()){ YEAR = jetzt.getFullYear() + 1; mischen(); buildGrid(); render(0, false); }   // im Dezember schon das neue Jahr zeigen
+  else render(weekOf(jetzt), false);
+}
 datenLaden();
 </script>
 </body>
