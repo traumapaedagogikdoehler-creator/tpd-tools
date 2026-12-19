@@ -290,6 +290,22 @@
     .about .qr{justify-self:center}
     #contactAbout .kontakte{grid-template-columns:1fr}
   }
+  @media (min-width:1180px){
+    .wrap{max-width:1440px}
+    .mainrow{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:18px;align-items:start}
+    .mainrow .dayarea{order:-1;margin-top:0;padding:16px;height:min(calc(100vh - 185px),560px);overflow:auto}
+    .mainrow .daycols{grid-template-columns:1fr;gap:10px}
+    .mainrow .box{padding:12px 14px}
+    .mainrow .dayhead{margin-bottom:10px}
+    .mainrow .dayhead h2{font-size:1.05rem}
+    .mainrow .ex-t{margin:0 0 4px}
+    .mainrow .ex-d{font-size:.88rem;line-height:1.45;margin:0 0 8px}
+    .mainrow .ex-timer .btn{padding:6px 12px;font-size:.85rem}
+    .mainrow textarea{min-height:72px}
+    .mainrow #dayEvents > p.empty, .mainrow #dayEvents > .btn{display:none}
+    .mainrow .ksym{margin-top:2px}
+    .mainrow .ksym a{width:40px;height:40px}
+  }
   button.tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left}
 </style>
 </head>
@@ -314,6 +330,7 @@
       <button class="navbtn" id="next" aria-label="Nächste Woche">&#8594;</button>
     </div>
 
+    <div class="mainrow">
     <article class="card" id="card">
       <div class="imgbox" id="imgbox" role="button" tabindex="0" aria-label="Bild vergrößern">
         <img id="wimg" alt="">
@@ -364,6 +381,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section class="news" id="newsSec" hidden>
       <h2>Neu bei Traumapädagogik Döhler</h2>
