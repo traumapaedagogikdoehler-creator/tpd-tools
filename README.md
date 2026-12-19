@@ -12,6 +12,7 @@ Interaktive Tools von Traumapädagogik Döhler – [traumapaedagogik-doehler.de]
 | Beobachtungskompass (für Lehrkräfte nach dem Basismodul) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/beobachtungskompass/ |
 | TPD Praxistrainer (nur mit Schulkennwort, verschlüsselt) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/praxistrainer/ |
 | Energiespeicher (Seminar-Tool, per QR-Code) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/energiespeicher/ |
+| Fallübung „Jetzt reicht's!“ (für Lehrkräfte) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/falluebung/ |
 | Seminarbefragung T0–T2 (nur über Gruppen-Link) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/seminarbefragung/ |
 | Auswertung Seminarbefragung (intern, nur mit Kennwort) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/befragung-auswertung/ |
 
