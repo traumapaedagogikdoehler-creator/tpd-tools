@@ -242,6 +242,9 @@
   .ksym a:hover{border-color:var(--mint);background:#fff}
   .ksym svg{width:24px;height:24px}
   .yeartop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .hyear{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .hy{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--petrol);font-size:1.15rem;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
+  .hy:hover{background:var(--mint);color:#fff;border-color:var(--mint)}
   .yearnav{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
   .yearnav button{width:34px;height:34px;border-radius:50%;border:0;background:#EAF2F2;color:var(--petrol);font-size:1.2rem;cursor:pointer}
   .yearnav button:hover{background:var(--mint);color:#fff}
@@ -318,7 +321,7 @@
   <header>
     <div class="brand"><span class="seal" aria-hidden="true">TPD</span><span class="bname">Traumapädagogik Döhler<small>Beratung · Fortbildung · Begleitung</small></span></div>
     <p class="claim">Menschen begleiten · Teams stärken · Entwicklung fördern</p>
-    <h1>Wochenkalender <span id="yearH"></span></h1>
+    <h1>Wochenkalender <span class="hyear"><button type="button" class="hy" id="hPrev" aria-label="Vorheriges Jahr">&#8249;</button><span id="yearH"></span><button type="button" class="hy" id="hNext" aria-label="Nächstes Jahr">&#8250;</button></span></h1>
     <p class="sub">Jede Woche ein Bild und ein Impuls aus der Traumapädagogik.</p>
     <button class="todaybar" id="todaybar" type="button"></button>
   </header>
@@ -640,7 +643,7 @@ function render(i, push){
 
   document.querySelectorAll(".tile").forEach(el=>el.classList.toggle("cur", +el.dataset.i===cur));
   const mm = monday(cur); const thu = new Date(mm); thu.setDate(mm.getDate()+3);
-  if(push !== false){ try{ history.replaceState(null,"","#"+YEAR+"-kw"+(cur+1)); }catch(e){} }
+  if(location.hash){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
   // vorladen
   [cur+1,cur-1].forEach(j=>{ if(j>=0&&j<NW()){ const p=new Image(); p.src=img(j);} });
 }
@@ -680,9 +683,11 @@ function buildGrid(){
     render(+t.dataset.i); $("card").scrollIntoView({behavior:"smooth",block:"start"});
   });
   mb.addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) monatAnwenden(+b.dataset.m); });
-  const jahrWechseln = d => { const k = cur; jahrSetzen(YEAR + d); render(Math.min(k, NW()-1)); const sec=$("yearSec"); if(!sec.classList.contains("open")) $("yearToggle").click(); };
-  $("yPrev").addEventListener("click", ()=>jahrWechseln(-1));
-  $("yNext").addEventListener("click", ()=>jahrWechseln(1));
+  const jahrWechseln = (d, aufklappen) => { jahrSetzen(YEAR + d); render(0); if(aufklappen){ const sec=$("yearSec"); if(!sec.classList.contains("open")) $("yearToggle").click(); } };
+  $("hPrev").addEventListener("click", ()=>jahrWechseln(-1, false));
+  $("hNext").addEventListener("click", ()=>jahrWechseln(1, false));
+  $("yPrev").addEventListener("click", ()=>jahrWechseln(-1, true));
+  $("yNext").addEventListener("click", ()=>jahrWechseln(1, true));
   $("yearToggle").addEventListener("click", ()=>{
     const sec = $("yearSec"); const auf = !sec.classList.contains("open");
     sec.classList.toggle("open", auf);
