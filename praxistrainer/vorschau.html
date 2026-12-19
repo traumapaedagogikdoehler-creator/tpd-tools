@@ -158,26 +158,9 @@ footer a{color:#fff}
    </div>
   </div>
 
-  <form id="f" novalidate>
-   <label>Worum geht es?</label>
-   <div class="radios">
-    <label><input type="radio" name="art" value="Fortbildung und Praxistrainer" checked> Wir interessieren uns für die Fortbildung mit Praxistrainer.</label>
-    <label><input type="radio" name="art" value="Schullizenz verlängern"> Wir hatten das Kennenlernjahr und möchten die Schullizenz verlängern.</label>
-    <label><input type="radio" name="art" value="Frage zum Praxistrainer"> Ich habe eine Frage zum Praxistrainer.</label>
-   </div>
-   <label for="schule">Schule und Ort</label>
-   <input id="schule" autocomplete="organization" placeholder="z. B. Grundschule am Park, Kerken">
-   <label for="name">Ihr Name</label>
-   <input id="name" autocomplete="name">
-   <label for="mail">Ihre E-Mail-Adresse</label>
-   <input id="mail" type="email" autocomplete="email">
-   <label for="text">Nachricht <span style="font-weight:400;color:var(--muted)">(freiwillig)</span></label>
-   <textarea id="text" placeholder="z. B. Größe des Kollegiums, Wunschzeitraum, Fragen"></textarea>
-   <div class="err hidden" id="err">Bitte geben Sie Schule, Namen und eine E-Mail-Adresse an.</div>
-   <div style="margin-top:14px"><button class="btn" type="submit">Anfrage per E-Mail vorbereiten</button></div>
-   <p class="hint" style="margin-top:10px">Es wird nichts gespeichert oder automatisch versendet. Ihr E-Mail-Programm öffnet sich mit dem fertigen Text, und Sie entscheiden selbst, ob Sie ihn abschicken. Bitte keine Namen von Kindern angeben.</p>
-   <div class="ok hidden" id="ok">Falls sich kein E-Mail-Programm geöffnet hat: Schreiben Sie gern direkt an traumapaedagogik.doehler@gmail.com oder rufen Sie an: <a href="tel:+4915228711575">0152 28711575</a>.</div>
-  </form>
+  <div style="margin-top:14px"><a class="btn" href="https://traumapaedagogik-doehler.de/kontakt/" target="_blank" rel="noopener">Zum Kontaktformular</a></div>
+   <p class="hint" style="margin-top:10px">Das Kontaktformular auf traumapaedagogik-doehler.de öffnet sich in einem neuen Fenster. Nennen Sie dort kurz Ihre Schule und Ihr Anliegen (Fortbildung mit Praxistrainer, Verlängerung der Schullizenz oder eine Frage). Bitte keine Namen von Kindern angeben.</p>
+   <p class="hint">Oder direkt: Telefon <a href="tel:+4915228711575">0152 28711575</a> · E-Mail traumapaedagogik.doehler@gmail.com</p>
  </section>
 
  <div class="foot"><b>Hinweis:</b> Der TPD Praxistrainer ist ein pädagogisches Übungsangebot für Lehrkräfte und pädagogische Fachkräfte, die eine Fortbildung bei Traumapädagogik Döhler besucht haben. Er ist keine Therapie, keine Diagnostik und keine Rechtsberatung.</div>
@@ -208,19 +191,6 @@ footer a{color:#fff}
   });
  });});
 
- var f=document.getElementById("f");
- f.addEventListener("submit",function(e){
-  e.preventDefault();
-  var v=function(id){return document.getElementById(id).value.trim();};
-  var schule=v("schule"),name=v("name"),mail=v("mail"),text=v("text");
-  var art=(f.querySelector('input[name="art"]:checked')||{}).value||"";
-  var err=document.getElementById("err");
-  if(!schule||!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.classList.remove("hidden");return;}
-  err.classList.add("hidden");
-  var body="Guten Tag Herr Döhler,\n\nAnliegen: "+art+"\n\nSchule: "+schule+"\nName: "+name+"\nE-Mail: "+mail+(text?"\n\nNachricht:\n"+text:"")+"\n\nViele Grüße\n"+name;
-  location.href="mailto:traumapaedagogik.doehler@gmail.com?subject="+encodeURIComponent("Anfrage TPD Praxistrainer – "+art)+"&body="+encodeURIComponent(body);
-  document.getElementById("ok").classList.remove("hidden");
- });
 })();
 </script>
 </body>
