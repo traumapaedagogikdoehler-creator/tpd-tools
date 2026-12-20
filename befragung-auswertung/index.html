@@ -73,6 +73,28 @@ tr.klickbar{cursor:pointer} tr.klickbar:hover{background:#f3f7f7}
   h3{page-break-after:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---------- Schreiben an die Schule ---------- */
+#brief{display:none}
+.briefbox{border:1.5px dashed var(--mittel);border-radius:10px;padding:12px 14px;margin:14px 0;background:#fbfdfd}
+.briefbox h3{margin:0 0 6px}
+@media print{
+  body.brief-modus > *:not(#brief){display:none!important}
+  body.brief-modus #brief{display:block!important;font-size:11pt;line-height:1.45;color:#1f2e33}
+  body:not(.brief-modus) #brief{display:none!important}
+  #brief .b-kopf{border-bottom:3px solid #35616C;padding-bottom:6px;margin-bottom:18px}
+  #brief .b-marke{color:#35616C;font-weight:700;letter-spacing:.06em;font-size:9pt;text-transform:uppercase}
+  #brief .b-abs{font-size:8.5pt;color:#4F6266;margin-top:2px}
+  #brief .b-empf{margin:0 0 18px}
+  #brief .b-datum{text-align:right;margin-bottom:14px}
+  #brief .b-betreff{font-weight:700;margin:0 0 14px}
+  #brief .b-link{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;border:1.5px solid #7EAFB2;border-radius:10px;padding:10px 14px;margin:12px 0;page-break-inside:avoid}
+  #brief .b-link code{word-break:break-all;font-size:9pt;display:block;margin-top:4px}
+  #brief .b-qr{width:110px;height:110px}
+  #brief .b-fuss{margin-top:22px;border-top:1px solid #7EAFB2;padding-top:6px;font-size:8.5pt;color:#4F6266}
+  #brief p{margin:0 0 9px}
+  @page{margin:18mm 20mm}
+}
 </style>
 </head>
 <body>
@@ -115,6 +137,19 @@ tr.klickbar{cursor:pointer} tr.klickbar:hover{background:#f3f7f7}
       <div><label for="basis">Adresse der Befragungsseite</label><input id="basis"></div>
       <div style="flex:0"><button class="btn neben" id="vorschlag">Code vorschlagen</button></div>
       <div style="flex:0"><button class="btn" id="erzeugen">Links erzeugen</button></div>
+    </div>
+    <div class="briefbox nicht-drucken">
+      <h3>Schreiben an die Schule</h3>
+      <p class="klein">Aus diesen Angaben entsteht ein fertiges Schreiben mit Link, QR-Code und Gruppencode. Sie können es als PDF drucken und direkt an die Schule schicken, oder den E-Mail-Text kopieren. Nichts davon wird gespeichert.</p>
+      <div class="zeile">
+        <div><label for="banrede">Anrede</label><input id="banrede" maxlength="80" placeholder="z. B. Liebe Frau Genc"></div>
+        <div><label for="bzhd">z. Hd. (Ansprechperson)</label><input id="bzhd" maxlength="80" placeholder="z. B. Frau Genc"></div>
+      </div>
+      <div class="zeile">
+        <div><label for="bdatum">Seminartag (TT.MM.JJJJ)</label><input id="bdatum" maxlength="10" placeholder="18.02.2027"></div>
+        <div><label for="bfrist">Bitte ausfüllen bis (TT.MM.JJJJ)</label><input id="bfrist" maxlength="10" placeholder="wird vorgeschlagen"></div>
+        <div><label for="bwelle">Schreiben für</label><select id="bwelle"><option value="T0">T0 – vor dem Seminar</option><option value="T2">T2 – etwa 8 Wochen danach</option></select></div>
+      </div>
     </div>
     <div id="links"></div>
   </div>
@@ -352,7 +387,7 @@ $("vorschlag").onclick = () => {
 };
 $("gcode").oninput = () => {
   const c = $("gcode").value.trim().toUpperCase();
-  if (gruppenInfo[c] && gruppenInfo[c].schule && !$("gschule").value) $("gschule").value = gruppenInfo[c].schule;
+  if (gruppenInfo[c] && gruppenInfo[c].schule && !$("gschule").value) $("gschule").value = gruppenInfo[c].schule; if (gruppenInfo[c] && gruppenInfo[c].datum && !$("bdatum").value) $("bdatum").value = gruppenInfo[c].datum;
 };
 document.querySelector('nav button[data-tab="gruppe"]').addEventListener("click", () => {
   $("bekannte").innerHTML = Object.keys(gruppenInfo).filter(c => c !== "(ohne Gruppe)")
@@ -371,7 +406,7 @@ $("erzeugen").onclick = () => {
     return `<div class="linkbox"><div><b>${z}</b> – ${wann}<code>${esc(link)}</code>
       <button class="btn neben nicht-drucken" style="margin-top:6px;padding:6px 12px" data-kopie="${esc(link)}">Link kopieren</button></div>
       <div class="qr" id="qr-${z}"></div></div>`;
-  }).join("") + `<p class="nicht-drucken"><button class="btn neben" onclick="window.print()">Links und QR-Codes drucken</button></p>`;
+  }).join("") + `<p class="nicht-drucken"><button class="btn" id="briefdruck">Schreiben an die Schule drucken / als PDF</button> <button class="btn neben" id="mailtext">E-Mail-Text kopieren</button> <button class="btn neben" id="uebersichtdruck">Übersicht für meine Unterlagen drucken</button></p><p class="klein nicht-drucken" id="briefhinweis"></p>`;
   zeilen.forEach(([z]) => {
     const link = basis + (basis.includes("?") ? "&" : "?") + "g=" + encodeURIComponent(code) + "&t=" + z + zusatz;
     if (window.QRCode) new QRCode($("qr-" + z), { text: link, width: 120, height: 120, colorDark: "#35616C", colorLight: "#ffffff" });
@@ -381,7 +416,96 @@ $("erzeugen").onclick = () => {
     try { await navigator.clipboard.writeText(b.dataset.kopie); b.textContent = "Kopiert ✓"; }
     catch (e) { b.textContent = "Bitte Link markieren und kopieren"; }
   });
+  const linkFuer = z => basis + (basis.includes("?") ? "&" : "?") + "g=" + encodeURIComponent(code) + "&t=" + z + zusatz;
+  $("uebersichtdruck").onclick = () => { document.body.classList.remove("brief-modus"); window.print(); };
+  $("briefdruck").onclick = () => {
+    const b = briefDaten(code, schule, linkFuer);
+    $("brief").innerHTML = briefHTML(b);
+    const ziel = $("brief").querySelector(".b-qr");
+    if (window.QRCode && ziel) new QRCode(ziel, { text: b.link, width: 110, height: 110, colorDark: "#35616C", colorLight: "#ffffff" });
+    document.body.classList.add("brief-modus");
+    setTimeout(() => { window.print(); }, 250);
+  };
+  $("mailtext").onclick = async () => {
+    const b = briefDaten(code, schule, linkFuer);
+    const text = briefText(b);
+    try { await navigator.clipboard.writeText(text); $("mailtext").textContent = "E-Mail-Text kopiert ✓"; }
+    catch (e) { $("briefhinweis").textContent = "Kopieren nicht möglich – bitte den Text aus dem gedruckten Schreiben übernehmen."; }
+  };
 };
+window.addEventListener("afterprint", () => document.body.classList.remove("brief-modus"));
+
+/* ---------- Schreiben an die Schule ---------- */
+function parseDatum(s){
+  const m = String(s || "").trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (!m) return null;
+  const d = new Date(+m[3], +m[2] - 1, +m[1]);
+  return isNaN(d) ? null : d;
+}
+function fmtDatum(d){ return d ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : ""; }
+function fmtLang(d){ return d ? d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : ""; }
+function briefDaten(code, schule, linkFuer){
+  const welle = $("bwelle").value;
+  const seminar = parseDatum($("bdatum").value);
+  let frist = parseDatum($("bfrist").value);
+  if (!frist && seminar) {
+    frist = new Date(seminar);
+    frist.setDate(frist.getDate() + (welle === "T0" ? -7 : 63));
+  }
+  return {
+    welle, code, schule,
+    anrede: $("banrede").value.trim() || "Sehr geehrte Damen und Herren",
+    zhd: $("bzhd").value.trim(),
+    seminar, frist,
+    link: linkFuer(welle),
+    heute: new Date()
+  };
+}
+function briefAbsaetze(b){
+  const tag = b.seminar ? "am " + fmtLang(b.seminar) : "";
+  const bis = b.frist ? "bis zum " + fmtLang(b.frist) : "in den nächsten zwei Wochen";
+  if (b.welle === "T2") return [
+    `herzlichen Dank noch einmal für den gemeinsamen Seminartag${tag ? " " + tag : ""}!`,
+    `Nun sind einige Wochen vergangen, und mich interessiert, was davon im Schulalltag angekommen ist. Würden Sie den folgenden Link noch einmal an alle Kolleginnen und Kollegen weiterleiten, die am Seminar teilgenommen haben?`,
+    "LINK",
+    `Die Befragung dauert etwa 10 Minuten, ist freiwillig und anonym. Es werden keine Namen oder E-Mail-Adressen erfasst, ausgewertet werden nur Gruppenergebnisse. Am besten füllen die Kolleginnen und Kollegen sie ${bis} aus. Bitte verwenden sie dabei wieder denselben persönlichen Code wie beim ersten Mal.`,
+    `Es ist die letzte der drei Befragungsrunden. Die Ergebnisse für Ihre Schule stelle ich Ihnen danach gern zusammen.`
+  ];
+  return [
+    `ich freue mich schon sehr auf unseren gemeinsamen Seminartag${tag ? " " + tag : ""}!`,
+    `Damit ich das Seminar gut auf Ihr Kollegium abstimmen kann, bitte ich um Ihre Unterstützung: Würden Sie den folgenden Link an alle Kolleginnen und Kollegen weiterleiten, die am Seminar teilnehmen?`,
+    "LINK",
+    `Die Befragung dauert etwa 10 Minuten, ist freiwillig und anonym. Es werden keine Namen oder E-Mail-Adressen erfasst, ausgewertet werden nur Gruppenergebnisse. Am besten füllen die Kolleginnen und Kollegen sie ${bis} aus.`,
+    `Die gleiche Befragung gibt es noch zweimal: direkt am Ende des Seminartags und etwa acht Wochen danach. So können wir gemeinsam sehen, was im Schulalltag ankommt.`
+  ];
+}
+const B_ABSENDER = "Traumapädagogik Döhler · Etienne Döhler · Eyller Straße 23 · 47647 Kerken";
+const B_KONTAKT = "traumapaedagogik.doehler@gmail.com · 0152 28711575 · traumapaedagogik-doehler.de/kontakt/";
+const B_DATENSCHUTZ = "traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/";
+function briefBetreff(b){
+  return b.welle === "T2"
+    ? "Seminarbefragung „Traumapädagogik in der Schule“ – zweite Runde (T2)"
+    : "Seminarbefragung „Traumapädagogik in der Schule“ – Bitte um Weiterleitung an das Kollegium";
+}
+function briefHTML(b){
+  const abs = briefAbsaetze(b).map(a => a === "LINK"
+    ? `<div class="b-link"><div><b>Link zur Befragung (${esc(b.welle)}) für ${esc(b.schule || "Ihre Schule")}</b><code>${esc(b.link)}</code><span style="font-size:9pt;color:#4F6266">Der Link gilt nur für Ihre Schule (Gruppe ${esc(b.code)}). Die Lehrkräfte müssen den Gruppencode nicht eingeben.</span></div><div class="b-qr"></div></div>`
+    : `<p>${esc(a)}</p>`).join("");
+  return `<div class="b-kopf"><div class="b-marke">Traumapädagogik Döhler</div><div class="b-abs">${esc(B_ABSENDER)}</div></div>
+  <div class="b-empf">${esc(b.schule || "")}${b.zhd ? "<br>z. Hd. " + esc(b.zhd) : ""}</div>
+  <div class="b-datum">Kerken, den ${esc(fmtDatum(b.heute))}</div>
+  <div class="b-betreff">${esc(briefBetreff(b))}</div>
+  <p>${esc(b.anrede)},</p>${abs}
+  <p>Herzlichen Dank für Ihre Hilfe – und bei Fragen melden Sie sich gern.</p>
+  <p>Herzliche Grüße<br>Etienne Döhler<br>Traumapädagoge und traumazentrierter Fachberater (DeGPT)</p>
+  <div class="b-fuss">${esc(B_KONTAKT)}<br>Datenschutzhinweise zur Befragung: ${esc(B_DATENSCHUTZ)}</div>`;
+}
+function briefText(b){
+  const abs = briefAbsaetze(b).map(a => a === "LINK" ? `${b.link}\n(Der Link gilt nur für ${b.schule || "Ihre Schule"}, Gruppe ${b.code}. Die Lehrkräfte müssen den Gruppencode nicht eingeben.)` : a);
+  return [`Betreff: ${briefBetreff(b)}`, "", `${b.anrede},`, "", ...abs.flatMap(a => [a, ""]),
+    "Herzlichen Dank für Ihre Hilfe – und bei Fragen melden Sie sich gern.", "",
+    "Herzliche Grüße", "Etienne Döhler", "Traumapädagogik Döhler", B_KONTAKT, "", "Datenschutzhinweise zur Befragung: " + B_DATENSCHUTZ].join("\n");
+}
 
 /* ---------- Beispieldaten (erfunden, nur zur Ansicht) ---------- */
 function demoAbruf(params){
@@ -428,5 +552,6 @@ function erzeugeDemo(){
   return daten;
 }
 </script>
+<div id="brief" aria-hidden="true"></div>
 </body>
 </html>
