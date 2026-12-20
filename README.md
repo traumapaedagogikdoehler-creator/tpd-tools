@@ -15,7 +15,7 @@ Interaktive Tools von Traumapädagogik Döhler – [traumapaedagogik-doehler.de]
 | Fallübung „Jetzt reicht's!“ (für Lehrkräfte) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/falluebung/ |
 | Konzeptwerkstatt – Unser traumasensibles Schulkonzept (für Schulen) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/konzeptwerkstatt/ |
 | Wochenkalender (läuft jedes Jahr weiter; Bilder aus Google Drive, Hinweise aus Google-Tabelle) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/wochenkalender/ |
+| Einrichtungs- und Auswertungsseite Seminarbefragung (intern, nur mit Kennwort) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/befragung-auswertung/ |
 | Seminarbefragung T0–T2 (nur über Gruppen-Link) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/seminarbefragung/ |
-| Auswertung Seminarbefragung (intern, nur mit Kennwort) | https://traumapaedagogikdoehler-creator.github.io/tpd-tools/befragung-auswertung/ |
 
 Datenschutzhinweise zu den Tools: https://traumapaedagogikdoehler-creator.github.io/tpd-tools/datenschutz/
