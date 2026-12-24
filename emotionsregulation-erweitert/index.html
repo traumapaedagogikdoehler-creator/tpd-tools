@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPD Emotionsregulation-Kompass erweiterte Version</title>
+<meta name="claude:search" content="Interaktiver Emotionsregulation-Kompass von Traumapädagogik Döhler. Nutzer durchlaufen Situation, Bedeutung, Körper, Handeln und Regulation, bestimmen die Stärke eines Gefühls auf einer Skala von 1 bis 10 mit Untertreibung und Übertreibung, mit Hinweisen zu passenden Schritten und einem Freitextfeld, notieren Anspannung vorher und nachher und wählen passende Regulationsschritte. Ruhiges, helles Design in Petrol und Sand. Auch: Selbstregulation-Tool, Seminarbegleiter Emotionsregulation.">
+<style>
+ :root{
+ --petrol:#35616C; --hell:#7EAFB2; --sand:#FCF6E8;
+ --text:#1F2D30; --muted:#4F6568; --card:#FFFFFF; --line:#D9E6E7;
+ }
+ @media (prefers-color-scheme: dark){
+ :root{ --sand:#1B2A2D; --text:#EEF5F5; --muted:#B7CACC; --card:#243739; --line:#37525A; }
+ }
+ *{box-sizing:border-box}
+ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ background:var(--sand);color:var(--text);line-height:1.55;font-size:16px}
+ header{background:var(--petrol);color:#fff;padding:22px 18px 18px}
+ header small{opacity:.85;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+ header h1{margin:4px 0 0;font-size:24px;line-height:1.2}
+ main{max-width:720px;margin:0 auto;padding:16px}
+ section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+ h2{color:var(--petrol);font-size:19px;margin:0 0 8px}
+ h3{font-size:16px;margin:14px 0 6px;color:var(--petrol)}
+ p{margin:6px 0}
+ .hinweis{background:var(--sand);border-left:4px solid var(--hell);padding:10px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+ .schritte{display:grid;gap:8px;margin-top:10px}
+ details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+ summary{cursor:pointer;font-weight:600;color:var(--petrol)}
+ details p{color:var(--text);margin:8px 0 0}
+ label.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+ label.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--petrol);flex:0 0 auto}
+ label.opt span{flex:1}
+ .gruppe{margin-top:12px;font-weight:600;color:var(--petrol);font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+ .skala{display:grid;gap:6px;margin:8px 0}
+ .skala label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+ .skala input[type=range]{flex:1;accent-color:var(--petrol)}
+ .wert{min-width:28px;text-align:right;font-weight:700;color:var(--petrol)}
+ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--sand);color:var(--text);resize:vertical}
+ .ergebnis{margin-top:12px;padding:12px;border-radius:10px;background:var(--sand);border:1px solid var(--hell)}
+ .ergebnis strong{color:var(--petrol)}
+ button{font:inherit;background:var(--petrol);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
+ button.zweit{background:transparent;color:var(--petrol);border:1px solid var(--petrol)}
+ .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+ .formel{font-weight:700;color:var(--petrol);text-align:center;font-size:17px;margin:8px 0}
+ .fuss{font-size:14px;color:var(--muted);text-align:center;padding:8px 0 24px}
+ .fuss a{color:var(--petrol)}
+ select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sand);color:var(--text);margin:6px 0}
+ .stufenleiste{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 4px}
+ .feld{text-align:center;padding:8px 0;border-radius:8px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+ .feld.aktiv{background:var(--petrol);color:#fff;border-color:var(--petrol);font-weight:700}
+ .zonen{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:10px}
+ .zone{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+ .zone.aktiv{border:2px solid var(--petrol);background:var(--sand)}
+ .zone strong{color:var(--petrol)}
+ .zone p{margin:4px 0 0}
+ :focus-visible{outline:3px solid var(--hell);outline-offset:2px}
+ @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <small>Traumapädagogik Döhler</small>
+ <h1>Emotionsregulation-Kompass</h1>
+</header>
+
+<main>
+
+ <section>
+ <h2>Kurz vorab</h2>
+ <p>Dieser Kompass hilft dir, eine belastende oder aufwühlende Situation in kleinen Schritten anzuschauen. Du entscheidest selbst, wie weit du gehst, und du kannst jederzeit pausieren.</p>
+ <div class="hinweis">
+ Freiwillig: Du musst nichts teilen. Keine Pflicht, eigene schwierige Erlebnisse zu erzählen. Dieses Tool ist ein pädagogisches Werkzeug und ersetzt keine Psychotherapie. Wenn es dir gerade sehr schlecht geht, wende dich an eine Vertrauensperson oder an professionelle Hilfe.
+ </div>
+ </section>
+
+ <section>
+ <h2>1. Das Grundmodell</h2>
+ <p>Gefühle entstehen im Zusammenspiel von Situation, Bedeutung, Körper und Handeln. Öffne die Schritte nacheinander:</p>
+ <div class="schritte">
+ <details>
+ <summary>Situation</summary>
+ <p>Was ist passiert, oder was passiert gerade? Ein äußerer Anlass (Geräusch, Blick, Aufgabe) oder ein innerer (Erinnerung, Gedanke) wird wahrgenommen.</p>
+ </details>
+ <details>
+ <summary>Bedeutung</summary>
+ <p>Was bedeutet das für mich? Frühere Erfahrungen, Erwartungen und die Frage, was ich mir zutraue, prägen die erste Einschätzung.</p>
+ </details>
+ <details>
+ <summary>Gefühl und Körper</summary>
+ <p>Wie fühlt es sich an? Herzschlag, Atem, Muskelspannung, Gedanken und Handlungsimpuls gehören zusammen.</p>
+ </details>
+ <details>
+ <summary>Handeln</summary>
+ <p>Was tue ich, oder was möchte ich tun? Meine Reaktion verändert die Situation und oft auch meine eigene Anspannung.</p>
+ </details>
+ <details>
+ <summary>Regulation</summary>
+ <p>Einfluss ist an mehreren Stellen möglich: Situation, Aufmerksamkeit, Deutung, Reaktion und soziale Unterstützung. Im nächsten Schritt findest du dafür Ideen.</p>
+ </details>
+ </div>
+ </section>
+
+ <section>
+ <h2>2. Gefühl und Skala</h2>
+ <p>Gefühle tauchen oft auf, bevor wir sie bemerken. Der Körper hat die Situation schon eingeschätzt. Wenn du ein Gefühl benennst und seine Stärke auf einer Skala von 1 bis 10 einordnest, wird es greifbarer. Das Modell ist vereinfacht und keine geprüfte Messung.</p>
+ <p>Welches Gefühl ist gerade da?</p>
+ <select id="gefuehl" aria-label="Gefühl auswählen">
+ <option value="angst">Angst</option>
+ <option value="aerger">Ärger</option>
+ <option value="traurigkeit">Traurigkeit</option>
+ <option value="freude">Freude</option>
+ <option value="zuneigung">Zuneigung und Liebe</option>
+ <option value="scham">Scham</option>
+ </select>
+ <div class="skala">
+ <label for="stufe">Meine Stufe: <span class="wert" id="wertStufe">5</span> von 10</label>
+ <input type="range" id="stufe" min="1" max="10" value="5">
+ </div>
+ <div id="gefuehlAnzeige" aria-live="polite"></div>
+ <label for="eigeneWorte" style="display:block;margin-top:14px;font-weight:600;color:var(--petrol)">In eigenen Worten</label>
+ <textarea id="eigeneWorte" style="min-height:70px" placeholder="Wie würde ich dieses Gefühl jetzt beschreiben?"></textarea>
+ <p style="font-size:14px;color:var(--muted)">Die Stufe ist deine eigene Einschätzung. Sie ist kein Urteil, und jede Stufe ist in Ordnung.</p>
+ </section>
+
+ <section>
+ <h2>3. Anspannung messen</h2>
+ <p>Wie angespannt bist du gerade? 0 = ganz ruhig, 10 = so angespannt wie nie.</p>
+ <div class="skala">
+ <label for="vorher">Jetzt <span class="wert" id="wertVorher">5</span></label>
+ <input type="range" id="vorher" min="0" max="10" value="5" oninput="document.getElementById('wertVorher').textContent=this.value">
+ </div>
+ <p>Nach einigen Schritten:</p>
+ <div class="skala">
+ <label for="nachher">Jetzt <span class="wert" id="wertNachher">5</span></label>
+ <input type="range" id="nachher" min="0" max="10" value="5" oninput="document.getElementById('wertNachher').textContent=this.value">
+ </div>
+ <div class="ergebnis" id="vergleich" aria-live="polite">Stelle beide Werte ein, um den Unterschied zu sehen.</div>
+ </section>
+
+ <section>
+ <h2>4. Mögliche Schritte wählen</h2>
+ <p>Hake an, was du ausprobieren möchtest. Es müssen nicht alle sein.</p>
+
+ <div class="gruppe">Körper und Sicherheit zuerst</div>
+ <label class="opt"><input type="checkbox" id="opt1"><span>Ich lasse die Ausatmung etwas länger sein als die Einatmung.</span></label>
+ <label class="opt"><input type="checkbox" id="opt2"><span>Ich spüre meine Füße am Boden und nehme drei Dinge im Raum wahr.</span></label>
+ <label class="opt"><input type="checkbox" id="opt3"><span>Ich trinke einen Schluck Wasser oder bewege meine Schultern.</span></label>
+
+ <div class="gruppe">Aufmerksamkeit und Situation</div>
+ <label class="opt"><input type="checkbox" id="opt4"><span>Ich schaue, ob ich die Situation kurz verlassen oder verändern kann.</span></label>
+ <label class="opt"><input type="checkbox" id="opt5"><span>Ich richte meine Aufmerksamkeit bewusst auf etwas Neutrales oder Angenehmes.</span></label>
+
+ <div class="gruppe">Deutung und Gedanken</div>
+ <label class="opt"><input type="checkbox" id="opt6"><span>Ich frage mich: Gibt es noch eine andere Erklärung für das, was passiert ist?</span></label>
+ <label class="opt"><input type="checkbox" id="opt7"><span>Ich erinnere mich daran, dass ich mit diesem Gefühl nicht allein bin.</span></label>
+
+ <div class="gruppe">Handeln und Beziehung</div>
+ <label class="opt"><input type="checkbox" id="opt8"><span>Ich bitte eine Person, die ich kenne, um Unterstützung oder einfach um ihre Anwesenheit.</span></label>
+ <label class="opt"><input type="checkbox" id="opt9"><span>Ich überlege mir einen kleinen nächsten Schritt, der machbar ist.</span></label>
+
+ <div class="leiste">
+ <button type="button" onclick="zeigeAuswahl()">Auswahl anzeigen</button>
+ <button type="button" class="zweit" onclick="alleLoeschen()">Auswahl zurücksetzen</button>
+ </div>
+ <div class="ergebnis" id="auswahl" aria-live="polite" style="display:none"></div>
+ </section>
+
+ <section>
+ <h2>5. Die Praxisformel</h2>
+ <p class="formel">Erst Sicherheit · dann Orientierung und Beziehung · danach Erklärung und Reflexion</p>
+ <p>Nicht jede Reaktion braucht dieselbe Reihenfolge. Achte darauf, was dir gerade hilft.</p>
+ </section>
+
+ <section>
+ <h2>6. Notizen für mich</h2>
+ <p>Was nehme ich mit? Die Notizen bleiben nur in diesem Fenster und werden nirgends gespeichert.</p>
+ <textarea id="notiz" placeholder="Ein Satz, ein Gedanke, ein nächster Schritt …"></textarea>
+ <div class="leiste">
+ <button type="button" class="zweit" onclick="kopieren()">Notiz kopieren</button>
+ <span id="kopiert" style="font-size:14px;color:var(--muted);align-self:center"></span>
+ </div>
+ </section>
+
+ <p class="fuss">
+ Fragen oder Seminare: <a href="https://traumapaedagogik-doehler.de/kontakt/">traumapaedagogik-doehler.de/kontakt/</a>
+ </p>
+
+</main>
+
+<script>
+ const zonenName = {unter:'Untertreibung', mitte:'Grundgefühl', ueber:'Übertreibung'};
+ const hinweisZone = {
+ unter:'Hilfreich können eine kleine Aktivierung, eine kurze Bewegung oder Kontakt zu einer vertrauten Person sein (Abschnitt 4).',
+ mitte:'Hilfreich ist, das Gefühl beim Namen zu nennen und die Schritte aus Abschnitt 4 nach Bedarf zu nutzen.',
+ ueber:'Hilfreich ist zuerst, Körper und Sicherheit zu stabilisieren (erste Gruppe in Abschnitt 4), erst danach zu deuten. Wenn es anhält, sprich mit einer Vertrauensperson oder einer Fachstelle.'
+ };
+ const gefuehle = {
+ angst: {name:'Angst', unter:'Leichtsinn oder Gleichgültigkeit: Die Gefahr wird kaum wahrgenommen.', mitte:'Wachsamkeit: Die Aufmerksamkeit ist da, und du kannst noch gut handeln.', ueber:'Panik: Denken und Handeln werden eng, der Körper ist im Alarm.'},
+ aerger: {name:'Ärger', unter:'Resignation oder Rückzug: Eine Grenze wurde berührt, du gibst sie aber schnell auf.', mitte:'Verärgerung: Ein Hinweis, dass etwas für dich nicht stimmt. Du kannst benennen, was dich stört.', ueber:'Wut: Der Impuls, laut, hart oder verletzend zu reagieren, überlagert das Denken.'},
+ traurigkeit: {name:'Traurigkeit', unter:'Abstumpfung: Du spürst kaum etwas vom Verlust oder von der Enttäuschung.', mitte:'Trauer: Ein Verlust oder eine Enttäuschung wird gespürt, und du darfst sie zulassen.', ueber:'Niedergeschlagenheit bis Erstarrung: Alles wirkt schwer, Bewegung fällt schwer. Wenn das lange anhält, sprich mit einer Vertrauensperson oder einer Fachstelle.'},
+ freude: {name:'Freude', unter:'Zurückhaltung: Etwas Gutes wird kaum zugelassen oder gedämpft.', mitte:'Freude oder Zufriedenheit: Etwas Gutes ist da, und du kannst es genießen.', ueber:'Überdrehtheit: Euphorie und Unruhe, manchmal Risikobereitschaft oder ein Gefühl von Kontrollverlust.'},
+ zuneigung: {name:'Zuneigung und Liebe', unter:'Distanz: Nähe wird vermieden oder kaum gespürt.', mitte:'Zuneigung oder Liebe: Verbundenheit, die beiden Seiten Raum lässt.', ueber:'Festhalten: Eifersucht oder starkes Kontrollbedürfnis, bei dem die andere Person wenig Freiraum hat.'},
+ scham: {name:'Scham', unter:'Schamlosigkeit: Grenzen und Werte werden übersehen, Verletzungen fallen kaum auf.', mitte:'Scham als Hinweis: Etwas passt nicht zu meinen Werten, und ich kann es ansprechen oder wiedergutmachen.', ueber:'Selbstabwertung: Man versteckt sich und hält sich grundsätzlich für falsch.'}
+ };
+ function zoneVon(s){ return s <= 3 ? 'unter' : (s >= 8 ? 'ueber' : 'mitte'); }
+ function zeigeGefuehl(){
+ const key = document.getElementById('gefuehl').value;
+ const s = +document.getElementById('stufe').value;
+ const g = gefuehle[key];
+ const aktiv = zoneVon(s);
+ document.getElementById('wertStufe').textContent = s;
+ const zonen = ['unter','mitte','ueber'].map(z =>
+ '<div class="zone' + (z === aktiv ? ' aktiv' : '') + '"><strong>' + zonenName[z] + '</strong><p>' + g[z] + '</p></div>'
+ ).join('');
+ document.getElementById('gefuehlAnzeige').innerHTML =
+ '<div class="stufenleiste">' + [1,2,3,4,5,6,7,8,9,10].map(i => '<span class="feld' + (i === s ? ' aktiv' : '') + '">' + i + '</span>').join('') + '</div>' +
+ '<div class="zonen"><span>1 bis 3</span><span>4 bis 7</span><span>8 bis 10</span></div>' +
+ '<p><strong>' + g.name + ', Stufe ' + s + ':</strong> Du bist gerade im Bereich „' + zonenName[aktiv] + '“.</p>' + zonen + '<div class="hinweis" style="margin-top:10px">' + hinweisZone[aktiv] + '</div>';
+ }
+ document.getElementById('gefuehl').addEventListener('change', zeigeGefuehl);
+ document.getElementById('stufe').addEventListener('input', zeigeGefuehl);
+ zeigeGefuehl();
+ function zeigeAuswahl(){
+ const gewaehlt = [...document.querySelectorAll('input[type=checkbox]')].filter(c => c.checked).length;
+ const box = document.getElementById('auswahl');
+ box.style.display = 'block';
+ box.innerHTML = gewaehlt === 0
+ ? 'Du hast noch nichts ausgewählt. Du darfst auch einfach nur schauen, was passiert.'
+ : '<strong>' + gewaehlt + ' Schritt(e) ausgewählt.</strong> Probiere sie in Ruhe aus, einen nach dem anderen. Wenn ein Schritt nicht passt, lass ihn weg.';
+ }
+ function alleLoeschen(){
+ document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+ const box = document.getElementById('auswahl');
+ box.style.display = 'none';
+ }
+ function vergleichen(){
+ const v = +document.getElementById('vorher').value;
+ const n = +document.getElementById('nachher').value;
+ const box = document.getElementById('vergleich');
+ if (n < v) box.innerHTML = '<strong>Die Anspannung ist um ' + (v - n) + ' Punkt(e) gesunken.</strong> Fühlst du dich etwas ruhiger? Das ist ein gutes Zeichen, muss aber nicht so sein. Manchmal braucht es mehrere Anläufe.';
+ else if (n === v) box.innerHTML = 'Die Anspannung ist gleich geblieben. Auch das ist eine Information.';
+ else box.innerHTML = 'Die Anspannung ist gestiegen. Das ist in Ordnung. Nimm dir Zeit, sichere dich zuerst und entscheide dann, was dir hilft.';
+ }
+ document.getElementById('vorher').addEventListener('input', vergleichen);
+ document.getElementById('nachher').addEventListener('input', vergleichen);
+ async function kopieren(){
+ const t = document.getElementById('notiz').value;
+ const out = document.getElementById('kopiert');
+ try {
+ await navigator.clipboard.writeText(t);
+ out.textContent = 'Kopiert.';
+ } catch (e) {
+ out.textContent = 'Kopieren ist hier nicht möglich. Bitte markiere den Text und kopiere ihn selbst.';
+ }
+ }
+</script>
+</body>
+</html>
